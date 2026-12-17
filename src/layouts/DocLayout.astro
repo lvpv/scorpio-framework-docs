@@ -1,0 +1,22 @@
+---
+import AtlasLayout from './AtlasLayout.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<AtlasLayout title={title} description={description}>
+  <article class="doc">
+    <slot />
+  </article>
+</AtlasLayout>
+
+<style>
+  .doc :global(h1:first-child) {
+    margin-top: 0;
+  }
+</style>

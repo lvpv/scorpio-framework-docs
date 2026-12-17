@@ -1,0 +1,12 @@
+---
+title: 消息与任务
+description: mq job log
+---
+
+# 消息与任务
+
+涉及：[mq](/modules/mq)、[job](/modules/job)、[log](/modules/log)。
+
+- 本地事件默认可跑；可靠投递需要 Outbox Store（**S-Fail** 当 profile=reliable）
+- Quartz 壳在 `job`；需要调度才引入该模块
+- 操作日志只采集；落库走 `LogStore`（**S-Degrade**）

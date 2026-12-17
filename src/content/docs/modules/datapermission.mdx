@@ -1,0 +1,49 @@
+---
+title: datapermission
+description: scorpio-framework-datapermission 模块深潜
+---
+
+## 何时引入 / 何时不要
+
+**引入：** 行级数据权限。
+
+**不要引入：** 无行级过滤。
+
+## 最小可运行
+
+```xml
+<dependency>
+  <groupId>com.lvpb.scorpio</groupId>
+  <artifactId>scorpio-framework-datapermission</artifactId>
+</dependency>
+```
+
+```yaml
+scorpio:
+  datapermission:
+    enabled: true
+```
+
+## 配置面
+
+见 [配置键总表](/reference/config) 中 `datapermission` 段。前缀 `scorpio.datapermission`。
+
+## 主路径用法
+
+启用后按 Provider 组装 SQL 谓词；缺省 DENY。
+
+## SPI 与扩展
+
+<StrategyLegend />
+
+<SpiCard name="DataScope providers" strategy="S-Fail" when="启用后必须提供范围/用户等 Provider，否则不能放行。" />
+
+## 与其它模块的配合
+
+依赖 mybatis。opt-in。
+
+## 常见失败
+
+- 全拒 — Provider 未返回范围
+
+

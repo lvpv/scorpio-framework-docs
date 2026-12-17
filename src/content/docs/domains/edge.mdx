@@ -1,0 +1,13 @@
+---
+title: 出站与实时
+description: outbound websocket
+---
+
+# 出站与实时
+
+涉及：[outbound](/modules/outbound)、[websocket](/modules/websocket)。
+
+二者均为 L3，**缺省关闭**，需 `scorpio.<module>.enabled=true`。
+
+- outbound：白名单 + 签名 + 韧性；strict 档缺策略则失败
+- websocket：无 Authenticator 时不启 Netty；Push 侧 S-Fail

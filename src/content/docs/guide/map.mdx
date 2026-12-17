@@ -1,0 +1,19 @@
+---
+title: 模块地图
+description: L0–L3 分级与坐标
+---
+
+# 模块地图与分级
+
+分级是 **framework 内部** 的推荐依赖强度，不是平台产品层级。
+
+| 分级 | 含义 | 典型模块 |
+|---|---|---|
+| **L0** | 几乎总会传递进来 | `core` |
+| **L1** | 多数 HTTP / 数据项目事实必选 | `web` `mybatis` `id` `log` |
+| **L2** | 按形态选型 | `auth` `cache` `tenant` `file` `mq` … |
+| **L3** | 平台型 / 开放面才需要；多数缺省关闭 | `oauth` `open` `outbound` `websocket` `plugin*` |
+
+首页的 [能力星图](/) 可点击进入深潜。书写与阅读顺序跟依赖走：
+
+`core → web → mybatis → id → cache → protection → auth → … → L3`

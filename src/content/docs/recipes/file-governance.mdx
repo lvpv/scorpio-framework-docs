@@ -1,0 +1,16 @@
+---
+title: 文件治理档
+description: file durable
+---
+
+# 配方：文件治理档
+
+## 坐标
+
+`file` + `crypto`（+ durable Stores）
+
+## 要点
+
+- simple / 本地盘：可无台账
+- durable：元数据、配额、授权等 Store 齐套，否则 S-Fail
+- 类型与大小校验失败返回明确业务/机制错误；超限 413

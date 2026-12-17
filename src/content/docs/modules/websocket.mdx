@@ -1,0 +1,49 @@
+---
+title: websocket
+description: scorpio-framework-websocket 模块深潜
+---
+
+## 何时引入 / 何时不要
+
+**引入：** 实时推送。
+
+**不要引入：** 纯 HTTP。
+
+## 最小可运行
+
+```xml
+<dependency>
+  <groupId>com.lvpb.scorpio</groupId>
+  <artifactId>scorpio-framework-websocket</artifactId>
+</dependency>
+```
+
+```yaml
+scorpio:
+  websocket:
+    enabled: true
+```
+
+## 配置面
+
+见 [配置键总表](/reference/config) 中 `websocket` 段。前缀 `scorpio.websocket`。
+
+## 主路径用法
+
+独立端口；首帧鉴权；本地路由；可选 Redis 会话索引。
+
+## SPI 与扩展
+
+<StrategyLegend />
+
+<SpiCard name="RealtimeAuthenticator" strategy="S-Fail" when="无鉴权器时不启 Netty，Push 不可用。" />
+
+## 与其它模块的配合
+
+auth 可提供 SaToken 鉴权与踢人。
+
+## 常见失败
+
+- enabled 未开仍调 Push — 立即失败
+
+

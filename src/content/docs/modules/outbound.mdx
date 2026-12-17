@@ -1,0 +1,50 @@
+---
+title: outbound
+description: scorpio-framework-outbound 模块深潜
+---
+
+## 何时引入 / 何时不要
+
+**引入：** 出站 HTTP 治理。
+
+**不要引入：** 信任内网直连。
+
+## 最小可运行
+
+```xml
+<dependency>
+  <groupId>com.lvpb.scorpio</groupId>
+  <artifactId>scorpio-framework-outbound</artifactId>
+</dependency>
+```
+
+```yaml
+scorpio:
+  outbound:
+    enabled: true
+    profile: strict
+```
+
+## 配置面
+
+见 [配置键总表](/reference/config) 中 `outbound` 段。前缀 `scorpio.outbound`。
+
+## 主路径用法
+
+白名单 origin+path；签名；不自动重试连接失败。
+
+## SPI 与扩展
+
+<StrategyLegend />
+
+<SpiCard name="Outbound policy sources" strategy="S-Fail" when="strict 档无 yml 规则且无 Store 则失败。" />
+
+## 与其它模块的配合
+
+可选 cache/protection/crypto/mq。
+
+## 常见失败
+
+- SSRF — 规则过宽
+
+

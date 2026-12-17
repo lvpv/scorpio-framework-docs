@@ -1,0 +1,20 @@
+---
+title: 仅 API 服务
+description: 最小 HTTP API 配方
+---
+
+# 配方：仅 API 服务
+
+## 坐标
+
+`web` +（可选）`log` +（可选）`protection` 限流
+
+## 要点
+
+- 不做登录：`scorpio.auth` 不引入，或关闭全局登录并仅开放只读
+- 统一异常与 Trace 开箱
+- 需要幂等写接口时再加 protection
+
+## 切片
+
+从 [15 分钟链路](/start/fifteen-minutes) 扩展即可。

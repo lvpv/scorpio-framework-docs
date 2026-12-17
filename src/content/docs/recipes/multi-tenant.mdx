@@ -1,0 +1,16 @@
+---
+title: 多租户 SaaS
+description: FIELD/DATABASE 配方
+---
+
+# 配方：多租户 SaaS
+
+## 坐标
+
+`web` + `mybatis` + `tenant` + `auth` +（DATABASE 时）`datasource`
+
+## 要点
+
+- FIELD：行上租户列 + TenantLineHandler
+- DATABASE：开通编排建库 / 注册 / 显式迁移
+- 缓存与翻译开启租户隔离时，无上下文不要回落 `1`

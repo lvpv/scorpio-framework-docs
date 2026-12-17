@@ -1,0 +1,49 @@
+---
+title: social
+description: scorpio-framework-social 模块深潜
+---
+
+## 何时引入 / 何时不要
+
+**引入：** 外部 IdP 登录。
+
+**不要引入：** 无社交登录。
+
+## 最小可运行
+
+```xml
+<dependency>
+  <groupId>com.lvpb.scorpio</groupId>
+  <artifactId>scorpio-framework-social</artifactId>
+</dependency>
+```
+
+```yaml
+scorpio:
+  social: {{}}
+```
+
+## 配置面
+
+见 [配置键总表](/reference/config) 中 `social` 段。前缀 `scorpio.social`。
+
+## 主路径用法
+
+SocialLoginService；内置钉钉/码云等；绑定表在业务 SPI。
+
+## SPI 与扩展
+
+<StrategyLegend />
+
+<SpiCard name="SocialAccountStore" strategy="S-Fail" when="需要绑定用户时必须实现存储。" />
+<SpiCard name="SocialPlatformConfigSource" strategy="S-Fail" when="平台应用配置来源。" />
+
+## 与其它模块的配合
+
+可与 oauth grant_type=social 配合。
+
+## 常见失败
+
+- 未绑定用户 — requireBound 策略
+
+

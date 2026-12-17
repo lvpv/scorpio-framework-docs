@@ -1,0 +1,56 @@
+---
+title: auth
+description: scorpio-framework-auth 模块深潜
+---
+
+## 何时引入 / 何时不要
+
+**引入：** 会话与 ApiKey。
+
+**不要引入：** 完全无登录态。
+
+## 最小可运行
+
+```xml
+<dependency>
+  <groupId>com.lvpb.scorpio</groupId>
+  <artifactId>scorpio-framework-auth</artifactId>
+</dependency>
+```
+
+```yaml
+scorpio:
+  auth:
+    global-check: true
+sa-token:
+  timeout: 86400
+```
+
+## 配置面
+
+见正文用法与 [配置键总表](/reference/config) 中 `auth` 段。模块前缀均为 `scorpio.auth`（auth 另涉 `sa-token.*`）。
+
+## 主路径用法
+
+实现 AuthProvider；验密后 authSession.login。禁止业务直接 StpUtil.login。
+
+## SPI 与扩展
+
+<StrategyLegend />
+
+<SpiCard name="AuthProvider" strategy="S-Fail" when="必须提供权限/角色来源。" />
+<SpiCard name="ApiKeyProvider" strategy="S-Degrade" when="不用 ApiKey 可不注册。" />
+<SpiCard name="IpAccessRuleSource" strategy="S-Degrade" when="可选 IP 规则。" />
+
+## 与其它模块的配合
+
+与 oauth 共用时 autoRenew=false。与 policy、websocket 配合。
+
+## 常见失败
+
+- 全局 401 — 白名单 / SaIgnore
+- ApiKey 与权限注解混用
+
+## 对照示例
+
+对照 scorpio-identity-example。

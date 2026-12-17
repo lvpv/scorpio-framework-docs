@@ -1,0 +1,19 @@
+# build
+dist/
+.astro/
+.pagefind-cache/
+
+# deps
+node_modules/
+
+# env / ide
+.env
+.env.*
+.idea/
+.vscode/
+*.iml
+.DS_Store
+
+# maven example targets
+examples/**/target/
+examples/**/.flattened-pom.xml

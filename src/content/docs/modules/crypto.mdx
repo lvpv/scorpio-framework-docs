@@ -1,0 +1,50 @@
+---
+title: crypto
+description: scorpio-framework-crypto 模块深潜
+---
+
+## 何时引入 / 何时不要
+
+**引入：** 字段加密与摘要。
+
+**不要引入：** 无密文需求。
+
+## 最小可运行
+
+```xml
+<dependency>
+  <groupId>com.lvpb.scorpio</groupId>
+  <artifactId>scorpio-framework-crypto</artifactId>
+</dependency>
+```
+
+```yaml
+scorpio:
+  crypto:
+    master-key: "显式配置"
+    global-key: "显式配置"
+```
+
+## 配置面
+
+见正文用法与 [配置键总表](/reference/config) 中 `crypto` 段。模块前缀均为 `scorpio.crypto`（auth 另涉 `sa-token.*`）。
+
+## 主路径用法
+
+不自举密钥。为 mybatis 提供 TextEncryptor。
+
+## SPI 与扩展
+
+<StrategyLegend />
+
+缺密钥时加密能力失败而非静默明文。
+
+## 与其它模块的配合
+
+与 mybatis、file、outbound 配合。
+
+## 常见失败
+
+- 无加密 Bean — 检查密钥配置
+
+

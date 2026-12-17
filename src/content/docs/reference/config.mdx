@@ -1,0 +1,25 @@
+---
+title: 配置键总表
+description: 常用 scorpio.* 配置
+---
+
+# 配置键总表
+
+下列为高频键；完整字段以各模块 `Scorpio*Properties` 为准（版本 1.0.0）。
+
+| 前缀 | 关键键 | 说明 |
+|---|---|---|
+| `scorpio.web` | 安全头 / 体积极限 | HTTP 外壳 |
+| `scorpio.auth` | `global-check` | 全局登录 |
+| `sa-token.*` | timeout 等 | 官方会话配置 |
+| `scorpio.tenant` | `enabled` / 隔离模式 | 租户 |
+| `scorpio.datasource.flyway` | `enabled` | 多库迁移编排 |
+| `scorpio.crypto` | `master-key` / `global-key` | 显式密钥 |
+| `scorpio.cache` | 模式 / 前缀 | 缓存 |
+| `scorpio.protection.sign` | `paths` / `apps` | 签名 opt-in |
+| `scorpio.policy` | `defaults.*` / `refresh-interval` | 策略 |
+| `scorpio.mq` | profile | local / reliable |
+| `scorpio.file` | storage | local / s3 |
+| `scorpio.excel` | `profile` | sync / task |
+| `scorpio.job` | `enabled` | 调度 |
+| `scorpio.oauth` / `sso` / `open` / `outbound` / `websocket` / `plugin*` | `enabled` | L3 / 防线 opt-in |

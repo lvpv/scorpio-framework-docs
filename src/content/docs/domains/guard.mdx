@@ -1,0 +1,15 @@
+---
+title: 防护与策略
+description: protection policy open
+---
+
+# 防护与策略
+
+涉及：[protection](/modules/protection)、[policy](/modules/policy)、[open](/modules/open)、[crypto](/modules/crypto)。
+
+- 锁 / 幂等 / 限流 / 签名 → `protection`
+- 路径级五维开关 → `policy`（auth/tenant/rateLimit/encrypt/log）
+- 对外开放面 → `open`（opt-in，fail-closed）
+- 字段密文 → `crypto` + mybatis 拦截
+
+签名开启时 `SignAppProvider` 为 **S-Fail**。

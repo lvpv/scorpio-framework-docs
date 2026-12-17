@@ -1,0 +1,37 @@
+---
+title: 第一条鉴权链路
+description: auth 最小会话
+---
+
+# 第一条鉴权链路
+
+## 依赖
+
+```xml
+<dependency>
+  <groupId>com.lvpb.scorpio</groupId>
+  <artifactId>scorpio-framework-auth</artifactId>
+</dependency>
+```
+
+## 必做：实现 AuthProvider
+
+auth **不负责验密**。业务验密成功后调用 `AuthSession.login(...)`。你必须注册唯一的 `AuthProvider`（权限 / 角色；可选用户快照）。
+
+缺席策略：**S-Fail**（多租户 / 全局登录场景下不能「空转放行」）。
+
+## 最小登录
+
+```java
+SessionToken token = authSession.login(SessionLoginRequest.builder()
+    .userId(userId)
+    .tenantId(tenantId)
+    .device(ClientType.ADMIN_WEB)
+    .build());
+```
+
+返回 `tokenValue` / `tokenName` / `tokenPrefix` / `expiresInSeconds`。
+
+默认 `scorpio.auth.global-check=true`：非白名单路径需要登录；可用 `@SaIgnore`。
+
+完整配方：[最小登录会话](/recipes/minimal-login)。对照示例：[identity-example](/reference/identity-example)。

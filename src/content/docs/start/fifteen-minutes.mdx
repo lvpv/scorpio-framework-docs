@@ -1,0 +1,40 @@
+---
+title: 15 分钟第一条链路
+description: web 统一响应最小链路
+---
+
+# 15 分钟：web + 统一响应
+
+目标：一个空 Boot 应用引入 `scorpio-framework-web`，返回统一 JSON 信封，异常被翻译。
+
+## 1. 依赖
+
+```xml
+<dependency>
+  <groupId>com.lvpb.scorpio</groupId>
+  <artifactId>scorpio-framework-web</artifactId>
+</dependency>
+```
+
+## 2. 控制器
+
+```java
+@RestController
+@RequestMapping("/api/ping")
+public class PingController {
+  @GetMapping
+  public Map<String, String> ping() {
+    return Map.of("pong", "ok");
+  }
+}
+```
+
+## 3. 观察
+
+- 成功响应被包装为框架统一结构（见 web 深潜）
+- 抛出 `BusinessException` / `FrameworkException` 时进入全局翻译
+- `TraceContextFilter` 写入 / 透传请求跟踪号
+
+完整工程：[`examples/hello-web`](https://github.com/lvpv/scorpio-framework-docs/tree/main/examples/hello-web)。
+
+下一步：[再加 mybatis](/start/mybatis-layer) 或 [第一条鉴权链路](/start/first-auth)。

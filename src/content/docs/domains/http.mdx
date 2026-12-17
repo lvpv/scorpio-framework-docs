@@ -1,0 +1,18 @@
+---
+title: HTTP 与异常
+description: web 与异常分层
+---
+
+# HTTP 与异常
+
+涉及模块：[web](/modules/web)、[core](/modules/core) 异常模型、[log](/modules/log) 可观测。
+
+## 你要掌握的
+
+- 统一响应信封与分页约定
+- `BusinessException`（协议/业务结果）vs `FrameworkException`（机制失败）vs 不明异常 → 500
+- Trace / 安全头 / 请求体大小限制
+
+## 推荐组合
+
+`web` 几乎总是第一块砖。需要操作审计时再叠 `log`。

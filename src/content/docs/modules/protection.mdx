@@ -1,0 +1,50 @@
+---
+title: protection
+description: scorpio-framework-protection 模块深潜
+---
+
+## 何时引入 / 何时不要
+
+**引入：** 锁、幂等、限流、签名。
+
+**不要引入：** 无并发控制与签名。
+
+## 最小可运行
+
+```xml
+<dependency>
+  <groupId>com.lvpb.scorpio</groupId>
+  <artifactId>scorpio-framework-protection</artifactId>
+</dependency>
+```
+
+```yaml
+scorpio:
+  protection:
+    sign:
+      paths: []
+```
+
+## 配置面
+
+见正文用法与 [配置键总表](/reference/config) 中 `protection` 段。模块前缀均为 `scorpio.protection`（auth 另涉 `sa-token.*`）。
+
+## 主路径用法
+
+@Idempotent / @RateLimit / @Lock；签名路径 opt-in。
+
+## SPI 与扩展
+
+<StrategyLegend />
+
+<SpiCard name="SignAppProvider" strategy="S-Fail" when="配置了签名路径但无应用凭据时启动失败。" />
+
+## 与其它模块的配合
+
+依赖 cache。open 复用验签结果避免 nonce 双占。
+
+## 常见失败
+
+- paths 非空且 apps 空 — 启动失败
+
+

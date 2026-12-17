@@ -1,0 +1,49 @@
+---
+title: plugin-runtime
+description: scorpio-framework-plugin-runtime 模块深潜
+---
+
+## 何时引入 / 何时不要
+
+**引入：** 进程内插件宿主。
+
+**不要引入：** 仅需协议校验。
+
+## 最小可运行
+
+```xml
+<dependency>
+  <groupId>com.lvpb.scorpio</groupId>
+  <artifactId>scorpio-framework-plugin-runtime</artifactId>
+</dependency>
+```
+
+```yaml
+scorpio:
+  plugin-runtime:
+    enabled: true
+```
+
+## 配置面
+
+见 [配置键总表](/reference/config) 中 `plugin-runtime` 段。前缀 `scorpio.plugin-runtime`。
+
+## 主路径用法
+
+IN_PROCESS 宿主；嵌套 Web 配置受宿主开关门控。
+
+## SPI 与扩展
+
+<StrategyLegend />
+
+依赖 plugin 协议。
+
+## 与其它模块的配合
+
+缺省不装配。
+
+## 常见失败
+
+- 宿主未开但嵌套配置泄漏 — 已用条件装配门控
+
+

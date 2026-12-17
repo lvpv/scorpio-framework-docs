@@ -1,0 +1,48 @@
+---
+title: expression
+description: scorpio-framework-expression 模块深潜
+---
+
+## 何时引入 / 何时不要
+
+**引入：** 公式沙箱求值。
+
+**不要引入：** 无动态公式。
+
+## 最小可运行
+
+```xml
+<dependency>
+  <groupId>com.lvpb.scorpio</groupId>
+  <artifactId>scorpio-framework-expression</artifactId>
+</dependency>
+```
+
+```yaml
+scorpio:
+  expression: {{}}
+```
+
+## 配置面
+
+见 [配置键总表](/reference/config) 中 `expression` 段。前缀 `scorpio.expression`。
+
+## 主路径用法
+
+ExpressionService / FormulaSet；内置函数；只依赖 core。
+
+## SPI 与扩展
+
+<StrategyLegend />
+
+数据 Provider 由调用方传入，不在模块内落库。
+
+## 与其它模块的配合
+
+规则编排不在本模块。
+
+## 常见失败
+
+- 函数冲突 — 注册前 removeFunction
+
+

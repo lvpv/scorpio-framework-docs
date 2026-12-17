@@ -1,0 +1,15 @@
+---
+title: 身份与会话
+description: auth oauth sso social
+---
+
+# 身份与会话
+
+涉及：[auth](/modules/auth)、[oauth](/modules/oauth)、[sso](/modules/sso)、[social](/modules/social)。
+
+- **auth**：会话薄壳；验密在业务 / oauth
+- **oauth**：授权服务器；与 auth 共用 Sa 会话约定
+- **sso**：跨应用会话传播（opt-in）
+- **social**：钉钉 / 码云等外部 IdP
+
+配方：[最小登录](/recipes/minimal-login)。完整联调：`scorpio-identity-example`。

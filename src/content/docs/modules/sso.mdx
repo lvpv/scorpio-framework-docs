@@ -1,0 +1,51 @@
+---
+title: sso
+description: scorpio-framework-sso 模块深潜
+---
+
+## 何时引入 / 何时不要
+
+**引入：** 单点登录。
+
+**不要引入：** 单应用会话。
+
+## 最小可运行
+
+```xml
+<dependency>
+  <groupId>com.lvpb.scorpio</groupId>
+  <artifactId>scorpio-framework-sso</artifactId>
+</dependency>
+```
+
+```yaml
+scorpio:
+  sso:
+    enabled: true
+```
+
+## 配置面
+
+见 [配置键总表](/reference/config) 中 `sso` 段。前缀 `scorpio.sso`。
+
+## 主路径用法
+
+会话传播门；server/client 端点。opt-in。
+
+## SPI 与扩展
+
+<StrategyLegend />
+
+<SpiCard name="SsoClientProvider" strategy="S-Fail" when="server 开启时必须提供客户端来源。" />
+
+## 与其它模块的配合
+
+依赖 auth。
+
+## 常见失败
+
+- enabled 未开 — 端点不装配
+
+## 对照示例
+
+对照 identity-example SSO 多模块。

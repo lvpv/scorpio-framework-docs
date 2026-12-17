@@ -1,0 +1,24 @@
+---
+title: SPI 索引
+description: 扩展点与缺席策略
+---
+
+# SPI 索引
+
+<StrategyLegend />
+
+| 模块 | SPI | 策略 |
+|---|---|---|
+| auth | `AuthProvider` | S-Fail |
+| auth | `ApiKeyProvider` / `IpAccessRuleSource` / `ExcludePathContributor` | S-Degrade |
+| policy | `PolicyStore` | S-Degrade |
+| protection | `SignAppProvider` | S-Fail（签名开启时） |
+| tenant | `TenantProvider` | S-Fail（多租户开） |
+| log | `LogStore` | S-Degrade |
+| mq | `OutboxStore` | S-Fail（reliable） |
+| file | 治理 Stores | S-Fail（durable） |
+| excel | `ExcelTaskStore` | S-Fail（task） |
+| job | `JobConfigStore` / `JobLogStore` | S-Fail（持久化） |
+| oauth / sso / social / open / outbound / websocket | 见各深潜页 | 多为 S-Fail 或 opt-in |
+
+详情进入对应 [模块深潜](/guide/map)。

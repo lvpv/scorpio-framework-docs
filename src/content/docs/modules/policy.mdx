@@ -1,0 +1,52 @@
+---
+title: policy
+description: scorpio-framework-policy 模块深潜
+---
+
+## 何时引入 / 何时不要
+
+**引入：** 路径级策略覆盖。
+
+**不要引入：** 全局开关足够。
+
+## 最小可运行
+
+```xml
+<dependency>
+  <groupId>com.lvpb.scorpio</groupId>
+  <artifactId>scorpio-framework-policy</artifactId>
+</dependency>
+```
+
+```yaml
+scorpio:
+  policy:
+    enabled: true
+    defaults:
+      auth: true
+      tenant: true
+```
+
+## 配置面
+
+见正文用法与 [配置键总表](/reference/config) 中 `policy` 段。模块前缀均为 `scorpio.policy`（auth 另涉 `sa-token.*`）。
+
+## 主路径用法
+
+Filter 写入 RequestPolicyContext。禁止 /** 关鉴权。
+
+## SPI 与扩展
+
+<StrategyLegend />
+
+<SpiCard name="PolicyStore" strategy="S-Degrade" when="缺席=零覆盖，走 defaults。" />
+
+## 与其它模块的配合
+
+auth / tenant / protection 消费结果。跨实例需 Redisson。
+
+## 常见失败
+
+- 改库不生效 — 未 refresh
+
+

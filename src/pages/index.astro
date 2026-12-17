@@ -1,0 +1,119 @@
+---
+import AtlasLayout from '../layouts/AtlasLayout.astro';
+import AtlasMap from '../components/AtlasMap.astro';
+import { withBase } from '../utils/paths';
+---
+
+<AtlasLayout title="Scorpio Framework" description="Scorpio Framework 机制图谱文档站">
+  <section class="hero">
+    <p class="kicker">Mechanism Atlas · v1.0.0</p>
+    <h1>按需接线的 L1 机制框架</h1>
+    <p class="lede">
+      Scorpio Framework 提供 Spring Boot 之上的机制与 SPI：统一响应、会话、缓存、文件、可靠事件……
+      引入坐标即开箱，不引则零存在感。本站按「学习路径 → 能力域 → 模块深潜」组织，帮你发挥全部能力。
+    </p>
+    <div class="cta">
+      <a class="primary" href={withBase('/start/fifteen-minutes')}>15 分钟第一条链路</a>
+      <a class="secondary" href={withBase('/guide/map')}>查看模块地图</a>
+    </div>
+  </section>
+
+  <h2>能力星图</h2>
+  <p>按 L0→L3 分层点击进入模块深潜。opt-in 模块需要显式 <code>enabled=true</code>。</p>
+  <AtlasMap />
+
+  <h2>三条入口</h2>
+  <div class="cards">
+    <a class="card" href={withBase('/start/install')}>
+      <strong>安装 BOM</strong>
+      <span>Java 21 · Boot 4.2.1 · 坐标 <code>1.0.0</code></span>
+    </a>
+    <a class="card" href={withBase('/recipes/minimal-login')}>
+      <strong>配方：最小登录</strong>
+      <span>auth + AuthProvider 最小可运行会话</span>
+    </a>
+    <a class="card" href={withBase('/reference/spi')}>
+      <strong>SPI 索引</strong>
+      <span>缺席策略与扩展点一览</span>
+    </a>
+  </div>
+</AtlasLayout>
+
+<style>
+  .hero {
+    margin-bottom: 2rem;
+  }
+  .kicker {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--copper-soft);
+    margin-bottom: 0.75rem;
+  }
+  .lede {
+    font-size: 1.08rem;
+    color: var(--ink-muted);
+    max-width: 40rem;
+  }
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-top: 1.25rem;
+  }
+  .primary,
+  .secondary {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.55rem 0.95rem;
+    border-radius: var(--radius);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .primary {
+    background: var(--copper);
+    color: #fff7f0;
+    border: 1px solid var(--copper);
+  }
+  .primary:hover {
+    background: var(--copper-soft);
+    color: #fff;
+  }
+  .secondary {
+    border: 1px solid var(--ink-line);
+    color: #e6edf3;
+  }
+  .secondary:hover {
+    border-color: var(--copper);
+    color: var(--signal);
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 0.75rem;
+    margin: 1rem 0 2rem;
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 1rem 1.05rem;
+    border: 1px solid var(--ink-line);
+    border-radius: var(--radius);
+    background: var(--ink-elevated);
+    text-decoration: none;
+    color: inherit;
+  }
+  .card:hover {
+    border-color: var(--copper);
+  }
+  .card strong {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+  }
+  .card span {
+    color: var(--ink-muted);
+    font-size: 0.9rem;
+  }
+</style>

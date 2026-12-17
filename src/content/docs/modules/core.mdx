@@ -1,0 +1,50 @@
+---
+title: core
+description: scorpio-framework-core 模块深潜
+---
+
+## 何时引入 / 何时不要
+
+**引入：** 几乎总是传递依赖；需要上下文、异常模型、JSON 工具时。
+
+**不要引入：** 单独当 Boot starter 用——core 无 AutoConfiguration。
+
+## 最小可运行
+
+```xml
+<dependency>
+  <groupId>com.lvpb.scorpio</groupId>
+  <artifactId>scorpio-framework-core</artifactId>
+</dependency>
+```
+
+```yaml
+# 无 scorpio.core 开关；由能力模块传递引入
+```
+
+## 配置面
+
+见正文用法与 [配置键总表](/reference/config) 中 `core` 段。模块前缀均为 `scorpio.core`（auth 另涉 `sa-token.*`）。
+
+## 主路径用法
+
+常用类型：`UserContext` / `TenantContext` / `TraceContext` / `RequestContext` / `ExecutionIdentityContext`；`FrameworkException`；`BusinessException`；`JsonUtils`；`ContextSnapshot`。
+
+ThreadLocal 热路径保留原始判空（见 CONVENTIONS）。
+
+## SPI 与扩展
+
+<StrategyLegend />
+
+无强制 SPI。扩展通过能力模块注册。
+
+## 与其它模块的配合
+
+能力模块应复用 core 的 JSON、异常、上下文。事件时间若需纳秒精度，不要强行走 JsonUtils 的秒级格式。
+
+## 常见失败
+
+- 在业务代码直接写 TraceContext — 写入方法标内部 API
+- 把不明异常吞掉改成业务码 — 违反异常分层
+
+

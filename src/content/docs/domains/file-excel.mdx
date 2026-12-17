@@ -1,0 +1,12 @@
+---
+title: 文件与表格
+description: file excel
+---
+
+# 文件与表格
+
+涉及：[file](/modules/file)、[excel](/modules/excel)、[crypto](/modules/crypto)。
+
+- file：本地盘默认；治理台账需要 Store（durable 档）
+- excel：`sync` / `task` 档；task 需要 `ExcelTaskStore`
+- excel 不硬依赖 file，导出通道可走 SPI

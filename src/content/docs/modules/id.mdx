@@ -1,0 +1,48 @@
+---
+title: id
+description: scorpio-framework-id 模块深潜
+---
+
+## 何时引入 / 何时不要
+
+**引入：** 需要发号或 MP ASSIGN_ID。
+
+**不要引入：** 完全自管主键。
+
+## 最小可运行
+
+```xml
+<dependency>
+  <groupId>com.lvpb.scorpio</groupId>
+  <artifactId>scorpio-framework-id</artifactId>
+</dependency>
+```
+
+```yaml
+scorpio:
+  id: {{}}
+```
+
+## 配置面
+
+见正文用法与 [配置键总表](/reference/config) 中 `id` 段。模块前缀均为 `scorpio.id`（auth 另涉 `sa-token.*`）。
+
+## 主路径用法
+
+注入 ScorpioIdService 取号；可与 MyBatis-Plus 标识生成器桥接。
+
+## SPI 与扩展
+
+<StrategyLegend />
+
+JDBC 号段协调为可选适配。
+
+## 与其它模块的配合
+
+不要在 L1 做表单流水号规则引擎。
+
+## 常见失败
+
+- 多实例冲突 — 检查协调存储
+
+

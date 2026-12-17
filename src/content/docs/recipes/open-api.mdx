@@ -1,0 +1,27 @@
+---
+title: 开放 API
+description: open + 签名
+---
+
+# 配方：开放 API
+
+## 坐标
+
+`web` + `protection` + `open`（+ 可选 `policy`）
+
+## 要点
+
+```yaml
+scorpio:
+  open:
+    enabled: true
+    paths: [/open/v1/**]
+  protection:
+    sign:
+      paths: [/open/v1/**]
+      apps:
+        demo:
+          secret-key: "..."
+```
+
+禁止 `paths: /**`。验签成功后身份为 OPENAPI。

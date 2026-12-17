@@ -1,0 +1,52 @@
+---
+title: cache
+description: scorpio-framework-cache 模块深潜
+---
+
+## 何时引入 / 何时不要
+
+**引入：** 方法缓存与身份隔离。
+
+**不要引入：** 无共享缓存需求。
+
+## 最小可运行
+
+```xml
+<dependency>
+  <groupId>com.lvpb.scorpio</groupId>
+  <artifactId>scorpio-framework-cache</artifactId>
+</dependency>
+```
+
+```yaml
+spring:
+  application:
+    name: my-app
+scorpio:
+  cache: {{}}
+```
+
+## 配置面
+
+见正文用法与 [配置键总表](/reference/config) 中 `cache` 段。模块前缀均为 `scorpio.cache`（auth 另涉 `sa-token.*`）。
+
+## 主路径用法
+
+@ScorpioCacheable / Evict / Put。应用名 hasText 后作键前缀，否则 scorpio。
+
+## SPI 与扩展
+
+<StrategyLegend />
+
+<SpiCard name="CacheStore" strategy="S-Default" when="提供默认存储；Redis 不可用时按策略降级。" />
+
+## 与其它模块的配合
+
+protection / policy 广播常依赖 Redisson。
+
+## 常见失败
+
+- 串租户 — CacheScope
+- 反序列化失败被删 — 损坏自愈
+
+

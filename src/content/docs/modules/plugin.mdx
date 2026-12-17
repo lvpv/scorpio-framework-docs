@@ -1,0 +1,49 @@
+---
+title: plugin
+description: scorpio-framework-plugin 模块深潜
+---
+
+## 何时引入 / 何时不要
+
+**引入：** 插件协议。
+
+**不要引入：** 无插件生态。
+
+## 最小可运行
+
+```xml
+<dependency>
+  <groupId>com.lvpb.scorpio</groupId>
+  <artifactId>scorpio-framework-plugin</artifactId>
+</dependency>
+```
+
+```yaml
+scorpio:
+  plugin:
+    enabled: true
+```
+
+## 配置面
+
+见 [配置键总表](/reference/config) 中 `plugin` 段。前缀 `scorpio.plugin`。
+
+## 主路径用法
+
+描述读取、签名校验、ZIP、FeatureGate、迁移计划。
+
+## SPI 与扩展
+
+<StrategyLegend />
+
+安装与市场在平台层。
+
+## 与其它模块的配合
+
+runtime 另引。
+
+## 常见失败
+
+- 描述重复键/未知字段 — 严格读取失败
+
+

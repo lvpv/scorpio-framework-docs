@@ -1,0 +1,49 @@
+---
+title: mq
+description: scorpio-framework-mq 模块深潜
+---
+
+## 何时引入 / 何时不要
+
+**引入：** 领域事件 / 可靠投递。
+
+**不要引入：** 纯同步调用。
+
+## 最小可运行
+
+```xml
+<dependency>
+  <groupId>com.lvpb.scorpio</groupId>
+  <artifactId>scorpio-framework-mq</artifactId>
+</dependency>
+```
+
+```yaml
+scorpio:
+  mq:
+    # profile: local | reliable
+```
+
+## 配置面
+
+见 [配置键总表](/reference/config) 中 `mq` 段。前缀 `scorpio.mq`。
+
+## 主路径用法
+
+SpringEventBus 本地发布；reliable 需 OutboxStore 与调度。
+
+## SPI 与扩展
+
+<StrategyLegend />
+
+<SpiCard name="OutboxStore" strategy="S-Fail" when="reliable 档必须提供 Store，禁止静默降级成普通 publish。" />
+
+## 与其它模块的配合
+
+log 可靠投递可复用。RocketMQ 传输为可选。
+
+## 常见失败
+
+- reliable 无 Store — 启动或发布失败
+
+

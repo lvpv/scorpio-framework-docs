@@ -1,0 +1,29 @@
+---
+import { getCollection, render } from 'astro:content';
+import DocLayout from '../layouts/DocLayout.astro';
+import ModuleHero from '../components/ModuleHero.astro';
+import StrategyLegend from '../components/StrategyLegend.astro';
+import SpiCard from '../components/SpiCard.astro';
+import DepChip from '../components/DepChip.astro';
+import ModuleBadge from '../components/ModuleBadge.astro';
+import { modulesById } from '../data/modules';
+
+export async function getStaticPaths() {
+  const docs = await getCollection('docs', ({ data }) => !data.draft);
+  return docs.map((doc) => ({
+    params: { slug: doc.id },
+    props: { doc },
+  }));
+}
+
+const { doc } = Astro.props;
+const { Content } = await render(doc);
+const moduleMeta = doc.id.startsWith('modules/')
+  ? modulesById[doc.id.replace('modules/', '')]
+  : undefined;
+---
+
+<DocLayout title={doc.data.title} description={doc.data.description}>
+  {moduleMeta && <ModuleHero module={moduleMeta} />}
+  <Content components={{ StrategyLegend, SpiCard, DepChip, ModuleBadge }} />
+</DocLayout>

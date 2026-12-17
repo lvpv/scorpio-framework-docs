@@ -1,0 +1,47 @@
+---
+title: dynamic
+description: scorpio-framework-dynamic 模块深潜
+---
+
+## 何时引入 / 何时不要
+
+**引入：** 动态 SQL/DDL。
+
+**不要引入：** 仅静态 Mapper。
+
+## 最小可运行
+
+```xml
+<dependency>
+  <groupId>com.lvpb.scorpio</groupId>
+  <artifactId>scorpio-framework-dynamic</artifactId>
+</dependency>
+```
+
+```yaml
+# 无 Boot 强开关；API 直调
+```
+
+## 配置面
+
+见 [配置键总表](/reference/config) 中 `dynamic` 段。前缀 `scorpio.dynamic`。
+
+## 主路径用法
+
+QuerySpec / UpdateSpec / DDL 方言构建；标识符安全校验。
+
+## SPI 与扩展
+
+<StrategyLegend />
+
+无强制 SPI。
+
+## 与其它模块的配合
+
+只依赖 core；无 Spring StringUtils，空白判断用 Objects。
+
+## 常见失败
+
+- 标识符非法 — SafeIdentifier 拒绝
+
+

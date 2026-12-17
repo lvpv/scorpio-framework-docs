@@ -1,0 +1,19 @@
+---
+title: 设计铁律
+description: 用户可读的核心约束
+---
+
+# 设计铁律
+
+下列条文改写自框架验收标准，阅读文档与实现 SPI 时以此为准。
+
+1. **机制服务任意项目** — 空业务项目只引 `web` 就能跑统一响应与异常。
+2. **不引则零存在感** — 无类加载副作用、无强制 Bean、无无故启动校验。
+3. **引 jar 即默认；防线显式打开** — oauth / sso / datapermission / open 等必须 `enabled=true`。
+4. **SPI 三策略** — 缺席时 **S-Fail**（必须有）、**S-Default**（自带默认）、**S-Degrade**（降级可跑）。
+5. **生产 jar 零业务表** — DDL 脚本可由使用方执行；框架不自动跑业务迁移。
+6. **core 零 Boot** — 无 AutoConfiguration、无 Servlet、无 ORM。
+7. **异常分层** — 机制失败用 `FrameworkException` + 模块 Reason；协议结果才用 11 位业务码。
+8. **模块要配合** — A 的缺省档位不能把 B 打成每次请求失败；缺依赖时降级并写明开关。
+
+完整工程规范见框架仓 `CONVENTIONS.md`。

@@ -1,0 +1,12 @@
+---
+title: 缓存与发号
+description: cache id
+---
+
+# 缓存与发号
+
+涉及：[cache](/modules/cache)、[id](/modules/id)。
+
+- 缓存注解、多级存储、身份隔离段
+- Redis 不可用时的 fail-open / 降级需在配置中理解清楚
+- 发号：`ScorpioIdService`；MP `ASSIGN_ID` 桥在 id 模块

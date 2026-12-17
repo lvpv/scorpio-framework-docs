@@ -1,0 +1,74 @@
+---
+import ModuleBadge from './ModuleBadge.astro';
+import DepChip from './DepChip.astro';
+import type { FrameworkModule } from '../data/modules';
+
+interface Props {
+  module: FrameworkModule;
+}
+
+const { module: m } = Astro.props;
+---
+
+<header class="hero">
+  <div class="eyebrow">
+    <ModuleBadge level={m.level} optIn={m.optIn} />
+    <code class="artifact">{m.artifact}</code>
+  </div>
+  <h1>{m.title}</h1>
+  <p class="blurb">{m.blurb}</p>
+  {m.depends.length > 0 && (
+    <div class="deps">
+      <span>依赖</span>
+      {m.depends.map((d) => <DepChip id={d} />)}
+    </div>
+  )}
+</header>
+
+<style>
+  .hero {
+    margin-bottom: 1.75rem;
+    padding: 1.25rem 1.35rem;
+    background: var(--paper);
+    color: var(--paper-ink);
+    border-radius: var(--radius);
+    border: 1px solid color-mix(in srgb, var(--copper) 35%, transparent);
+  }
+  .eyebrow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    align-items: center;
+    margin-bottom: 0.85rem;
+  }
+  .artifact {
+    font-size: 0.78rem;
+    color: #5c564e;
+    background: transparent;
+    border: none;
+    padding: 0;
+  }
+  h1 {
+    color: var(--paper-ink);
+    margin-bottom: 0.4rem;
+  }
+  .blurb {
+    margin: 0 0 0.85rem;
+    color: #4a453e;
+    font-size: 1.05rem;
+  }
+  .deps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    align-items: center;
+  }
+  .deps > span {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #6a645c;
+    margin-right: 0.25rem;
+  }
+</style>

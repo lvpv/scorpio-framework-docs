@@ -1,0 +1,51 @@
+---
+title: datasource
+description: scorpio-framework-datasource 模块深潜
+---
+
+## 何时引入 / 何时不要
+
+**引入：** 多数据源或租户独立库。
+
+**不要引入：** 单一 DataSource。
+
+## 最小可运行
+
+```xml
+<dependency>
+  <groupId>com.lvpb.scorpio</groupId>
+  <artifactId>scorpio-framework-datasource</artifactId>
+</dependency>
+```
+
+```yaml
+scorpio:
+  datasource:
+    flyway:
+      enabled: false
+```
+
+## 配置面
+
+见正文用法与 [配置键总表](/reference/config) 中 `datasource` 段。模块前缀均为 `scorpio.datasource`（auth 另涉 `sa-token.*`）。
+
+## 主路径用法
+
+动态数据源 + 驱动白名单。主库 Flyway 归 SB；本模块编排非主源。禁止 druid-spring-boot starter。
+
+## SPI 与扩展
+
+<StrategyLegend />
+
+无强制业务 SPI。
+
+## 与其它模块的配合
+
+与 tenant DATABASE 开通配合。
+
+## 常见失败
+
+- 启动挂死 — 误用 druid-spring-boot starter
+- 非主库未迁移 — flyway.enabled
+
+

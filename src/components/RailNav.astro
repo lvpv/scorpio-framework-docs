@@ -1,0 +1,87 @@
+---
+import { nav } from '../data/nav';
+import { withBase } from '../utils/paths';
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+const normalize = (p: string) => p.replace(/\/$/, '') || '/';
+const current = normalize(currentPath.replace(import.meta.env.BASE_URL.replace(/\/$/, ''), '') || '/');
+---
+
+<nav class="rail" aria-label="文档导航">
+  {nav.map((section) => (
+    <div class="section">
+      <div class="section-title">{section.title}</div>
+      <ul>
+        {section.items.map((item) => {
+          const active = current === normalize(item.href) || current.startsWith(normalize(item.href) + '/');
+          return (
+            <li>
+              <a class={active ? 'active' : undefined} href={withBase(item.href)} aria-current={active ? 'page' : undefined}>
+                <span class="tick" aria-hidden="true" />
+                {item.label}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  ))}
+</nav>
+
+<style>
+  .rail {
+    padding: 1rem 0.75rem 2rem;
+  }
+  .section + .section {
+    margin-top: 1.15rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--ink-line);
+  }
+  .section-title {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    padding: 0 0.55rem 0.45rem;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  a {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.32rem 0.55rem;
+    color: #c9d1d9;
+    text-decoration: none;
+    border-radius: var(--radius);
+    font-size: 0.92rem;
+  }
+  a:hover {
+    background: var(--ink-elevated);
+    color: var(--signal);
+  }
+  a.active {
+    background: color-mix(in srgb, var(--copper) 16%, var(--ink-elevated));
+    color: var(--signal);
+  }
+  .tick {
+    width: 0.35rem;
+    height: 0.35rem;
+    border-radius: 50%;
+    background: transparent;
+    border: 1px solid var(--ink-line);
+    flex: none;
+  }
+  a.active .tick {
+    background: var(--copper);
+    border-color: var(--copper);
+  }
+</style>

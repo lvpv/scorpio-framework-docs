@@ -1,0 +1,49 @@
+---
+title: file
+description: scorpio-framework-file 模块深潜
+---
+
+## 何时引入 / 何时不要
+
+**引入：** 对象存储与上传协议。
+
+**不要引入：** 无文件能力。
+
+## 最小可运行
+
+```xml
+<dependency>
+  <groupId>com.lvpb.scorpio</groupId>
+  <artifactId>scorpio-framework-file</artifactId>
+</dependency>
+```
+
+```yaml
+scorpio:
+  file:
+    # storage: local | s3
+```
+
+## 配置面
+
+见 [配置键总表](/reference/config) 中 `file` 段。前缀 `scorpio.file`。
+
+## 主路径用法
+
+本地盘默认；S3 兼容适配。治理台账在 durable 档需要 Store。
+
+## SPI 与扩展
+
+<StrategyLegend />
+
+<SpiCard name="File stores" strategy="S-Fail" when="durable 治理档缺 Store 失败；simple 档可无台账。" />
+
+## 与其它模块的配合
+
+加密桥接 crypto；excel 可选通道。
+
+## 常见失败
+
+- 类型不允许 / 超限 — 校验器与 web 413
+
+

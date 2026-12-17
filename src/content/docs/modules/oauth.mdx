@@ -1,0 +1,51 @@
+---
+title: oauth
+description: scorpio-framework-oauth 模块深潜
+---
+
+## 何时引入 / 何时不要
+
+**引入：** OAuth2/OIDC 授权服务器。
+
+**不要引入：** 仅自有会话登录。
+
+## 最小可运行
+
+```xml
+<dependency>
+  <groupId>com.lvpb.scorpio</groupId>
+  <artifactId>scorpio-framework-oauth</artifactId>
+</dependency>
+```
+
+```yaml
+scorpio:
+  oauth:
+    enabled: true
+```
+
+## 配置面
+
+见 [配置键总表](/reference/config) 中 `oauth` 段。前缀 `scorpio.oauth`。
+
+## 主路径用法
+
+/oauth2/token 等端点；PKCE；OIDC discovery/JWKS。与 auth 共用票。
+
+## SPI 与扩展
+
+<StrategyLegend />
+
+<SpiCard name="客户端/验身 SPI" strategy="S-Fail" when="必须提供客户端登记与用户验身。" />
+
+## 与其它模块的配合
+
+强制影响 auth autoRenew=false。
+
+## 常见失败
+
+- enabled 未开
+
+## 对照示例
+
+对照 identity-example oauth 模块。

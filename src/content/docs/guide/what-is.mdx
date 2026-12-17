@@ -1,0 +1,29 @@
+---
+title: 这是什么
+description: Scorpio Framework 定位与边界
+---
+
+# 这是什么 / 不是什么
+
+**Scorpio Framework** 是 Spring Boot 之上的 **L1 机制层**：统一响应、会话、缓存、租户、文件、可靠事件等能力以独立 Maven 坐标提供。你按需引入 jar，接通 SPI，即可在任意业务项目中使用——不绑定低代码平台。
+
+## 是
+
+- 机制 + SPI：生产代码零业务表、零 Mapper、零自动建表
+- 引 jar 即合理默认；防线类（oauth / sso / datapermission / open 等）显式 `enabled=true`
+- 全家同版本：`com.lvpb.scorpio` / `scorpio-framework-*` / 当前 **1.0.0**
+- 对齐 Boot **4.2.1**、Java **21**
+
+## 不是
+
+- 不是用户 / 组织 / 菜单 / 字典等业务域（那是平台 L2）
+- 不是 Flowable / 表单设计器 / 应用中心
+- 不是「场景套餐 Starter」——没有把 20 个模块捆成一个超级依赖
+- 不是对 Sa-Token / Quartz / Redisson 的平行重写；多数是薄壳与契约
+
+## 怎么读本站
+
+1. **上手**：15 分钟跑通 web，再叠 mybatis / auth  
+2. **能力域**：按场景理解模块如何配合  
+3. **模块深潜**：固定模板（配置 / 用法 / SPI / 误伤开关）  
+4. **配方**：可复制场景；完整身份联调见仓外 `scorpio-identity-example`

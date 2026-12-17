@@ -1,0 +1,51 @@
+---
+title: web
+description: scorpio-framework-web 模块深潜
+---
+
+## 何时引入 / 何时不要
+
+**引入：** 任何 HTTP API 服务。
+
+**不要引入：** 纯批处理 / 非 Web 进程（可只用 core）。
+
+## 最小可运行
+
+```xml
+<dependency>
+  <groupId>com.lvpb.scorpio</groupId>
+  <artifactId>scorpio-framework-web</artifactId>
+</dependency>
+```
+
+```yaml
+scorpio:
+  web: {{}}
+```
+
+## 配置面
+
+见正文用法与 [配置键总表](/reference/config) 中 `web` 段。模块前缀均为 `scorpio.web`（auth 另涉 `sa-token.*`）。
+
+## 主路径用法
+
+引入即装配：全局异常翻译、Trace 过滤器、安全响应头、Jackson 大数序列化。控制器直接返回 DTO；框架负责信封与错误体。
+
+## SPI 与扩展
+
+<StrategyLegend />
+
+无强制 SPI。
+
+## 与其它模块的配合
+
+与 auth / policy / open 的 Filter 顺序有约定。文件上传超限映射 413。
+
+## 常见失败
+
+- 业务异常被兑成系统内部错误 — 检查抛错类型
+- 安全头过严 — 按 ScorpioWebProperties 调整
+
+## 对照示例
+
+教学切片：`examples/hello-web`。

@@ -1,0 +1,48 @@
+---
+title: log
+description: scorpio-framework-log 模块深潜
+---
+
+## 何时引入 / 何时不要
+
+**引入：** 需要操作日志采集。
+
+**不要引入：** 完全自建审计。
+
+## 最小可运行
+
+```xml
+<dependency>
+  <groupId>com.lvpb.scorpio</groupId>
+  <artifactId>scorpio-framework-log</artifactId>
+</dependency>
+```
+
+```yaml
+scorpio:
+  log: {{}}
+```
+
+## 配置面
+
+见正文用法与 [配置键总表](/reference/config) 中 `log` 段。模块前缀均为 `scorpio.log`（auth 另涉 `sa-token.*`）。
+
+## 主路径用法
+
+使用 @OperationLog，显式 OperationType。无 LogStore 时结构化日志 + WARN。
+
+## SPI 与扩展
+
+<StrategyLegend />
+
+<SpiCard name="LogStore" strategy="S-Degrade" when="缺席只打日志不落库；可靠档另需 mq Outbox。" />
+
+## 与其它模块的配合
+
+与 mq 可靠投递配合时确认消费者落 Store。默认不记载荷。
+
+## 常见失败
+
+- 有注解无记录 — 检查切面与上下文快照
+
+

@@ -1,0 +1,49 @@
+---
+title: excel
+description: scorpio-framework-excel 模块深潜
+---
+
+## 何时引入 / 何时不要
+
+**引入：** 导入导出。
+
+**不要引入：** 无表格吞吐。
+
+## 最小可运行
+
+```xml
+<dependency>
+  <groupId>com.lvpb.scorpio</groupId>
+  <artifactId>scorpio-framework-excel</artifactId>
+</dependency>
+```
+
+```yaml
+scorpio:
+  excel:
+    profile: sync
+```
+
+## 配置面
+
+见 [配置键总表](/reference/config) 中 `excel` 段。前缀 `scorpio.excel`。
+
+## 主路径用法
+
+sync 即时；task 异步需 ExcelTaskStore。列规则随任务快照。
+
+## SPI 与扩展
+
+<StrategyLegend />
+
+<SpiCard name="ExcelTaskStore" strategy="S-Fail" when="task 档必须提供任务存储（可为内存实现）。" />
+
+## 与其它模块的配合
+
+不硬依赖 file。
+
+## 常见失败
+
+- 超行数 — 调上限或改 task
+
+

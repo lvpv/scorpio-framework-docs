@@ -1,0 +1,21 @@
+---
+title: 最小登录会话
+description: auth 最小配方
+---
+
+# 配方：最小登录会话
+
+## 坐标
+
+`web` + `auth`（+ 实现 `AuthProvider`）
+
+## 步骤
+
+1. 引入依赖  
+2. `@Bean AuthProvider` 返回角色/权限  
+3. 业务验密成功后 `authSession.login(...)`  
+4. 前端带 `Authorization: Bearer <token>`
+
+## 对照
+
+见 [identity-example 对照表](/reference/identity-example)。

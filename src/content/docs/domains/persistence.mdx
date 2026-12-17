@@ -1,0 +1,15 @@
+---
+title: 持久化与租户
+description: mybatis tenant datasource
+---
+
+# 持久化与租户
+
+涉及：[mybatis](/modules/mybatis)、[datasource](/modules/datasource)、[tenant](/modules/tenant)、[datapermission](/modules/datapermission)、[dynamic](/modules/dynamic)。
+
+- 单库：`mybatis` 足够
+- 多数据源 / 租户库：`datasource` + `tenant` DATABASE 模式
+- 行级权限：`datapermission`（opt-in）
+- 动态表结构：`dynamic`
+
+无租户上下文时，翻译 / 缓存等模块**禁止**把租户写成 `1`。

@@ -1,0 +1,51 @@
+---
+title: open
+description: scorpio-framework-open 模块深潜
+---
+
+## 何时引入 / 何时不要
+
+**引入：** 开放 API 防线。
+
+**不要引入：** 仅内部会话 API。
+
+## 最小可运行
+
+```xml
+<dependency>
+  <groupId>com.lvpb.scorpio</groupId>
+  <artifactId>scorpio-framework-open</artifactId>
+</dependency>
+```
+
+```yaml
+scorpio:
+  open:
+    enabled: true
+    paths:
+      - /open/v1/**
+```
+
+## 配置面
+
+见 [配置键总表](/reference/config) 中 `open` 段。前缀 `scorpio.open`。
+
+## 主路径用法
+
+加防线、验签、审计事件；禁止 paths=/**。opt-in fail-closed。
+
+## SPI 与扩展
+
+<StrategyLegend />
+
+<SpiCard name="OpenApiPolicyStore" strategy="S-Degrade" when="策略可降级；开启后整体 fail-closed。" />
+
+## 与其它模块的配合
+
+依赖 web+protection。
+
+## 常见失败
+
+- 路径过宽 — 启动或安全校验拒绝
+
+

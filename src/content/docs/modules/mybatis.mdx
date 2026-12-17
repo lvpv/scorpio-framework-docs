@@ -1,0 +1,48 @@
+---
+title: mybatis
+description: scorpio-framework-mybatis 模块深潜
+---
+
+## 何时引入 / 何时不要
+
+**引入：** 使用 MyBatis-Plus 的持久化应用。
+
+**不要引入：** 无 JDBC / 纯缓存服务。
+
+## 最小可运行
+
+```xml
+<dependency>
+  <groupId>com.lvpb.scorpio</groupId>
+  <artifactId>scorpio-framework-mybatis</artifactId>
+</dependency>
+```
+
+```yaml
+# 数据源按 Spring 常规配置；字段加密需 crypto
+```
+
+## 配置面
+
+见正文用法与 [配置键总表](/reference/config) 中 `mybatis` 段。模块前缀均为 `scorpio.mybatis`（auth 另涉 `sa-token.*`）。
+
+## 主路径用法
+
+实体继承 BaseEntity / LogicDeleteEntity；审计填充；@EncryptedField；分页 COUNT(1) 兼容补丁。无身份时 createBy 保持 null。
+
+## SPI 与扩展
+
+<StrategyLegend />
+
+<SpiCard name="TextEncryptor" strategy="S-Fail" when="声明了加密字段但未提供加密器时，启动断言失败。" />
+
+## 与其它模块的配合
+
+与 crypto、tenant、datapermission、id 配合。
+
+## 常见失败
+
+- 非 FPC1 密文拒读 — 先迁移
+- 审计人为空 — 检查 UserContext
+
+

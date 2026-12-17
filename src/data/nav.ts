@@ -1,0 +1,98 @@
+export interface NavItem {
+  href: string;
+  label: string;
+}
+
+export interface NavSection {
+  title: string;
+  items: NavItem[];
+}
+
+export const nav: NavSection[] = [
+  {
+    title: '导读',
+    items: [
+      { href: '/guide/what-is', label: '这是什么' },
+      { href: '/guide/map', label: '模块地图' },
+      { href: '/guide/principles', label: '设计铁律' },
+      { href: '/guide/version', label: '版本与兼容' },
+    ],
+  },
+  {
+    title: '上手',
+    items: [
+      { href: '/start/install', label: '环境与 BOM' },
+      { href: '/start/fifteen-minutes', label: '15 分钟第一条链路' },
+      { href: '/start/mybatis-layer', label: '再加 mybatis' },
+      { href: '/start/first-auth', label: '第一条鉴权链路' },
+    ],
+  },
+  {
+    title: '能力域',
+    items: [
+      { href: '/domains/http', label: 'HTTP 与异常' },
+      { href: '/domains/persistence', label: '持久化与租户' },
+      { href: '/domains/identity', label: '身份与会话' },
+      { href: '/domains/guard', label: '防护与策略' },
+      { href: '/domains/cache-id', label: '缓存与发号' },
+      { href: '/domains/async', label: '消息与任务' },
+      { href: '/domains/file-excel', label: '文件与表格' },
+      { href: '/domains/expression-trans', label: '表达式与翻译' },
+      { href: '/domains/edge', label: '出站与实时' },
+      { href: '/domains/plugin', label: '插件协议' },
+    ],
+  },
+  {
+    title: '模块深潜',
+    items: [
+      { href: '/modules/core', label: 'core' },
+      { href: '/modules/web', label: 'web' },
+      { href: '/modules/mybatis', label: 'mybatis' },
+      { href: '/modules/id', label: 'id' },
+      { href: '/modules/log', label: 'log' },
+      { href: '/modules/datasource', label: 'datasource' },
+      { href: '/modules/tenant', label: 'tenant' },
+      { href: '/modules/cache', label: 'cache' },
+      { href: '/modules/crypto', label: 'crypto' },
+      { href: '/modules/protection', label: 'protection' },
+      { href: '/modules/policy', label: 'policy' },
+      { href: '/modules/auth', label: 'auth' },
+      { href: '/modules/datapermission', label: 'datapermission' },
+      { href: '/modules/trans', label: 'trans' },
+      { href: '/modules/mq', label: 'mq' },
+      { href: '/modules/expression', label: 'expression' },
+      { href: '/modules/file', label: 'file' },
+      { href: '/modules/excel', label: 'excel' },
+      { href: '/modules/job', label: 'job' },
+      { href: '/modules/dynamic', label: 'dynamic' },
+      { href: '/modules/sso', label: 'sso' },
+      { href: '/modules/social', label: 'social' },
+      { href: '/modules/oauth', label: 'oauth' },
+      { href: '/modules/open', label: 'open' },
+      { href: '/modules/outbound', label: 'outbound' },
+      { href: '/modules/websocket', label: 'websocket' },
+      { href: '/modules/plugin', label: 'plugin' },
+      { href: '/modules/plugin-runtime', label: 'plugin-runtime' },
+    ],
+  },
+  {
+    title: '配方',
+    items: [
+      { href: '/recipes/api-only', label: '仅 API 服务' },
+      { href: '/recipes/multi-tenant', label: '多租户 SaaS' },
+      { href: '/recipes/open-api', label: '开放 API' },
+      { href: '/recipes/reliable-events', label: '可靠事件' },
+      { href: '/recipes/file-governance', label: '文件治理档' },
+      { href: '/recipes/minimal-login', label: '最小登录会话' },
+    ],
+  },
+  {
+    title: '参考',
+    items: [
+      { href: '/reference/config', label: '配置键总表' },
+      { href: '/reference/spi', label: 'SPI 索引' },
+      { href: '/reference/reasons', label: '异常与 Reason' },
+      { href: '/reference/identity-example', label: 'identity-example 对照' },
+    ],
+  },
+];

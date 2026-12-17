@@ -1,0 +1,50 @@
+---
+title: job
+description: scorpio-framework-job 模块深潜
+---
+
+## 何时引入 / 何时不要
+
+**引入：** 定时调度。
+
+**不要引入：** 无调度；或用外部调度器。
+
+## 最小可运行
+
+```xml
+<dependency>
+  <groupId>com.lvpb.scorpio</groupId>
+  <artifactId>scorpio-framework-job</artifactId>
+</dependency>
+```
+
+```yaml
+# 依赖即开关：需要调度才引入本模块
+scorpio:
+  job:
+    enabled: true
+```
+
+## 配置面
+
+见 [配置键总表](/reference/config) 中 `job` 段。前缀 `scorpio.job`。
+
+## 主路径用法
+
+Quartz 壳；任务日志清理；重试走 Trigger 元数据。
+
+## SPI 与扩展
+
+<StrategyLegend />
+
+<SpiCard name="JobConfigStore / JobLogStore" strategy="S-Fail" when="要持久化任务配置与日志时必须提供。" />
+
+## 与其它模块的配合
+
+不要用 enabled=false 代替「别引 jar」。
+
+## 常见失败
+
+- 缺 Store — 启动防线拦截
+
+

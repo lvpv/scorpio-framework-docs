@@ -1,0 +1,17 @@
+---
+title: 可靠事件
+description: mq Outbox
+---
+
+# 配方：可靠事件
+
+## 坐标
+
+`mq`（+ 业务侧 `OutboxStore` 实现）
+
+## 要点
+
+- `local`：进程内事件，默认可跑
+- `reliable`：必须有 OutboxStore **与**调度/投递；禁止当成普通 publish
+
+日志可靠档同理：投递后落 `LogStore`。

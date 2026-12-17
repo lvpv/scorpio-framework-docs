@@ -1,0 +1,50 @@
+---
+title: tenant
+description: scorpio-framework-tenant 模块深潜
+---
+
+## 何时引入 / 何时不要
+
+**引入：** 多租户 FIELD 或 DATABASE。
+
+**不要引入：** 永远单租户且不需要租户列。
+
+## 最小可运行
+
+```xml
+<dependency>
+  <groupId>com.lvpb.scorpio</groupId>
+  <artifactId>scorpio-framework-tenant</artifactId>
+</dependency>
+```
+
+```yaml
+scorpio:
+  tenant:
+    enabled: true
+```
+
+## 配置面
+
+见正文用法与 [配置键总表](/reference/config) 中 `tenant` 段。模块前缀均为 `scorpio.tenant`（auth 另涉 `sa-token.*`）。
+
+## 主路径用法
+
+TenantContext；行处理器；DATABASE 库路由与开通编排。
+
+## SPI 与扩展
+
+<StrategyLegend />
+
+<SpiCard name="TenantProvider" strategy="S-Fail" when="多租户开启时必须能解析租户。" />
+
+## 与其它模块的配合
+
+与 datasource、mybatis、cache、trans 配合。无租户禁止默认写成 1。
+
+## 常见失败
+
+- 查不到数据 — 租户条件 / ignore
+- 开通跳过迁移 — 未开 flyway
+
+
