@@ -38,14 +38,14 @@ description: 扩展点、缺席策略与触发条件
 | expression | `FormulaFunctionProvider` | S-Degrade | 纯函数，只在启动期注册 |
 | expression | `LookupDataProvider` | S-Fail | 公式用到 LOOKUP 时 |
 | expression | `AggregateDataProvider` | S-Fail | 公式用到聚合时 |
-| file | `FileMetadataStore` 等治理 Store | S-Fail | `library`/`ops` 且 `persistence=durable` |
-| file | 治理 Store | S-Degrade | `path` / `object` / `transfer` 可以没有台账 |
+| file | 七个治理 Store | S-Default | `profile=library` 且一个都没有时注册进程内台账并告警。`durable` 仍是内存时只 WARN |
+| file | 七个治理 Store | S-Fail | `ops` 缺任一即 `FILE_STORE_REQUIRED`。path 档不能出现 Store，且 `governance` 必须为 false |
 | excel | `ExcelTaskStore` | S-Default | `profile=task` 且未注册时，内存实现 + WARN。重启丢失 |
 | excel | `ExcelFileChannel` | S-Fail | task 档必须 `supportsTaskArtifacts()` |
 | excel | `ExcelImportHandler` | S-Fail | 提交导入时按 `code()` 查找 |
 | excel | `ExcelDataSource` | S-Fail | 提交导出时按 `code()` 查找 |
 | excel | `ExcelDictProvider` / `ExcelMasker` | S-Degrade | 可桥接 trans / crypto |
-| job | `JobConfigStore` / `JobLogStore` | S-Fail | 持久化档。memory 档有进程内缺省 |
+| job | `JobConfigStore` / `JobLogStore` | S-Default | 未注册时用进程内实现并告警，重启即丢。`profile=jdbc` 另需 DataSource |
 | oauth | `OauthUserAuthenticator` | S-Fail | 打开的 password / sms / qr / social 都要能验身 |
 | oauth | `OauthUserInfoLoader` | S-Degrade | `/oauth2/userinfo` 的业务声明 |
 | sso | `SsoClientProvider` | S-Fail | `server.enabled=true` 且官方 `sa-token.sso-server.clients` 也为空。只写 yml 客户端则可省略 SPI |

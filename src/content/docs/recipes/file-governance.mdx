@@ -28,7 +28,9 @@ description: library / ops 台账、配额与授权；path 档只做磁盘 URL
   → durable：下载审计可写 FileDownloadLogStore
 ```
 
-simple / path：可以没有台账。`persistence=durable` 的治理 Store 缺一套就 **S-Fail**。
+`path` / `object` / `transfer` 不能带台账 Store，且 `governance` 必须是 false，否则 `FILE_PROFILE_MISCONFIGURED`。`profile` 留空且没有任何 Store 时会解析成 `path` 并把 governance 收成 false。已经有 Store 却没写 profile，同样失败。
+
+`profile=library` 且七个 Store 一个都没有时，框架注册进程内台账并告警，重启即丢。`persistence=durable` 但仍是这份内存实现时，只 WARN，不会改成失败。`ops` 没有这套内存兜底，缺任一 Store 则 `FILE_STORE_REQUIRED`。
 
 ## 完整依赖清单
 
@@ -54,6 +56,7 @@ scorpio:
   file:
     enabled: true
     profile: path
+    governance: false
     domain: https://files.example.com
     public-path-prefix: /files
     exposure: embedded
@@ -94,7 +97,7 @@ scorpio:
 
 ## 关键 Java
 
-durable 档需要的 Store（名称即契约，缺席 **S-Fail**）：
+生产 JDBC 台账要实现这七个接口。library 在一个都没有时用进程内兜底；ops 缺任一即启动失败：
 
 - `FileMetadataStore`、`FileBlobStore`
 - `FileGrantStore`、`FileUsageStore`
@@ -110,7 +113,7 @@ durable 档需要的 Store（名称即契约，缺席 **S-Fail**）：
 1. path 档上传一张 png，得到带 `domain` + `public-path-prefix` 的 URL，库中无文件台账表写入。
 2. 上传 `.jsp` 或 `.html` 被拒绝。
 3. 超过 `max-file-size` 失败；HTTP 层超限时是 413。
-4. `profile=library` 且 `persistence=durable`，缺任一治理 Store 时启动失败。
+4. `profile=library` 且七个 Store 都没有：能启动，日志有进程内台账 WARN。`persistence=durable` 时再多一条「重启即丢」。`profile=ops` 且缺 Store：启动失败，`FILE_STORE_REQUIRED`。
 5. 无租户上下文调用 library 上传，在 `require-tenant=true` 时被拒绝。
 6. 短票在 `presigned-url-ttl` 之后失效；轮换期旧密钥仍能验过一个 TTL。
 
@@ -118,7 +121,7 @@ durable 档需要的 Store（名称即契约，缺席 **S-Fail**）：
 
 | 现象 | 先看 |
 |---|---|
-| 有 Store 但启动失败 | `profile` 仍为空。有 Store 时必须显式 `library` 或 `ops` |
+| 有 Store 但启动失败 | `profile` 仍为空，或 path 档 `governance` 仍是 true |
 | path 档启动失败 | `domain` 为空或带了路径 |
 | 合法的 xlsx 被拒 | 不在 `allowed-types`，且 `allow-all-types=false` |
 | 配额不生效 | `governance=false`，或 `max-tenant-bytes` 未按预期 |

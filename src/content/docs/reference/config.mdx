@@ -278,7 +278,7 @@ Redis 拓扑用 `spring.data.redis.*`。
 | `audit.preview-audit-enabled` | `false` |
 | `audit.retention` | `180d` |
 
-`profile` 合法值：`path`、`object`、`transfer`、`library`、`ops`。
+`profile` 合法值：`path`、`object`、`transfer`、`library`、`ops`。path 三档必须 `governance=false`，且不能同时存在台账 Store。空 profile 且已有 Store 时启动失败。
 
 ## excel · `scorpio.excel`
 
