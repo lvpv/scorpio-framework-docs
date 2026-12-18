@@ -22,7 +22,7 @@ description: scorpio-framework-file 模块深潜
 - 演示会重启即丢：`profile=library` 且不注册 JDBC Store。装配放入 `InMemoryFileLedger`（`ephemeral`）并 WARN。
 - 生产台账：`persistence=durable`，七个 Store 全部由业务 JDBC 实现。若仍是进程内实现，启动只 WARN「重启即丢」，不会假装已经落库。
 - 配额：`governance=true`（library/ops 默认）时检查租户总容量 `max-tenant-bytes`。`governance=false` 跳过配额和占用汇总，单文件上限和受众照旧。
-- 公开读：上传时显式 `FileAudience.PUBLIC`。稳定路径 `{public-content-path-prefix}/{fileId}/content`。`TENANT` 只给本租户登录成员。
+- 公开读：上传时显式 `FileAudience.PUBLIC`。稳定路径是公开前缀、文件号、`content` 三段。`TENANT` 只给本租户登录成员。
 - Excel 大表：任务档要求本模块是 `library` 或 `ops`，见 [excel](/modules/excel)。
 
 `profile` 留空：没有任何台账 Store 时解析为 `path`，并把 `governance` 收成 `false`。已经有任一 Store 却没写 profile，启动 `FILE_PROFILE_MISCONFIGURED`，必须显式写 `library` 或 `ops`。
@@ -111,7 +111,9 @@ path：
 ```java
 FilePutResult saved = fileService.put(FileUploadCommand.builder()
         .originalName("cover.png")
-        .content(input)
+        .stream(input)
+        .contentType("image/png")
+        .instantUploadEnabled(true)
         .build());
 String url = saved.url();
 InputStream again = fileService.readByKey(saved.objectKey());
@@ -122,8 +124,10 @@ library：
 ```java
 FileMetadata meta = fileService.upload(FileUploadCommand.builder()
         .originalName("contract.pdf")
-        .content(input)
+        .stream(input)
+        .contentType("application/pdf")
         .audience(FileAudience.PRIVATE)
+        .instantUploadEnabled(true)
         .build());
 InputStream body = fileService.readContent(meta.fileId(), ReadPurpose.DOWNLOAD);
 String ticket = fileService.presign(meta.fileId(), Duration.ofMinutes(5));

@@ -67,11 +67,11 @@ scorpio:
 | `sign.paths` | list | 空 | Ant 路径，非空才启用路径域验签 |
 | `sign.exclude-paths` | list | 空 | 域内豁免 |
 | `sign.window` | duration | `300s` | `abs(now-timestamp)` 上限 |
-| `sign.apps.{appId}.secret-key` | string | 无 | 当前 HMAC 密钥 |
-| `sign.apps.{appId}.previous-key` | string | 空 | 轮换重叠窗 |
-| `sign.apps.{appId}.tenant-id` | long | 空 | 验签成功后写入租户（已有租户不覆盖） |
-| `sign.apps.{appId}.service-user-id` | long | 空 | 审计主体 |
-| `sign.apps.{appId}.rate-limit-qps` | int | 空 | 空=不限，`0`=显式熔断 |
+| `sign.apps.*.secret-key` | string | 无 | 当前 HMAC 密钥，`*` 为 appId |
+| `sign.apps.*.previous-key` | string | 空 | 轮换重叠窗 |
+| `sign.apps.*.tenant-id` | long | 空 | 验签成功后写入租户（已有租户不覆盖） |
+| `sign.apps.*.service-user-id` | long | 空 | 审计主体 |
+| `sign.apps.*.rate-limit-qps` | int | 空 | 空=不限，`0`=显式熔断 |
 | `circuit-breaker.failure-threshold` | int | `5` | 连续失败打开 |
 | `circuit-breaker.open-duration` | duration | `30s` | 打开后冷却，再半开探测 |
 

@@ -100,7 +100,7 @@ public TenantDatasourceConfig findDatasourceConfig(Long tenantId) {
 后台以指定租户执行：
 
 ```java
-tenantExecutor.call(tenantId, () -> orderMapper.selectList(null));
+tenantExecutor.execute(tenantId, () -> orderMapper.selectList(null));
 ```
 
 跳过行条件：

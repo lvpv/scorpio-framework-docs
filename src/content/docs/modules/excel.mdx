@@ -50,7 +50,6 @@ scorpio:
     profile: task
     task-retention: 24h
     batch-import-size: 200
-scorpio:
   file:
     profile: library
 ```
@@ -86,8 +85,7 @@ scorpio:
 ```java
 excelService.write(response.getOutputStream(), OrderRow.class, rows);
 
-ExcelService.ImportResult result = excelService.importData(
-        input, columns, "order-import", context);
+ExcelService.ImportResult result = excelService.importData(input, columns, orderImportHandler);
 byte[] template = excelService.generateTemplate(columns, rules, "订单导入");
 ```
 
@@ -146,7 +144,9 @@ public class OrderExcelDataSource implements ExcelDataSource {
 
     @Override
     public void export(ExcelQueryContext context, ExcelRowSink sink) {
-        orderQuery.stream(context).forEach(sink::write);
+        for (OrderRow row : orderQuery.list(context)) {
+            sink.write(Map.of("id", row.getId(), "mobile", row.getMobile()));
+        }
     }
 }
 ```
@@ -154,8 +154,10 @@ public class OrderExcelDataSource implements ExcelDataSource {
 任务：
 
 ```java
-String taskId = excelTaskService.submitExport(tenantId, userId, "order-export", query, columns);
-String importId = excelTaskService.submitImport(tenantId, userId, "order-import", sourceFileId, columns);
+String taskId = excelTaskService.submitExport(
+        tenantId, userId, "order-export", columns, query, "订单", "orders.xlsx");
+String importId = excelTaskService.submitImport(
+        tenantId, userId, "order-import", sourceFileId, columns, null, null);
 ExcelTask task = excelTaskService.getTask(tenantId, userId, taskId);
 excelTaskService.cancel(tenantId, userId, taskId);
 String url = excelTaskService.presignResult(tenantId, userId, taskId);

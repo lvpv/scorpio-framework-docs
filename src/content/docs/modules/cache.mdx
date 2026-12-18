@@ -96,7 +96,7 @@ public class DictQueryService {
 编程门面与注解共用同一套定义、身份和存储。类型以注册定义为准。
 
 ```java
-dictCache.get("dict", type, new TypeReference<List<DictItem>>() {}, () -> dictMapper.selectByType(type));
+cacheClient.get("dict", type, new TypeReference<List<DictItem>>() {}, () -> dictMapper.selectByType(type));
 
 cacheClient.forGlobal().get("enum", "status", Status.class, this::loadStatus);
 

@@ -311,7 +311,9 @@ public ActionResult<List<OrderView>> pull() {
 }
 ```
 
-`createAndSave` 的 `expiresTimeEpoch` 为空或负数表示永不过期。返回的 `apiKey` 带前缀，调用方放在与会话相同的头里：`Authorization: Bearer AK-...` 是否成立取决于前缀裁剪规则；形态判断用的是未裁剪的 token 值是否以 `AK-` 开头。请用官方读取方式提交完整 key，让 `looksLikeApiKey` 为真。
+`createAndSave` 的 `expiresTimeEpoch` 为空或负数表示永不过期。返回的 `apiKey` 自带 `AK-` 前缀。形态判断用的是未裁剪的头值（`StpUtil.getTokenValueNotCut`，也就是 `Authorization` 头原文）是否以该前缀开头。
+
+会话请求的头是 `Authorization`，值是 `Bearer` 加一个空格再加 `tokenValue`。ApiKey 请求让这颗头的原文以 `AK-` 开头，例如值就是 `AK-` 加上 key。若值是 `Bearer` 加空格再加 `AK-...`，未裁剪字符串以 `Bearer` 开头，启发式不会把它当成 ApiKey，随后会按会话 token 去 `checkLogin`，得到 401。
 
 ### 事件
 

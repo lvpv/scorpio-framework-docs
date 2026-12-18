@@ -72,7 +72,7 @@ public class PingController {
 curl -i http://127.0.0.1:18080/api/ping
 ```
 
-期望：HTTP 200，正文是 `{"pong":"ok"}`，没有 `code` 字段。响应头有 `X-Trace-Id`（没有上游 `X-Request-Id` 时是去掉横线的 UUID），以及 `X-Content-Type-Options: nosniff`、`X-Frame-Options: SAMEORIGIN`。
+期望：HTTP 200，正文是只含 `pong` 字段、值为 `ok` 的 JSON，没有 `code` 字段。响应头有 `X-Trace-Id`（没有上游 `X-Request-Id` 时是去掉横线的 UUID），以及 `X-Content-Type-Options: nosniff`、`X-Frame-Options: SAMEORIGIN`。
 
 带上游链路号时会被透传：
 
@@ -80,7 +80,7 @@ curl -i http://127.0.0.1:18080/api/ping
 curl -i -H 'X-Request-Id: demo-trace-001' http://127.0.0.1:18080/api/ping
 ```
 
-响应头 `X-Trace-Id: demo-trace-001`。日志 pattern 加上 `%X{traceId}` 后，同一条会进 MDC。
+响应头 `X-Trace-Id: demo-trace-001`。日志 pattern 输出 MDC 键 `traceId` 后，同一条会进日志。
 
 若你希望成功也走统一信封，显式返回：
 

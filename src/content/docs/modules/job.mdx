@@ -46,7 +46,7 @@ scorpio:
     enabled: true
     profile: memory
     recovery-timeout: 15m
-    log-retention-days: 30
+    log-retention-days: 90
     cleanup-batch: 500
     cleanup-interval: 5m
     max-retry-count: 5
@@ -72,7 +72,7 @@ jdbc 档把 `profile` 和 `spring.quartz.job-store-type` 都设为 `jdbc`，并�
 | `enabled` | boolean | `true` | 只停 Scorpio 装配 |
 | `profile` | string | `memory` | `memory` 或 `jdbc`。其它值启动期非法 |
 | `recovery-timeout` | duration | `15m` | `RUNNING` 无更新视为悬挂 |
-| `log-retention-days` | int | 常量默认天数 | 留存链的最后一档 |
+| `log-retention-days` | int | `90` | 留存链的最后一档。任务级天数、Store 的 `log-retention-days` 优先于本值 |
 | `cleanup-batch` | int | `500` | 清理批大小，避免长事务锁表 |
 | `cleanup-interval` | duration | `5m` | 内置清理任务间隔 |
 | `retry-backoff` | duration 列表 | 1s、5s、15s、30s、60s | 第 n 次重试前等待 `backoff[min(n-1, 末档)]` |
@@ -85,7 +85,7 @@ jdbc 档把 `profile` 和 `spring.quartz.job-store-type` 都设为 `jdbc`，并�
 public class OrderTimeoutCloseHandler implements JobHandler {
     @Override
     public JobResult execute(JobContext ctx) {
-        orderService.closeExpired(ctx.getJobId());
+        orderService.closeExpired(ctx.tenantId());
         return JobResult.ok();
     }
 }
@@ -110,7 +110,7 @@ Cron 非法 `JOB_CRON_INVALID`。时区只接受 IANA，例如 `Asia/Shanghai`�
 
 管理服务（平台，不在本模块）在保存前调用注册表 `assertRegistered(code)`，再通过 `JobScheduleService` 做 create、update、delete、pause、resume、triggerNow、pauseTenant。失败告警可填 Webhook URL，由 `WebhookJobAlarmChannel` 发出。自定义 `JobAlarmChannel` 会一并收到。
 
-执行日志写 `JobLogStore`。配置写 `JobConfigStore`：`listEnabled` 给启动对账，`list` 全量（含停用）用于 pause 而不是删除。
+执行日志写 `JobLogStore`。配置写 `JobConfigStore`：`listEnabled` 给启动对账，`listAll` 含停用，对账时 pause，不把停用任务当成悬空删除。
 
 ## SPI 与扩展
 
@@ -127,7 +127,7 @@ Cron 非法 `JOB_CRON_INVALID`。时区只接受 IANA，例如 `Asia/Shanghai`�
 ## 与其它模块的配合
 
 - [datasource](/modules/datasource) 或 Boot 主数据源给 jdbc 档使用。迁移脚本不要和业务 Flyway 清单混在同一个「从库」上，除非 Quartz 表确实在那个库。
-- [tenant](/modules/tenant）：`pauseTenant` 按租户停任务。处理器里若查业务表，用 `TenantExecutor` 或任务参数里的租户号恢复上下文。调度线程默认没有登录租户。
+- [tenant](/modules/tenant）：执行前框架按配置快照写入 `TenantContext`，平台任务的租户号是 `1`。`pauseTenant` 按租户停任务。处理器读 `ctx.tenantId()`，不要再从请求里猜租户。
 - [mq](/modules/mq) 适合「发生过一次」的领域事件。固定时刻扫表用本模块。不要在 Cron 里再 `publishReliable` 作为唯一记录，两套重试会叠在一起。
 - [protection](/modules/protection) 的锁不参与 `SKIP_IF_RUNNING`。集群互斥靠 Quartz 的 JDBC 触发器。
 - [plugin](/modules/plugin) 的功能开关经 `JobFeatureGate` 影响处理器是否可被引用。

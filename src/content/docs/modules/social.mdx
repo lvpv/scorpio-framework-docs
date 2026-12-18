@@ -61,7 +61,7 @@ scorpio:
 |---|---|---|---|
 | `enabled` | boolean | `false` | `true` 才装配 |
 | `http-timeout-ms` | int | `15000` | 调用 IdP 的超时，毫秒 |
-| `platforms.{DINGTALK\|GITEE}.client-id` | string | 空 | 应用 ID |
+| `platforms.DINGTALK.client-id` | string | 空 | 应用 ID。`GITEE` 同结构 |
 | `platforms.*.client-secret` | string | 空 | 应用密钥 |
 | `platforms.*.redirect-uri` | string | 空 | 回调地址，需与开放平台登记一致 |
 | `platforms.*.authorize-url` | string | 空 | 覆盖内置授权地址 |
@@ -99,9 +99,9 @@ public class JdbcSocialAccountStore implements SocialAccountStore {
 
 ```java
 SocialAuthorizeTicket ticket = socialLoginService.authorize("DINGTALK");
-// 浏览器打开 ticket 里的授权地址（带 state）
+// 浏览器打开 ticket.authorizeUrl()（已带 state）
 
-SessionToken session = socialLoginService.loginByCode("DINGTALK", code, loginOptions);
+SessionToken session = socialLoginService.loginByCode("DINGTALK", code, state, null);
 ```
 
 只换档案、不登录：
@@ -134,7 +134,7 @@ oauth 换票表单：
 POST /oauth2/token
 Content-Type: application/x-www-form-urlencoded
 
-grant_type=social&platform=DINGTALK&social_user_id={openId}&client_id=console
+grant_type=social&platform=DINGTALK&social_user_id=OPEN_ID&client_id=console
 ```
 
 ## SPI 与扩展

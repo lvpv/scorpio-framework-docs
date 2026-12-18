@@ -98,8 +98,12 @@ public class DbSsoClientProvider implements SsoClientProvider {
         return repository.listEnabled().stream()
                 .map(row -> new SsoClientConfig(
                         row.client(),
+                        row.allowUrlList(),
                         row.secretKey(),
-                        row.allowUrls()))
+                        Boolean.TRUE,
+                        Boolean.TRUE,
+                        row.serverUrl(),
+                        null))
                 .toList();
     }
 }

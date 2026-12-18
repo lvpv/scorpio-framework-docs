@@ -18,7 +18,7 @@ description: scorpio-framework-datasource 模块深潜
 - 读写分离：官方 yml 登记 `master` / `slave`，业务 `@DS`。本模块不转发这组键。
 - 管理端新增数据源：`DynamicDataSourceManager.addDataSource`。驱动类和 JDBC URL 必须已在白名单，否则 `DRIVER_NOT_WHITELISTED`。
 - 预置种子：`scorpio.datasource.driver-whitelist: [mysql, dm]`。种子只是类型名，三元组由方言表在启动时补全，再灌进 `DriverWhitelistRegistry`。新驱动还可以在运行期 `register`，注册表在内存里，持久化归平台。
-- 租户独立库：由 [tenant](/modules/tenant) 的 `DATABASE` 模式调用本模块路由。`dsKey` 形如 `tenant_{id}`。
+- 租户独立库：由 [tenant](/modules/tenant) 的 `DATABASE` 模式调用本模块路由。`dsKey` 形如 `tenant_` 加租户号。
 - 从库迁移：`flyway.enabled=true`，`migrate-ds` 列出要跑脚本的源。主源不放进清单，Boot 自己的 Flyway 已经跑过。只读库不要列入。
 - 跨线程保持路由：`executor` 段的线程池带数据源装饰器。普通线程池不会复制当前 `dsKey`。
 
