@@ -1,6 +1,6 @@
-# Scorpio Framework Docs · Mechanism Atlas
+# Scorpio Framework Docs
 
-Scorpio Framework **产品级文档站**（独立仓）。气质：工业仪器 / 模块接线板，不是 VitePress 换皮。
+Scorpio Framework 产品文档站（独立仓）。站点用 VitePress 构建。
 
 - 框架实现：<https://github.com/lvpv/scorpio-framework>
 - 稳定版：`v1.0.0`（Boot 4.2.1 / Java 21）
@@ -13,7 +13,7 @@ npm ci
 npm run dev
 ```
 
-构建（含 Pagefind）：
+构建：
 
 ```bash
 npm run build
@@ -28,8 +28,8 @@ npm run check-links
 
 ## 结构
 
-- `src/content/docs` — 导读 / 上手 / 能力域 / 模块深潜 / 配方 / 参考
-- `src/components` — ModuleBadge、SpiCard、AtlasMap…
+- `guide` / `start` / `domains` / `modules` / `recipes` / `reference` — 文档正文
+- `.vitepress` — 站点配置、主题色、SPI 卡片与能力星图
 - `examples/hello-web` — 可编译教学切片
 - `.github/workflows/deploy.yml` — Pages 部署
 

@@ -1,7 +1,7 @@
 # build
+.vitepress/dist/
+.vitepress/cache/
 dist/
-.astro/
-.pagefind-cache/
 
 # deps
 node_modules/

@@ -3,7 +3,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const docsRoot = join(root, 'src/content/docs');
+const sections = ['guide', 'start', 'domains', 'modules', 'recipes', 'reference'];
 const pages = new Set(['/']);
 
 function walk(dir, prefix = '') {
@@ -13,16 +13,19 @@ function walk(dir, prefix = '') {
       walk(full, `${prefix}/${name}`);
       continue;
     }
-    if (!/\.mdx?$/.test(name)) continue;
-    const id = `${prefix}/${name.replace(/\.mdx?$/, '')}`.replace(/\\/g, '/');
+    if (!name.endsWith('.md')) continue;
+    const id = `${prefix}/${name.replace(/\.md$/, '')}`.replace(/\\/g, '/');
     pages.add(id);
   }
 }
 
-walk(docsRoot);
+for (const section of sections) {
+  walk(join(root, section), `/${section}`);
+}
 
 const linkRe = /\]\((\/[a-z0-9\-./]+)\)/gi;
 let broken = 0;
+
 function checkFile(dir, prefix = '') {
   for (const name of readdirSync(dir)) {
     const full = join(dir, name);
@@ -30,7 +33,7 @@ function checkFile(dir, prefix = '') {
       checkFile(full, `${prefix}/${name}`);
       continue;
     }
-    if (!/\.mdx?$/.test(name)) continue;
+    if (!name.endsWith('.md')) continue;
     const text = readFileSync(full, 'utf8');
     for (const match of text.matchAll(linkRe)) {
       const href = match[1].replace(/\/$/, '') || '/';
@@ -43,7 +46,20 @@ function checkFile(dir, prefix = '') {
   }
 }
 
-checkFile(docsRoot);
+for (const section of sections) {
+  checkFile(join(root, section), `/${section}`);
+}
+
+const index = readFileSync(join(root, 'index.md'), 'utf8');
+for (const match of index.matchAll(linkRe)) {
+  const href = match[1].replace(/\/$/, '') || '/';
+  const bare = href.split('#')[0].split('?')[0];
+  if (!pages.has(bare) && !pages.has(bare + '/index')) {
+    console.error(`BROKEN /index.md -> ${href}`);
+    broken++;
+  }
+}
+
 if (broken) {
   console.error(`\n${broken} broken link(s)`);
   process.exit(1);
