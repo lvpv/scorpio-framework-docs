@@ -21,8 +21,9 @@
   --font-body: 'Source Sans 3', system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
   --radius: 2px;
-  --rail-width: 272px;
-  --topbar-height: 52px;
+  --rail-width: 248px;
+  --toc-width: 220px;
+  --topbar-height: 58px;
   --content-max: 46rem;
   color-scheme: dark;
 }

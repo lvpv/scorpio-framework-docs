@@ -1,0 +1,117 @@
+---
+---
+
+<aside class="toc" id="on-this-page" aria-label="本页章节">
+  <div class="toc-head">
+    <span>本页</span>
+  </div>
+  <nav class="toc-nav" id="toc-nav">
+    <p class="toc-empty" id="toc-empty">无章节</p>
+  </nav>
+</aside>
+
+<script is:inline>
+  (function () {
+    const main = document.querySelector('main.main');
+    const nav = document.getElementById('toc-nav');
+    const empty = document.getElementById('toc-empty');
+    if (!main || !nav) return;
+
+    const headings = [...main.querySelectorAll('h2[id], h3[id]')];
+    if (!headings.length) {
+      // ensure ids for headings without them
+      [...main.querySelectorAll('h2, h3')].forEach((el, i) => {
+        if (!el.id) {
+          const raw = (el.textContent || 'section-' + i).trim().toLowerCase();
+          el.id = raw
+            .replace(/\s+/g, '-')
+            .replace(/[^\w\u4e00-\u9fff-]/g, '')
+            .slice(0, 64) || 'section-' + i;
+        }
+      });
+    }
+    const list = [...main.querySelectorAll('h2[id], h3[id]')];
+    if (!list.length) return;
+    if (empty) empty.remove();
+
+    const ul = document.createElement('ul');
+    list.forEach((heading) => {
+      const li = document.createElement('li');
+      li.className = heading.tagName === 'H3' ? 'l3' : 'l2';
+      const a = document.createElement('a');
+      a.href = '#' + heading.id;
+      a.textContent = heading.textContent || heading.id;
+      li.appendChild(a);
+      ul.appendChild(li);
+    });
+    nav.appendChild(ul);
+
+    const links = [...ul.querySelectorAll('a')];
+    const sync = () => {
+      let current = list[0];
+      for (const h of list) {
+        if (h.getBoundingClientRect().top <= 96) current = h;
+      }
+      links.forEach((a) => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + current.id);
+      });
+    };
+    sync();
+    window.addEventListener('scroll', sync, { passive: true });
+  })();
+</script>
+
+<style>
+  .toc {
+    border-left: 1px solid var(--ink-line);
+    background: color-mix(in srgb, var(--ink-elevated) 40%, var(--ink));
+    position: sticky;
+    top: var(--topbar-height);
+    height: calc(100vh - var(--topbar-height));
+    overflow: auto;
+    padding: 0.85rem 0.7rem 2rem;
+  }
+  .toc-head {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    padding: 0 0.35rem 0.55rem;
+  }
+  .toc-empty {
+    margin: 0;
+    padding: 0 0.35rem;
+    color: var(--ink-muted);
+    font-size: 0.85rem;
+  }
+  :global(#toc-nav ul) {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  :global(#toc-nav li) {
+    margin: 0;
+  }
+  :global(#toc-nav a) {
+    display: block;
+    padding: 0.28rem 0.35rem;
+    color: var(--ink-muted);
+    text-decoration: none;
+    font-size: 0.84rem;
+    border-left: 2px solid transparent;
+    line-height: 1.35;
+  }
+  :global(#toc-nav li.l3 a) {
+    padding-left: 0.95rem;
+    font-size: 0.8rem;
+  }
+  :global(#toc-nav a:hover) {
+    color: var(--signal);
+  }
+  :global(#toc-nav a.active) {
+    color: var(--signal);
+    border-left-color: var(--copper);
+    background: color-mix(in srgb, var(--copper) 10%, transparent);
+  }
+</style>

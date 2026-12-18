@@ -1,5 +1,5 @@
 ---
-import { nav } from '../data/nav';
+import { nav, normalizePath, resolveSection } from '../data/nav';
 import { withBase } from '../utils/paths';
 
 interface Props {
@@ -7,20 +7,41 @@ interface Props {
 }
 
 const { currentPath } = Astro.props;
-const normalize = (p: string) => p.replace(/\/$/, '') || '/';
-const current = normalize(currentPath.replace(import.meta.env.BASE_URL.replace(/\/$/, ''), '') || '/');
+const current = normalizePath(currentPath, import.meta.env.BASE_URL);
+const section = resolveSection(currentPath, import.meta.env.BASE_URL);
+const items = section?.items ?? [];
+const home = current === '/';
 ---
 
-<nav class="rail" aria-label="文档导航">
-  {nav.map((section) => (
+<nav class="rail" aria-label="当前分类导航">
+  {home ? (
+    <div class="section">
+      <div class="section-title">从这里开始</div>
+      <ul>
+        {nav.map((s) => (
+          <li>
+            <a href={withBase(s.hub)}>
+              <span class="tick" aria-hidden="true" />
+              {s.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ) : section ? (
     <div class="section">
       <div class="section-title">{section.title}</div>
       <ul>
-        {section.items.map((item) => {
-          const active = current === normalize(item.href) || current.startsWith(normalize(item.href) + '/');
+        {items.map((item) => {
+          const href = item.href.replace(/\/$/, '') || '/';
+          const active = current === href || current.startsWith(href + '/');
           return (
             <li>
-              <a class={active ? 'active' : undefined} href={withBase(item.href)} aria-current={active ? 'page' : undefined}>
+              <a
+                class={active ? 'active' : undefined}
+                href={withBase(item.href)}
+                aria-current={active ? 'page' : undefined}
+              >
                 <span class="tick" aria-hidden="true" />
                 {item.label}
               </a>
@@ -29,17 +50,17 @@ const current = normalize(currentPath.replace(import.meta.env.BASE_URL.replace(/
         })}
       </ul>
     </div>
-  ))}
+  ) : (
+    <div class="section">
+      <div class="section-title">导航</div>
+      <p class="empty">选择顶部分类</p>
+    </div>
+  )}
 </nav>
 
 <style>
   .rail {
-    padding: 1rem 0.75rem 2rem;
-  }
-  .section + .section {
-    margin-top: 1.15rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--ink-line);
+    padding: 0.85rem 0.65rem 2rem;
   }
   .section-title {
     font-family: var(--font-mono);
@@ -47,7 +68,7 @@ const current = normalize(currentPath.replace(import.meta.env.BASE_URL.replace(/
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--ink-muted);
-    padding: 0 0.55rem 0.45rem;
+    padding: 0 0.55rem 0.55rem;
   }
   ul {
     list-style: none;
@@ -58,7 +79,7 @@ const current = normalize(currentPath.replace(import.meta.env.BASE_URL.replace(/
     display: flex;
     align-items: center;
     gap: 0.45rem;
-    padding: 0.32rem 0.55rem;
+    padding: 0.36rem 0.55rem;
     color: #c9d1d9;
     text-decoration: none;
     border-radius: var(--radius);
@@ -83,5 +104,11 @@ const current = normalize(currentPath.replace(import.meta.env.BASE_URL.replace(/
   a.active .tick {
     background: var(--copper);
     border-color: var(--copper);
+  }
+  .empty {
+    margin: 0;
+    padding: 0 0.55rem;
+    color: var(--ink-muted);
+    font-size: 0.88rem;
   }
 </style>

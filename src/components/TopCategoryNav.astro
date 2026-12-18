@@ -1,0 +1,57 @@
+---
+import { nav, resolveSection } from '../data/nav';
+import { withBase } from '../utils/paths';
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+const active = resolveSection(currentPath, import.meta.env.BASE_URL);
+---
+
+<nav class="cats" aria-label="文档大类">
+  <a class={!active ? 'cat active' : 'cat'} href={withBase('/')}>总览</a>
+  {nav.map((section) => (
+    <a
+      class={active?.id === section.id ? 'cat active' : 'cat'}
+      href={withBase(section.hub)}
+      aria-current={active?.id === section.id ? 'page' : undefined}
+    >
+      {section.title}
+    </a>
+  ))}
+</nav>
+
+<style>
+  .cats {
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+    flex: 1;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    padding: 0 0.35rem;
+  }
+  .cat {
+    flex: none;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    color: var(--ink-muted);
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    padding: 0.32rem 0.65rem;
+  }
+  .cat:hover {
+    color: var(--signal);
+    border-color: var(--ink-line);
+  }
+  .cat.active {
+    color: var(--signal);
+    border-color: color-mix(in srgb, var(--copper) 55%, var(--ink-line));
+    background: color-mix(in srgb, var(--copper) 14%, transparent);
+  }
+</style>
