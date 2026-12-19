@@ -36,11 +36,11 @@ description: library / ops 台账、配额与授权；path 档只做磁盘 URL
 
 ```xml
 <dependency>
-  <groupId>com.lvpb.scorpio</groupId>
+  <groupId>io.github.lvpv</groupId>
   <artifactId>scorpio-framework-file</artifactId>
 </dependency>
 <dependency>
-  <groupId>com.lvpb.scorpio</groupId>
+  <groupId>io.github.lvpv</groupId>
   <artifactId>scorpio-framework-crypto</artifactId>
 </dependency>
 ```

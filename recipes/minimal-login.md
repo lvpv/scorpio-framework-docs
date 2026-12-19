@@ -25,11 +25,11 @@ OAuth / OIDC 授权服务器不是这条链路，见 [OAuth/OIDC](/recipes/oauth
 
 ```xml
 <dependency>
-  <groupId>com.lvpb.scorpio</groupId>
+  <groupId>io.github.lvpv</groupId>
   <artifactId>scorpio-framework-web</artifactId>
 </dependency>
 <dependency>
-  <groupId>com.lvpb.scorpio</groupId>
+  <groupId>io.github.lvpv</groupId>
   <artifactId>scorpio-framework-auth</artifactId>
 </dependency>
 ```

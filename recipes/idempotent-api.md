@@ -30,15 +30,15 @@ Redis 故障时限流是 fail-closed。幂等依赖同一底座，Redis 不可�
 
 ```xml
 <dependency>
-  <groupId>com.lvpb.scorpio</groupId>
+  <groupId>io.github.lvpv</groupId>
   <artifactId>scorpio-framework-web</artifactId>
 </dependency>
 <dependency>
-  <groupId>com.lvpb.scorpio</groupId>
+  <groupId>io.github.lvpv</groupId>
   <artifactId>scorpio-framework-protection</artifactId>
 </dependency>
 <dependency>
-  <groupId>com.lvpb.scorpio</groupId>
+  <groupId>io.github.lvpv</groupId>
   <artifactId>scorpio-framework-cache</artifactId>
 </dependency>
 ```

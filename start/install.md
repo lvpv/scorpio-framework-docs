@@ -18,13 +18,9 @@ description: 安装与最小依赖
 | 数据库 | 只有引入 [mybatis](/modules/mybatis) 且保持默认开启时才必须有 `DataSource` |
 | Redis | 可选。`RedissonClient` 在容器里时，[auth](/modules/auth) 会把会话 Dao 换成 Redisson；[cache](/modules/cache) 与 [protection](/modules/protection) 的多实例能力也依赖它 |
 
-本机还没有构件时，在框架源码根目录安装到本地仓库：
+`1.0.0` 已发布到 Maven Central，使用方直接声明依赖即可，不必先 `install`，也不必配私服。坐标是 `io.github.lvpv:scorpio-framework-*`。Java 包名仍是 `com.lvpb.scorpio.framework.*`。版本见 [版本与兼容](/guide/version)。
 
-```bash
-mvn -DskipTests install
-```
-
-或把同一版本发布到你自己的私服。GitHub Release 见 [版本与兼容](/guide/version)。
+只有改框架源码、或使用尚未发布的版本时，才在框架仓库执行 `mvn -DskipTests install`。
 
 ## 父工程与 BOM
 
@@ -46,7 +42,7 @@ mvn -DskipTests install
 <dependencyManagement>
   <dependencies>
     <dependency>
-      <groupId>com.lvpb.scorpio</groupId>
+      <groupId>io.github.lvpv</groupId>
       <artifactId>scorpio-framework-dependencies</artifactId>
       <version>${scorpio-framework.version}</version>
       <type>pom</type>
@@ -60,7 +56,7 @@ BOM 管框架模块的版本。Spring Boot 的 starter 版本仍由 parent 管�
 
 ## 按需加模块
 
-groupId 一律 `com.lvpb.scorpio`。下表是第一条链路最常用的四块，其余见 [地图](/guide/map)。
+groupId 一律 `io.github.lvpv`。下表是第一条链路最常用的四块，其余见 [地图](/guide/map)。
 
 | 构件 | 何时加 | 不加时 |
 |---|---|---|
@@ -78,7 +74,7 @@ groupId 一律 `com.lvpb.scorpio`。下表是第一条链路最常用的四块�
     <artifactId>spring-boot-starter-web</artifactId>
   </dependency>
   <dependency>
-    <groupId>com.lvpb.scorpio</groupId>
+    <groupId>io.github.lvpv</groupId>
     <artifactId>scorpio-framework-web</artifactId>
   </dependency>
 </dependencies>
@@ -119,7 +115,7 @@ groupId 一律 `com.lvpb.scorpio`。下表是第一条链路最常用的四块�
 
 | 现象 | 处理 |
 |---|---|
-| 找不到 `com.lvpb.scorpio:scorpio-framework-dependencies:1.0.0` | 先在框架仓库 `mvn -DskipTests install`，或检查私服 |
+| 找不到 `io.github.lvpv:scorpio-framework-dependencies:1.0.0` | 确认能访问 Maven Central。国内镜像可能晚几小时同步。不要再用旧坐标 `com.lvpb.scorpio` |
 | `release version 21 not supported` | 把 `JAVA_HOME` 指到 JDK 21，Maven 用同一套 |
 | Boot 3 的 parent 配框架 1.0.0 | parent 改为 4.2.1。Sa-Token 与 MyBatis-Plus 用的是 Boot 4 构件 |
 | 没写业务就启动失败，提示数据源未配置 | 依赖了 mybatis。测试进程设 `scorpio.mybatis.enabled=false`，或补上 `spring.datasource` |

@@ -3,7 +3,8 @@
 Scorpio Framework 产品文档站（独立仓）。站点用 VitePress 构建。
 
 - 框架实现：<https://github.com/lvpv/scorpio-framework>
-- 稳定版：`v1.0.0`（Boot 4.2.1 / Java 21）
+- 稳定版：`1.0.0`（Boot 4.2.1 / Java 21）
+- Maven 坐标：`io.github.lvpv:scorpio-framework-*`（Maven Central）。Java 包名仍是 `com.lvpb.scorpio.framework.*`
 - 站点（GitHub Pages）：<https://lvpv.github.io/scorpio-framework-docs/>
 
 ## 本地

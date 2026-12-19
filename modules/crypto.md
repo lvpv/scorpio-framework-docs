@@ -24,7 +24,7 @@ description: scorpio-framework-crypto 模块深潜
 
 ```xml
 <dependency>
-  <groupId>com.lvpb.scorpio</groupId>
+  <groupId>io.github.lvpv</groupId>
   <artifactId>scorpio-framework-crypto</artifactId>
 </dependency>
 ```

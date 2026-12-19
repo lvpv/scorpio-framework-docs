@@ -35,7 +35,7 @@ spring:
 
 ```xml
 <dependency>
-  <groupId>com.lvpb.scorpio</groupId>
+  <groupId>io.github.lvpv</groupId>
   <artifactId>scorpio-framework-job</artifactId>
 </dependency>
 ```

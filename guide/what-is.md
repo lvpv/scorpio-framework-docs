@@ -7,7 +7,7 @@ description: Scorpio Framework 的边界、读法与第一份依赖
 
 **Scorpio Framework** 是一组 Spring Boot 上的机制模块。统一响应、会话、缓存、租户、文件、可靠事件、出站、实时连接，各自是一个 Maven 坐标。你按需引入 jar、接上 SPI，就能在任意业务项目里用。它不绑定低代码平台，也不包含用户、组织、菜单、字典的业务表。
 
-当前文档与构件版本是 **1.0.0**，对齐 Spring Boot **4.2.1**、Java **21**。组 ID `com.lvpb.scorpio`，构件名 `scorpio-framework-*`。版本由 BOM `scorpio-framework-dependencies` 一次导入。
+当前文档与构件版本是 **1.0.0**，对齐 Spring Boot **4.2.1**、Java **21**。Maven 组 ID `io.github.lvpv`，构件名 `scorpio-framework-*`。Java 包名仍是 `com.lvpb.scorpio.framework.*`。版本由 BOM `scorpio-framework-dependencies` 一次导入。
 
 ## 你引入的是什么
 
@@ -48,7 +48,7 @@ description: Scorpio Framework 的边界、读法与第一份依赖
 <dependencyManagement>
   <dependencies>
     <dependency>
-      <groupId>com.lvpb.scorpio</groupId>
+      <groupId>io.github.lvpv</groupId>
       <artifactId>scorpio-framework-dependencies</artifactId>
       <version>1.0.0</version>
       <type>pom</type>
@@ -59,10 +59,10 @@ description: Scorpio Framework 的边界、读法与第一份依赖
 
 <dependencies>
   <dependency>
-    <groupId>com.lvpb.scorpio</groupId>
+    <groupId>io.github.lvpv</groupId>
     <artifactId>scorpio-framework-web</artifactId>
   </dependency>
 </dependencies>
 ```
 
-构件需要先从框架源码安装到本地库，或使用你方私服。版本矩阵见 [版本与兼容](/guide/version)。
+构件从 Maven Central 拉取。版本矩阵见 [版本与兼容](/guide/version)。

@@ -29,7 +29,7 @@ core 不启动 Web 服务器。最小用法是：BOM 对齐版本，依赖本构
 <dependencyManagement>
   <dependencies>
     <dependency>
-      <groupId>com.lvpb.scorpio</groupId>
+      <groupId>io.github.lvpv</groupId>
       <artifactId>scorpio-framework-dependencies</artifactId>
       <version>1.0.0</version>
       <type>pom</type>
@@ -40,7 +40,7 @@ core 不启动 Web 服务器。最小用法是：BOM 对齐版本，依赖本构
 
 <dependencies>
   <dependency>
-    <groupId>com.lvpb.scorpio</groupId>
+    <groupId>io.github.lvpv</groupId>
     <artifactId>scorpio-framework-core</artifactId>
   </dependency>
 </dependencies>

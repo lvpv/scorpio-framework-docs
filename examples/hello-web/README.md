@@ -4,7 +4,7 @@ Scorpio Framework 文档教学切片：只引入 `scorpio-framework-web`。
 
 ## 前置
 
-本机已 `mvn -DskipTests install` 安装 framework `1.0.0`。
+framework `io.github.lvpv:scorpio-framework-web:1.0.0` 从 Maven Central 解析。Java 包名仍是 `com.lvpb.scorpio.framework.*`。
 
 ## 运行
 

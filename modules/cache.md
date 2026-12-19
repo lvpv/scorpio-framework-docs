@@ -25,7 +25,7 @@ description: scorpio-framework-cache 模块深潜
 
 ```xml
 <dependency>
-  <groupId>com.lvpb.scorpio</groupId>
+  <groupId>io.github.lvpv</groupId>
   <artifactId>scorpio-framework-cache</artifactId>
 </dependency>
 ```

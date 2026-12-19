@@ -31,11 +31,11 @@ description: excel profile=task，列快照、任务库与可写文件通道
 
 ```xml
 <dependency>
-  <groupId>com.lvpb.scorpio</groupId>
+  <groupId>io.github.lvpv</groupId>
   <artifactId>scorpio-framework-excel</artifactId>
 </dependency>
 <dependency>
-  <groupId>com.lvpb.scorpio</groupId>
+  <groupId>io.github.lvpv</groupId>
   <artifactId>scorpio-framework-file</artifactId>
 </dependency>
 ```

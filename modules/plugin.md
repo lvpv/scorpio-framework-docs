@@ -17,7 +17,7 @@ description: 插件描述、签名、ZIP 与功能门禁。不负责安装市场
 
 ```xml
 <dependency>
-  <groupId>com.lvpb.scorpio</groupId>
+  <groupId>io.github.lvpv</groupId>
   <artifactId>scorpio-framework-plugin</artifactId>
 </dependency>
 ```

@@ -27,7 +27,7 @@ description: local 进程内事件，或 reliable Outbox 投递
 
 ```xml
 <dependency>
-  <groupId>com.lvpb.scorpio</groupId>
+  <groupId>io.github.lvpv</groupId>
   <artifactId>scorpio-framework-mq</artifactId>
 </dependency>
 ```

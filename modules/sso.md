@@ -64,7 +64,7 @@ sa-token:
 
 ```xml
 <dependency>
-  <groupId>com.lvpb.scorpio</groupId>
+  <groupId>io.github.lvpv</groupId>
   <artifactId>scorpio-framework-sso</artifactId>
 </dependency>
 ```

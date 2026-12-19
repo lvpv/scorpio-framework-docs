@@ -15,7 +15,7 @@ description: 字典标签与展示名批量翻译。无租户不得写成租户 
 
 ```xml
 <dependency>
-  <groupId>com.lvpb.scorpio</groupId>
+  <groupId>io.github.lvpv</groupId>
   <artifactId>scorpio-framework-trans</artifactId>
 </dependency>
 ```

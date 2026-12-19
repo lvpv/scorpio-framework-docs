@@ -34,7 +34,7 @@ plugin-descriptor（严格 JSON，重复键 / 未知字段失败）
 
 ```xml
 <dependency>
-  <groupId>com.lvpb.scorpio</groupId>
+  <groupId>io.github.lvpv</groupId>
   <artifactId>scorpio-framework-plugin</artifactId>
 </dependency>
 ```
@@ -43,7 +43,7 @@ plugin-descriptor（严格 JSON，重复键 / 未知字段失败）
 
 ```xml
 <dependency>
-  <groupId>com.lvpb.scorpio</groupId>
+  <groupId>io.github.lvpv</groupId>
   <artifactId>scorpio-framework-plugin-runtime</artifactId>
 </dependency>
 ```

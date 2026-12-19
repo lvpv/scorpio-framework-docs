@@ -29,7 +29,7 @@ HTTP 使用 JDK `HttpClient`，JSON 使用 core 的 `JsonUtils`。没有 JustAut
 
 ```xml
 <dependency>
-  <groupId>com.lvpb.scorpio</groupId>
+  <groupId>io.github.lvpv</groupId>
   <artifactId>scorpio-framework-social</artifactId>
 </dependency>
 ```

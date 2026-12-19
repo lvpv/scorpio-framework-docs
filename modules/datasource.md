@@ -28,7 +28,7 @@ description: scorpio-framework-datasource 模块深潜
 
 ```xml
 <dependency>
-  <groupId>com.lvpb.scorpio</groupId>
+  <groupId>io.github.lvpv</groupId>
   <artifactId>scorpio-framework-datasource</artifactId>
 </dependency>
 ```

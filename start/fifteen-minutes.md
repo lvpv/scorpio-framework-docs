@@ -18,12 +18,12 @@ description: web 统一响应最小链路
     <artifactId>spring-boot-starter-web</artifactId>
   </dependency>
   <dependency>
-    <groupId>com.lvpb.scorpio</groupId>
+    <groupId>io.github.lvpv</groupId>
     <artifactId>scorpio-framework-web</artifactId>
   </dependency>
   <dependency>
     <groupId>org.springframework.boot</groupId>
-    <artifactId>spring-boot-starter-test</artifactId>
+    <artifactId>spring-boot-starter-webmvc-test</artifactId>
     <scope>test</scope>
   </dependency>
 </dependencies>

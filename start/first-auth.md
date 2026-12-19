@@ -13,7 +13,7 @@ description: auth 最小会话
 
 ```xml
 <dependency>
-  <groupId>com.lvpb.scorpio</groupId>
+  <groupId>io.github.lvpv</groupId>
   <artifactId>scorpio-framework-auth</artifactId>
 </dependency>
 ```

@@ -29,7 +29,7 @@ description: scorpio-framework-tenant 模块深潜
 
 ```xml
 <dependency>
-  <groupId>com.lvpb.scorpio</groupId>
+  <groupId>io.github.lvpv</groupId>
   <artifactId>scorpio-framework-tenant</artifactId>
 </dependency>
 ```

@@ -13,7 +13,7 @@ description: 进程内宿主。配置在 scorpio.plugin.runtime，缺省不装�
 
 ```xml
 <dependency>
-  <groupId>com.lvpb.scorpio</groupId>
+  <groupId>io.github.lvpv</groupId>
   <artifactId>scorpio-framework-plugin-runtime</artifactId>
 </dependency>
 ```

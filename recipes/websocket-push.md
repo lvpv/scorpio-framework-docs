@@ -25,7 +25,7 @@ description: 独立端口 WebSocket：首帧鉴权、频道与服务端推送
 
 ```xml
 <dependency>
-  <groupId>com.lvpb.scorpio</groupId>
+  <groupId>io.github.lvpv</groupId>
   <artifactId>scorpio-framework-websocket</artifactId>
 </dependency>
 ```

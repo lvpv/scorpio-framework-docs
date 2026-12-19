@@ -25,17 +25,17 @@ description: 无登录的 HTTP API：统一响应、Trace、可选限流
 
 ```xml
 <dependency>
-  <groupId>com.lvpb.scorpio</groupId>
+  <groupId>io.github.lvpv</groupId>
   <artifactId>scorpio-framework-web</artifactId>
 </dependency>
 <!-- 可选：操作日志 -->
 <dependency>
-  <groupId>com.lvpb.scorpio</groupId>
+  <groupId>io.github.lvpv</groupId>
   <artifactId>scorpio-framework-log</artifactId>
 </dependency>
 <!-- 可选：限流 / 幂等。protection 传递 cache -->
 <dependency>
-  <groupId>com.lvpb.scorpio</groupId>
+  <groupId>io.github.lvpv</groupId>
   <artifactId>scorpio-framework-protection</artifactId>
 </dependency>
 ```

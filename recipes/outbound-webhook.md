@@ -29,12 +29,12 @@ description: WEBHOOK_DELIVERY 白名单、签名与失败不自动重试
 
 ```xml
 <dependency>
-  <groupId>com.lvpb.scorpio</groupId>
+  <groupId>io.github.lvpv</groupId>
   <artifactId>scorpio-framework-outbound</artifactId>
 </dependency>
 <!-- 可靠投递时 -->
 <dependency>
-  <groupId>com.lvpb.scorpio</groupId>
+  <groupId>io.github.lvpv</groupId>
   <artifactId>scorpio-framework-mq</artifactId>
 </dependency>
 ```

@@ -27,11 +27,11 @@ description: "@EncryptedField 落库 FPC1，密钥显式配置"
 
 ```xml
 <dependency>
-  <groupId>com.lvpb.scorpio</groupId>
+  <groupId>io.github.lvpv</groupId>
   <artifactId>scorpio-framework-mybatis</artifactId>
 </dependency>
 <dependency>
-  <groupId>com.lvpb.scorpio</groupId>
+  <groupId>io.github.lvpv</groupId>
   <artifactId>scorpio-framework-crypto</artifactId>
 </dependency>
 ```

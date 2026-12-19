@@ -15,7 +15,7 @@ description: Aviator 沙箱与公式集。单表达式预算，trace 默认全�
 
 ```xml
 <dependency>
-  <groupId>com.lvpb.scorpio</groupId>
+  <groupId>io.github.lvpv</groupId>
   <artifactId>scorpio-framework-expression</artifactId>
 </dependency>
 ```

@@ -23,7 +23,7 @@ description: scorpio-framework-policy 模块深潜
 
 ```xml
 <dependency>
-  <groupId>com.lvpb.scorpio</groupId>
+  <groupId>io.github.lvpv</groupId>
   <artifactId>scorpio-framework-policy</artifactId>
 </dependency>
 ```

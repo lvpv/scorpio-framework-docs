@@ -15,7 +15,7 @@ description: 独立端口实时连接。缺省关闭；无认证器则不监听�
 
 ```xml
 <dependency>
-  <groupId>com.lvpb.scorpio</groupId>
+  <groupId>io.github.lvpv</groupId>
   <artifactId>scorpio-framework-websocket</artifactId>
 </dependency>
 ```

@@ -15,7 +15,7 @@ description: 受控出站。缺省关闭，打开后缺省 strict。
 
 ```xml
 <dependency>
-  <groupId>com.lvpb.scorpio</groupId>
+  <groupId>io.github.lvpv</groupId>
   <artifactId>scorpio-framework-outbound</artifactId>
 </dependency>
 ```

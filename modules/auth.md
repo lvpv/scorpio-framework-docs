@@ -28,7 +28,7 @@ Sign 不在这里。Policy 的路径开关在 [policy](/modules/policy)，auth �
 
 ```xml
 <dependency>
-  <groupId>com.lvpb.scorpio</groupId>
+  <groupId>io.github.lvpv</groupId>
   <artifactId>scorpio-framework-auth</artifactId>
 </dependency>
 ```

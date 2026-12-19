@@ -15,7 +15,7 @@ description: 行级数据权限。未配置表一律 DENY，四 SPI 缺一不可
 
 ```xml
 <dependency>
-  <groupId>com.lvpb.scorpio</groupId>
+  <groupId>io.github.lvpv</groupId>
   <artifactId>scorpio-framework-datapermission</artifactId>
 </dependency>
 ```

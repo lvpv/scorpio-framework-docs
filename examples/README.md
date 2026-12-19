@@ -8,12 +8,7 @@
 
 ## 前置
 
-本机已安装 framework `1.0.0`：
-
-```bash
-cd ../scorpio-framework   # 或你的 framework 克隆路径
-mvn -DskipTests install
-```
+framework `1.0.0` 从 Maven Central 拉取，坐标 `io.github.lvpv`。只有改框架源码时才需要先在框架仓 `mvn -DskipTests install`。
 
 ## 运行 hello-web
 

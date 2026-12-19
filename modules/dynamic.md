@@ -15,7 +15,7 @@ description: 参数化动态 SQL / DDL 构建器。只生成语句，不执行�
 
 ```xml
 <dependency>
-  <groupId>com.lvpb.scorpio</groupId>
+  <groupId>io.github.lvpv</groupId>
   <artifactId>scorpio-framework-dynamic</artifactId>
 </dependency>
 ```
