@@ -1,22 +1,30 @@
 <script setup lang="ts">
 import { withBase } from 'vitepress';
-import { levels, modulesByLevel } from '../../modules';
+import { groups, modulesByGroup } from '../../modules';
+import DocIcon from './DocIcon.vue';
 </script>
 
 <template>
   <section class="atlas" aria-label="能力星图">
-    <div v-for="level in levels" :key="level" class="orbit" :class="`orbit-${level.toLowerCase()}`">
-      <div class="orbit-label">{{ level }}</div>
-      <div class="nodes">
+    <div v-for="group in groups" :key="group.id" class="band">
+      <header class="band-head">
+        <span class="band-title">{{ group.title }}</span>
+        <span class="band-hint">{{ group.hint }}</span>
+      </header>
+      <div class="tiles" :class="`tiles-${group.id}`">
         <a
-          v-for="m in modulesByLevel(level)"
+          v-for="m in modulesByGroup(group.id)"
           :key="m.id"
-          class="node"
+          class="tile"
+          :class="{ 'is-opt': m.optIn, 'is-core': m.id === 'core' }"
           :href="withBase(`/modules/${m.id}`)"
-          :title="m.blurb"
         >
-          <span class="name">{{ m.title }}</span>
-          <span v-if="m.optIn" class="opt">opt-in</span>
+          <span class="tile-name">
+            <DocIcon :name="m.id" :size="16" />
+            {{ m.title }}
+            <i v-if="m.optIn" class="mark mark-off" aria-hidden="true" />
+          </span>
+          <span class="tile-blurb">{{ m.blurb }}</span>
         </a>
       </div>
     </div>
@@ -26,65 +34,153 @@ import { levels, modulesByLevel } from '../../modules';
 <style scoped>
 .atlas {
   display: grid;
-  gap: 0.75rem;
-  margin: 1rem 0 2rem;
+  gap: 28px;
+  margin-top: 28px;
 }
-.orbit {
-  display: grid;
-  grid-template-columns: 3.2rem 1fr;
-  gap: 0.75rem;
-  align-items: start;
-  padding: 0.85rem 1rem;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 8px;
-  background: var(--vp-c-bg-soft);
-}
-.orbit-label {
-  font-family: var(--vp-font-family-mono);
-  font-size: 13px;
-  letter-spacing: 0.08em;
-  padding-top: 0.35rem;
-  font-weight: 600;
-}
-.orbit-l0 .orbit-label {
-  color: var(--scorpio-l0);
-}
-.orbit-l1 .orbit-label {
-  color: var(--scorpio-l1);
-}
-.orbit-l2 .orbit-label {
-  color: var(--scorpio-l2);
-}
-.orbit-l3 .orbit-label {
-  color: var(--scorpio-l3);
-}
-.nodes {
+
+.band-head {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 10px;
 }
-.node {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.35rem 0.7rem;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 999px;
-  background: var(--vp-c-bg);
-  color: var(--vp-c-text-1);
-  text-decoration: none;
+
+.band-level {
+  color: var(--scorpio-copper);
   font-family: var(--vp-font-family-mono);
   font-size: 13px;
-  transition: border-color 0.2s ease, color 0.2s ease;
+  font-weight: 650;
 }
-.node:hover {
-  border-color: var(--vp-c-brand-1);
-  color: var(--vp-c-brand-1);
+
+.band-title {
+  color: var(--scorpio-ink);
+  font-size: 15px;
+  font-weight: 650;
 }
-.opt {
-  font-size: 10px;
+
+.band-hint {
   color: var(--vp-c-text-3);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-size: 13px;
+}
+
+.tiles {
+  display: grid;
+  gap: 8px;
+}
+
+.tiles-start {
+  grid-template-columns: 1fr;
+}
+
+.tiles-app,
+.tiles-feature {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.tiles-enable {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  min-height: 84px;
+  padding: 14px 14px 13px;
+  border-radius: 2px;
+  background: var(--scorpio-tile);
+  color: inherit;
+  text-decoration: none;
+  box-shadow: inset 0 0 0 1px transparent;
+}
+
+.tile:hover,
+.tile:focus-visible {
+  box-shadow: inset 0 0 0 1px var(--scorpio-copper);
+}
+
+.tile:focus-visible {
+  outline: 2px solid var(--scorpio-copper);
+  outline-offset: 2px;
+}
+
+.tile-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: var(--scorpio-ink);
+  font-family: var(--vp-font-family-mono);
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.tile-blurb {
+  color: var(--vp-c-text-2);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.mark {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-left: auto;
+}
+
+.mark-on {
+  background: var(--scorpio-copper);
+}
+
+.mark-off {
+  box-shadow: inset 0 0 0 1.5px var(--scorpio-gold);
+}
+
+.tile.is-core {
+  min-height: 0;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 18px;
+}
+
+.tile.is-core .tile-name {
+  font-size: 16px;
+}
+
+.tile.is-core .tile-blurb {
+  text-align: right;
+}
+
+@media (max-width: 960px) {
+  .tiles-app,
+  .tiles-feature,
+  .tiles-enable {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .band-head {
+    flex-wrap: wrap;
+  }
+
+  .tiles-app,
+  .tiles-feature,
+  .tiles-enable {
+    grid-template-columns: 1fr;
+  }
+
+  .tile.is-core {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .tile.is-core .tile-blurb {
+    text-align: left;
+  }
 }
 </style>

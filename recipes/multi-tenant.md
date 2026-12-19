@@ -3,7 +3,7 @@ title: 多租户 SaaS
 description: FIELD 行隔离或 DATABASE 分库，配合会话与缓存
 ---
 
-# 配方：多租户 SaaS
+# 示例：多租户 SaaS
 
 同一套进程服务多个租户。行隔离用 `FIELD`；一租户一库用 `DATABASE`，并引入 `datasource`。租户数据在业务表，框架不建租户主数据。
 
@@ -85,7 +85,7 @@ scorpio:
 
 ## 关键 Java
 
-`TenantProvider` 在多租户打开时是 **S-Fail**：按租户 ID 返回隔离模式与数据源等声明。未在租户上声明模式时，回落 `scorpio.tenant.isolation-mode`。
+`TenantProvider` 在多租户打开时是 **必须实现**：按租户 ID 返回隔离模式与数据源等声明。未在租户上声明模式时，回落 `scorpio.tenant.isolation-mode`。
 
 登录时把租户放进会话：
 
@@ -117,14 +117,14 @@ scorpio:
 
 | 现象 | 先看 |
 |---|---|
-| 启动缺 `TenantProvider` | 多租户已开但未注册 SPI |
+| 启动缺 `TenantProvider` | 多租户已开但未注册扩展点 |
 | 异步任务扫到别的租户或直接失败 | 线程池未传递 `TenantContext`；严格模式下这是预期失败，补上下文传递 |
 | 缓存串租户 | cache 身份段未带租户，或业务把 null 租户写成 1 |
 | 开发头在生产生效 | `dev-header-resolver-enabled=true` |
 | 从库没跑迁移 | `scorpio.datasource.flyway.enabled` 仍是 false，或库名不在 `migrate-ds` |
 | 行级权限把租户条件又收成空集 | datapermission 未配置表默认 DENY；先配 `DataScopeTableConfig` |
 
-## 模块深潜
+## 使用说明
 
 - [tenant](/modules/tenant)
 - [mybatis](/modules/mybatis)

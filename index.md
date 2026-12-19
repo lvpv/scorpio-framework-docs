@@ -1,28 +1,20 @@
 ---
 layout: home
 title: Scorpio Framework
-titleTemplate: 机制文档
+titleTemplate: 通用基础框架
 
 hero:
   name: Scorpio Framework
-  text: 按需接线的 L1 机制框架
-  tagline: Spring Boot 之上的机制与 SPI。引入坐标即开箱，不引则零存在感。文档对齐 1.0.0、Boot 4.2.1、Java 21。
+  text: 任意项目都能用的基础框架
+  tagline: 统一响应、登录会话、缓存、文件、任务、消息。按需引入，不附带用户表，也不绑定某一种业务系统。文档对齐 1.0.0、Boot 4.2.1、Java 21。
   actions:
     - theme: brand
-      text: 15 分钟第一条链路
-      link: /start/fifteen-minutes
-    - theme: alt
-      text: 环境与 BOM
+      text: 快速开始
       link: /start/install
     - theme: alt
-      text: 模块地图
+      text: 简介
+      link: /guide/what-is
+    - theme: alt
+      text: 模块一览
       link: /guide/map
-
-features:
-  - title: 机制，不是业务
-    details: 零业务表。用户、组织、菜单留给使用方。L1 只提供可插拔能力，可服务任意项目。
-  - title: SPI 缺席策略明确
-    details: S-Fail 必须实现，S-Default 有可用缺省，S-Degrade 缺席可运行并降级。
-  - title: 按需开箱
-    details: 每个模块一个 Maven 坐标。不引入的模块在运行时零存在感。
 ---

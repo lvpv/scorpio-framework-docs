@@ -1,11 +1,11 @@
 ---
 title: protection
-description: scorpio-framework-protection 模块深潜
+description: scorpio-framework-protection 使用说明
 ---
 
 幂等、互斥锁、限流、签名和熔断。策略写在注解上，配置面只管窗口、签名域和熔断阈值。领域地图见 [防护与策略](/domains/guard)。
 
-## 何时引入 / 何时不要
+## 什么时候用
 
 **引入：** 提交要防双击、结果要回放、同一业务键要串行、开放接口要 HMAC、外部调用要熔断。
 
@@ -147,7 +147,7 @@ try {
 
 身份缺失时幂等穿透：不防护，也不降级成跨租户共享。自调用 `this.submit()` 注解不生效。
 
-## SPI 与扩展
+## 扩展点
 
 <StrategyLegend />
 

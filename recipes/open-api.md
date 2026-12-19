@@ -3,7 +3,7 @@ title: 开放 API
 description: 机器调用的验签、配额、幂等与审计
 ---
 
-# 配方：开放 API
+# 示例：开放 API
 
 把一批 HTTP 接口暴露给外部系统。身份是应用凭据，不是浏览器登录。验签成功后执行身份为 `OPENAPI`。
 
@@ -71,7 +71,7 @@ scorpio:
           rate-limit-qps: 50
 ```
 
-禁止 `paths: /**`。`sign.paths` 与 open 路径对齐。凭据也可以不写在 yml 里，改为 `SignAppProvider` Bean（签名路径非空时该 SPI 为 **S-Fail**）。动态上下线用 `OpenApiPolicyStore`，缺席时 **S-Degrade** 为纯静态（注解 + 配置路径）。
+禁止 `paths: /**`。`sign.paths` 与 open 路径对齐。凭据也可以不写在 yml 里，改为 `SignAppProvider` Bean（签名路径非空时该扩展点为 **必须实现**）。动态上下线用 `OpenApiPolicyStore`，缺席时 **可不实现** 为纯静态（注解 + 配置路径）。
 
 幂等参数只在 open 自己的配置里。签名窗口、应用密钥不要在 `scorpio.open` 下再写一份。
 
@@ -113,11 +113,11 @@ public OrderAck create(@RequestBody OrderCommand command) {
 | 动态策略不生效 | `OpenApiPolicyStore.markChanged` 未转发刷新，最坏要等 `policy.refresh-interval`（缺省 30s；非正数关闭校准） |
 | body 被拒 | 开放请求体上限 1MB，原因码 `OPEN_BODY_TOO_LARGE` |
 
-## 模块深潜
+## 使用说明
 
 - [open](/modules/open)
 - [protection](/modules/protection)
 - [cache](/modules/cache)
 - [policy](/modules/policy)：路径五维开关，和开放动态策略不是同一张表
 
-内部写接口防重不要用本配方的 `Idempotency-Key`，用 [幂等写接口](/recipes/idempotent-api)。
+内部写接口防重不要用本示例的 `Idempotency-Key`，用 [幂等写接口](/recipes/idempotent-api)。

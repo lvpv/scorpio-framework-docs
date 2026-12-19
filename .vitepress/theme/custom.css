@@ -4,8 +4,8 @@
   --vp-c-brand-3: #c45c26;
   --vp-c-brand-soft: rgba(196, 92, 38, 0.14);
 
-  --vp-home-hero-name-color: transparent;
-  --vp-home-hero-name-background: linear-gradient(120deg, #9a4014 10%, #c45c26 55%, #d4a017);
+  --vp-home-hero-name-color: #1b1f24;
+  --vp-home-hero-name-background: none;
 
   --scorpio-fail: #a83a2e;
   --scorpio-degrade: #8a6a08;
@@ -14,6 +14,12 @@
   --scorpio-l1: #8a6a08;
   --scorpio-l2: #3f6b56;
   --scorpio-l3: #4d5d73;
+
+  --scorpio-board: #eef1f4;
+  --scorpio-tile: #ffffff;
+  --scorpio-ink: #1b1f24;
+  --scorpio-copper: #c45c26;
+  --scorpio-gold: #d4a017;
 }
 
 .dark {
@@ -22,7 +28,8 @@
   --vp-c-brand-3: #c45c26;
   --vp-c-brand-soft: rgba(224, 138, 85, 0.16);
 
-  --vp-home-hero-name-background: linear-gradient(120deg, #e08a55 20%, #d4a017 80%);
+  --vp-home-hero-name-color: #f4f6f8;
+  --vp-home-hero-name-background: none;
 
   --scorpio-fail: #e06a5c;
   --scorpio-degrade: #e0b43a;
@@ -31,13 +38,215 @@
   --scorpio-l1: #e0b43a;
   --scorpio-l2: #7fb89a;
   --scorpio-l3: #9aa8bc;
+
+  --scorpio-board: #12161c;
+  --scorpio-tile: #1a1f27;
+  --scorpio-ink: #f4f6f8;
+  --scorpio-copper: #e08a55;
+  --scorpio-gold: #d4a017;
 }
 
 .VPHero .name,
 .VPHero .text {
-  max-width: 18em;
+  max-width: 22em;
+}
+
+.VPHero .name {
+  background: none;
+  -webkit-text-fill-color: var(--scorpio-ink);
+  color: var(--scorpio-ink);
+}
+
+.VPHero .tagline {
+  max-width: 36em;
+}
+
+.VPHero.has-image .image-bg {
+  display: none;
 }
 
 .vp-doc .spi-card + .spi-card {
   margin-top: 12px;
+}
+
+@media (min-width: 960px) {
+  .VPNavBar.has-sidebar .container > .title {
+    width: var(--vp-sidebar-width);
+  }
+
+  .VPNavBar.has-sidebar .VPNavBarTitle a.title {
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .VPNavBar.has-sidebar .container > .content {
+    padding-left: var(--vp-sidebar-width);
+  }
+
+  .VPNavBarSearch {
+    padding-left: 24px;
+  }
+
+  html.scorpio-has-rail .VPContent.has-sidebar,
+  html.scorpio-has-rail .VPDoc {
+    scroll-padding-top: calc(var(--vp-nav-height) + 56px);
+  }
+
+  html.scorpio-has-rail .vp-doc :is(h1, h2, h3, h4) {
+    scroll-margin-top: calc(var(--vp-nav-height) + 56px);
+  }
+
+  html.scorpio-sidebar-collapsed .VPNav,
+  html.scorpio-sidebar-collapsed .VPNavBar:not(.home),
+  html.scorpio-sidebar-collapsed .VPNavBar.has-sidebar .container > .title,
+  html.scorpio-sidebar-collapsed .VPNavBar.has-sidebar .content-body {
+    background-color: var(--vp-nav-bg-color);
+    transition: none;
+  }
+
+  html.scorpio-sidebar-collapsed .VPNavBar.has-sidebar .container > .title {
+    position: relative;
+    width: auto;
+    padding-left: 24px;
+  }
+
+  html.scorpio-sidebar-collapsed .VPNavBar.has-sidebar .container > .content {
+    padding-left: 16px;
+  }
+
+  html.scorpio-sidebar-collapsed .VPNavBar.has-sidebar .divider {
+    padding-left: 0;
+  }
+
+  html.scorpio-sidebar-collapsed .VPNavBarTitle.has-sidebar .title {
+    border-bottom-color: transparent;
+  }
+
+  html.scorpio-sidebar-collapsed .VPSidebar {
+    visibility: hidden;
+    transform: translateX(-100%);
+    transition: none;
+  }
+
+  html.scorpio-sidebar-collapsed .VPContent.has-sidebar {
+    padding-left: 0;
+  }
+
+  html.scorpio-sidebar-collapsed .doc-railbar {
+    padding-left: 20px;
+  }
+}
+
+@media (min-width: 960px) and (max-width: 1279px) {
+  html .VPLocalNav {
+    z-index: 26 !important;
+  }
+
+  html.scorpio-rail-inline .VPLocalNav.has-sidebar {
+    margin-left: var(--vp-sidebar-width);
+    width: calc(100% - var(--vp-sidebar-width));
+    padding-left: 0;
+  }
+
+  html.scorpio-rail-inline .VPLocalNav .container {
+    justify-content: flex-start;
+  }
+
+  html.scorpio-rail-inline .doc-rail-inline {
+    order: 1;
+  }
+
+  html.scorpio-rail-inline .VPLocalNavOutlineDropdown {
+    order: 2;
+  }
+
+  .VPLocalNavOutlineDropdown .items {
+    left: auto;
+    right: 32px;
+  }
+
+  html.scorpio-sidebar-collapsed .VPLocalNav.has-sidebar {
+    margin-left: 0;
+    width: 100%;
+    padding-left: 0;
+  }
+
+  html.scorpio-sidebar-collapsed .doc-rail-inline {
+    padding-left: 20px;
+  }
+
+  html.scorpio-rail-inline .VPContent.has-sidebar,
+  html.scorpio-rail-inline .VPDoc {
+    scroll-padding-top: calc(var(--vp-nav-height) + 64px);
+  }
+
+  html.scorpio-rail-inline .vp-doc :is(h1, h2, h3, h4) {
+    scroll-margin-top: calc(var(--vp-nav-height) + 64px);
+  }
+}
+
+@media (min-width: 1280px) {
+  html.scorpio-has-rail .VPContent {
+    padding-top: calc(var(--vp-nav-height) + var(--vp-layout-top-height, 0px) + 40px);
+  }
+
+  html.scorpio-sidebar-collapsed .doc-railbar {
+    left: 0;
+    right: 0;
+    padding-left: 20px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .VPNavBar.has-sidebar .container > .title {
+    width: calc((100% - (var(--vp-layout-max-width) - 64px)) / 2 + var(--vp-sidebar-width) - 32px);
+  }
+
+  .VPNavBar.has-sidebar .container > .content {
+    padding-left: calc((100vw - var(--vp-layout-max-width)) / 2 + var(--vp-sidebar-width));
+  }
+
+  html.scorpio-sidebar-collapsed .VPContent.has-sidebar {
+    padding-left: calc((100vw - var(--vp-layout-max-width)) / 2);
+  }
+
+  html.scorpio-sidebar-collapsed .VPNavBar.has-sidebar .container > .title {
+    width: auto;
+    padding-left: max(24px, calc((100% - (var(--vp-layout-max-width) - 64px)) / 2));
+  }
+
+  html.scorpio-sidebar-collapsed .VPNavBar.has-sidebar .container > .content {
+    padding-left: 16px;
+  }
+
+  html.scorpio-sidebar-collapsed .doc-railbar {
+    left: calc((100vw - var(--vp-layout-max-width)) / 2);
+    right: calc((100vw - var(--vp-layout-max-width)) / 2);
+  }
+}
+
+html .VPDoc.has-aside .content-container {
+  max-width: 760px !important;
+}
+
+html.scorpio-doc-wide .VPDoc .content-container,
+html.scorpio-doc-wide .VPDoc.has-aside .content-container {
+  max-width: none !important;
+}
+
+html.scorpio-outline-collapsed .VPDoc .aside {
+  display: none !important;
+}
+
+html.scorpio-outline-collapsed .VPDoc .content {
+  min-width: 0;
+}
+
+html.scorpio-outline-collapsed .VPDoc .content-container {
+  max-width: 920px !important;
+}
+
+html.scorpio-doc-wide.scorpio-outline-collapsed .VPDoc .content-container {
+  max-width: none !important;
 }

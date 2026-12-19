@@ -3,7 +3,7 @@ title: 字段加密落地
 description: "@EncryptedField 落库 FPC1，密钥显式配置"
 ---
 
-# 配方：字段加密落地
+# 示例：字段加密落地
 
 字符串列落库为 FPC1 版本化密文，读回实体时解密。内存里的实体保持明文。框架**不生成密钥**。未配置可用密钥时失败，不会静默存明文。
 
@@ -73,7 +73,7 @@ public class Customer {
 
 `@EncryptedField` 没有属性。只能标在 `String` 字段上，非 String 在扫描时失败。
 
-租户独立密钥（可选，**S-Degrade**：返回 null 则用 `global-key`）：
+租户独立密钥（可选，**可不实现**：返回 null 则用 `global-key`）：
 
 ```java
 @Bean
@@ -103,7 +103,7 @@ CryptoKeyProvider cryptoKeyProvider(TenantKeyTable table) {
 | 现象 | 先看 |
 |---|---|
 | `ENCRYPTOR_REQUIRED` | 有 `@EncryptedField` 但没有 `TextEncryptor`。引入 crypto 或自行注册 |
-| `KEY_NOT_RESOLVED` | 租户 SPI 未命中且 `global-key` 为空 |
+| `KEY_NOT_RESOLVED` | 租户扩展点未命中且 `global-key` 为空 |
 | `MASTER_KEY_REQUIRED` | 走了租户信封，但没配 `master-key` |
 | `UNSEAL_FAILED` | 租户密钥密文与当前主密钥不一致 |
 | `PERSISTENT_FORMAT_INVALID` | 列里不是完整 FPC1 |
@@ -111,9 +111,9 @@ CryptoKeyProvider cryptoKeyProvider(TenantKeyTable table) {
 | `ALGORITHM_DUPLICATE` | 同一算法码注册了多个 Encryptor |
 | 启动后列仍是明文 | 字段不是 String、注解在非实体拷贝上，或写库绕过了 MyBatis |
 
-## 模块深潜
+## 使用说明
 
 - [crypto](/modules/crypto)
 - [mybatis](/modules/mybatis)
 - [tenant](/modules/tenant)：租户密钥材料的来源在业务库
-- 文件短票密钥不是本配方，见 [文件治理档](/recipes/file-governance)
+- 文件短票密钥不是本示例，见 [文件治理档](/recipes/file-governance)

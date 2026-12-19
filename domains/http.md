@@ -7,7 +7,7 @@ description: web、异常分层与可选操作日志
 
 涉及：[web](/modules/web)、[core](/modules/core)、[log](/modules/log)。
 
-统一响应信封、分页、Trace、安全头和请求体上限都在 `web`。机制失败用 `FrameworkException` 加模块 Reason；协议或业务结果才用业务异常与 11 位码；未分类异常对外 500。
+接口的公共处理都在 `web`：追踪号、安全响应头、请求体上限和异常转换。业务失败抛业务异常，调用方能看到原因。真正的系统故障对外只返回 500，不把内部细节带出去。
 
 ## 推荐坐标
 
@@ -17,7 +17,7 @@ description: web、异常分层与可选操作日志
 | 带操作审计 | `web` + `log` | `operation.default-delivery=ASYNC`。高频路径放进 `exclude-paths` |
 | 要限流的公开写 | 再加 `protection` + `cache` | `sign.paths` 保持 `[]`。策略写在 `@RateLimit` |
 
-配方：[仅 API 服务](/recipes/api-only)。
+示例：[仅 API 服务](/recipes/api-only)。
 
 ## 反模式
 

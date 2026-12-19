@@ -14,4 +14,4 @@ description: 示例工程路径表
 | SSO Server / Portal / Shop | `scorpio-identity-auth-sso-*` |
 | 管理端前端 | `scorpio-identity-admin`（Vben） |
 
-把示例中的 SPI 实现当作「业务侧怎么接」的模板，不要把示例业务表迁回 L1。
+把示例中的扩展点实现当作「业务侧怎么接」的模板，不要把示例里的业务表放进框架。

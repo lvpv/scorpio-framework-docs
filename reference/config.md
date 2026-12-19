@@ -185,7 +185,7 @@ Redis 拓扑用 `spring.data.redis.*`。
 |---|---|
 | `enabled` | `false` |
 
-表与范围不在 yml，在四个 SPI。见 [datapermission](/modules/datapermission)。
+表与范围不在 yml，在四个扩展点。见 [datapermission](/modules/datapermission)。
 
 ## trans · `scorpio.trans`
 
@@ -341,7 +341,7 @@ ticket、secret、server-url 用 `sa-token.sso-server.*` 与 `sa-token.sso-clien
 | `platforms.<...>.user-info-url` | 空 |
 | `platforms.<...>.http-timeout-ms` | 空则用全局 |
 
-平台键只认枚举名 `DINGTALK`、`GITEE`。业务 `SocialPlatformConfigSource` 与 yml 同时存在时，SPI 整份优先，不按字段合并。
+平台键只认枚举名 `DINGTALK`、`GITEE`。业务 `SocialPlatformConfigSource` 与 yml 同时存在时，扩展点整份优先，不按字段合并。
 
 ## oauth · `scorpio.oauth`
 
@@ -444,6 +444,6 @@ runtime 没有独立前缀。
 
 不要写 `scorpio.plugin-runtime.enabled`。
 
-## 深潜
+## 模块说明
 
-每个模块页的「配置面」与本表对齐：[模块地图](/guide/map)。场景接线从 [仅 API 服务](/recipes/api-only) 进入配方目录。
+每个模块页的「配置面」与本表对齐：[模块一览](/guide/map)。场景接线从 [仅 API 服务](/recipes/api-only) 进入示例目录。

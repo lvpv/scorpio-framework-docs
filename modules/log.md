@@ -1,15 +1,15 @@
 ---
 title: log
-description: scorpio-framework-log 模块深潜
+description: scorpio-framework-log 使用说明
 ---
 
-采集操作、登录和安全日志，脱敏后按同步、异步或可靠三种方式投递。框架只定义写入口；落库表在业务的 `LogStore`。没有 Store 时用 `Slf4jLogStore` 打结构化日志并 WARN，启动不失败。领域地图见 [消息与任务](/domains/async)。
+要留下“谁在什么时候改了数据、谁登录成功或失败”时，引入 `log`。程序运行日志继续用原来的日志框架，这个模块记的是审计记录。记录写到哪里，由你实现 `LogStore`；还没实现时，先打到应用日志里，启动不会失败。
 
-## 何时引入 / 何时不要
+## 什么时候用
 
-**引入：** 管理操作要留痕，登录成功失败要审计，权限变更要可靠投递。
+**引入：** 管理操作要留痕，或者登录成功、失败要能事后查到。
 
-**不要引入：** 只需要 logback 文件日志。本模块是审计事件，不是替代应用日志框架。`enabled=false` 时装配条件短路，编程式写入会得到 `LOG_NOT_ENABLED`。
+**不要引入：** 只需要普通的运行日志文件。
 
 操作日志只记录标了 `@OperationLog` 的方法。未标注的接口不产生操作日志。
 
@@ -132,7 +132,7 @@ public class JdbcLogStore implements LogStore {
 
 留存天数若要按类型区分，实现 `RetentionPolicy`。缺席时由业务任务自己删，框架不建清理表。
 
-## SPI 与扩展
+## 扩展点
 
 <StrategyLegend />
 

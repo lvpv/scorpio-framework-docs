@@ -3,7 +3,7 @@ title: open
 description: 开放 API 防线。缺省关闭，打开后 fail-closed。
 ---
 
-## 何时引入 / 何时不要
+## 什么时候用
 
 **引入：** 一批接口给外部系统机器调用，要验签、配额、可选幂等和审计，身份是 OPENAPI 而不是浏览器会话。
 
@@ -81,7 +81,7 @@ scorpio:
 
 open 复用 protection 的验签结果，避免 nonce 被占两次。
 
-## SPI 与扩展
+## 扩展点
 
 <StrategyLegend />
 

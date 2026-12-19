@@ -1,6 +1,6 @@
 # hello-web
 
-Scorpio Framework 文档教学切片：只引入 `scorpio-framework-web`。
+Scorpio Framework 文档示例工程：只引入 `scorpio-framework-web`。
 
 ## 前置
 

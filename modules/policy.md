@@ -1,13 +1,13 @@
 ---
 title: policy
-description: scorpio-framework-policy 模块深潜
+description: scorpio-framework-policy 使用说明
 ---
 
 按路径覆盖五维开关：鉴权、租户、限流、加密、日志。库里只存覆盖行；没有行就用 `defaults`。`ENCRYPT` 和 `LOG` 已占位，当前没有消费方接线。领域地图见 [防护与策略](/domains/guard)。
 
-## 何时引入 / 何时不要
+## 什么时候用
 
-**引入：** 同一进程里，管理端要登录、开放接口要匿名、个别路径要关租户行、接口级 QPS 要运营可改。
+**引入：** 同一进程里，管理端要登录、开放接口要匿名、个别路径要关租户行、接口级 QPS 要在运行中调整。
 
 **不要引入：** 所有路径都用代码注解，且不需要运行期改策略。缺 `PolicyStore` 时模块仍能启动，行为等于零覆盖、全走默认值。
 
@@ -16,7 +16,7 @@ description: scorpio-framework-policy 模块深潜
 - 内部管理：保持 `defaults.auth=true`、`defaults.tenant=true`。只为 `/actuator/**` 写一行 `auth=DISABLE`（禁止用 `/**` 或 `/*` 关认证）。
 - 开放平台进程：`defaults.auth=false`，再为 `/admin/**` 写 `auth=ENABLE`。
 - 健康检查免租户：一行 `path=/health`、`tenant=DISABLE`，其余继承。
-- 接口限流运营：`rateLimit=ENABLE`，并填 `rateLimitQps`、`rateLimitBurst`。[protection](/modules/protection) 以表值优先于注解。
+- 接口限流要运行中调整：`rateLimit=ENABLE`，并填 `rateLimitQps`、`rateLimitBurst`。[protection](/modules/protection) 以表值优先于注解。
 - 改完策略：业务在写入后调用 `PolicySnapshot.refresh(description)`。没人调用时，最多等 `refresh-interval`（默认 30 秒）校准。多实例在 Redisson 在场时还会广播。
 
 ## 最小可运行
@@ -113,7 +113,7 @@ new PolicyOverride(
 
 快照在本进程内存。`refresh` 重载 Store 并通知 `PolicyRefreshBroadcaster`。没有 Redisson 时广播实现缺席，其它实例靠定时校准跟上。
 
-## SPI 与扩展
+## 扩展点
 
 <StrategyLegend />
 

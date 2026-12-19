@@ -20,7 +20,7 @@ excel 缺省 `sync`。`task` 要可写产物的 `ExcelFileChannel`。接 file �
 | 小表导入导出 | `excel` | `profile=sync`，行数超过 `sync-export-row-threshold` 会失败 |
 | 异步任务 | `excel` + `file` | `excel.profile=task`，`file.profile=library` 或 `ops`，生产使用持久 `ExcelTaskStore` |
 
-配方：[文件治理档](/recipes/file-governance)、[异步导入导出](/recipes/excel-task)。
+示例：[文件治理档](/recipes/file-governance)、[异步导入导出](/recipes/excel-task)。
 
 ## 反模式
 

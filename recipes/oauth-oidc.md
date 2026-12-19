@@ -3,9 +3,9 @@ title: OAuth/OIDC 授权服务器
 description: 显式打开 oauth，与 auth 共用会话，PKCE 与发现文档
 ---
 
-# 配方：OAuth/OIDC 授权服务器
+# 示例：OAuth/OIDC 授权服务器
 
-本进程是授权服务器，不是「用某个 IdP 登录」。用户验身仍在业务 SPI。令牌与 Sa 会话共用约定：access 是绝对寿命，oauth 打开后强制 `autoRenew=false`，高于 yml。
+本进程是授权服务器，不是「用某个 IdP 登录」。用户验身仍在业务扩展点。令牌与 Sa 会话共用约定：access 是绝对寿命，oauth 打开后强制 `autoRenew=false`，高于 yml。
 
 `scorpio.oauth.enabled` 缺省 **false**。未打开时不装配 `/oauth2/*` 与发现文档。
 
@@ -81,7 +81,7 @@ PKCE 缺省开启：授权码请求必须带 `code_challenge`，换票必须带 
 
 ## 关键 Java
 
-`OauthUserAuthenticator` 是验身 **S-Fail**（启用 password / sms / qr / social 时必须能调用；未使用的方法也应有明确失败，不要返回万能用户）。
+`OauthUserAuthenticator` 是验身 **必须实现**（启用 password / sms / qr / social 时必须能调用；未使用的方法也应有明确失败，不要返回万能用户）。
 
 ```java
 @Bean
@@ -101,7 +101,7 @@ OauthUserAuthenticator oauthUsers(LoginService login) {
 }
 ```
 
-`/oauth2/userinfo` 的声明由 `OauthUserInfoLoader` 提供（**S-Degrade**，没有则端点缺少业务声明）。按 scope 返回 map，不要把密码或刷新令牌放进去。
+`/oauth2/userinfo` 的声明由 `OauthUserInfoLoader` 提供（**可不实现**，没有则端点缺少业务声明）。按 scope 返回 map，不要把密码或刷新令牌放进去。
 
 客户端模型使用官方 `SaClientModel`（或子类 `ScorpioClientModel` 携带会话并发策略）。注册方式保持 Sa-Token 的 DataLoader，框架不另做一张客户端表。
 
@@ -143,7 +143,7 @@ OauthUserAuthenticator oauthUsers(LoginService login) {
 | 社交换票失败 | 未引 social，或 `authenticateSocial` 未按绑定用户 `loadActiveUser` |
 | 客户端不存在 | DataLoader 未登记该 `client_id`。不要到 `scorpio.oauth` 下找客户端列表 |
 
-## 模块深潜
+## 使用说明
 
 - [oauth](/modules/oauth)
 - [auth](/modules/auth)

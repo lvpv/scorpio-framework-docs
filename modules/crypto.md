@@ -1,11 +1,11 @@
 ---
 title: crypto
-description: scorpio-framework-crypto 模块深潜
+description: scorpio-framework-crypto 使用说明
 ---
 
 对称、非对称、散列可以混搭，持久化密文走 FPC1，租户密钥用主密钥信封，出参脱敏走注解。框架启动时不生成密钥文件。领域地图见 [防护与策略](/domains/guard)、[文件与表格](/domains/file-excel)。
 
-## 何时引入 / 何时不要
+## 什么时候用
 
 **引入：** 库字段要版本化密文；接口出参要掩码手机号、证件号；文件存储密钥或 Excel 列要脱敏。
 
@@ -17,7 +17,7 @@ description: scorpio-framework-crypto 模块深潜
 - 国际栈：`symmetric-algorithm=AES_GCM`，`asymmetric-algorithm=RSA`，`hash-algorithm=SHA256`。三项各自独立，`SM4+RSA+SM3` 合法。
 - 租户自带密钥：业务实现 `CryptoKeyProvider`，库里存主密钥封好的 `encryptedKey`。解析链先租户、后全局。
 - 轮换：新 `keyId` 写入后，用 `PersistentCryptoMigrator` 对存量值 `inventory` 再 `execute`。热路径只认 FPC1，旧值读出会是 `LEGACY_READ_DISABLED`。
-- HTTP 出参：字段标 `@Desensitize`。低代码规则走 `DesensitizeService`。
+- HTTP 出参：字段标 `@Desensitize`。需要按规则批量脱敏时，调用 `DesensitizeService`。
 - MyBatis 列：实体标 `@EncryptedField`，本模块的 `Fpc1TextEncryptor` 实现 `TextEncryptor`。见 [mybatis](/modules/mybatis)。
 
 ## 最小可运行
@@ -117,7 +117,7 @@ String next = migrator.execute(columnValue, report);
 
 `execute` 对已是当前密钥的值原样返回。失败先计入 `failed` 再抛出，由业务决定续跑还是停批。
 
-## SPI 与扩展
+## 扩展点
 
 <StrategyLegend />
 
@@ -141,7 +141,7 @@ String next = migrator.execute(columnValue, report);
 
 | 现象 | 原因码 | 处理 |
 |---|---|---|
-| 一加密就失败 | `KEY_NOT_RESOLVED` | 配 `global-key`，或让租户 SPI 命中 |
+| 一加密就失败 | `KEY_NOT_RESOLVED` | 配 `global-key`，或让租户扩展点命中 |
 | 租户密钥解不开 | `MASTER_KEY_REQUIRED` / `UNSEAL_FAILED` | 补主密钥；核对封包用的是同一把 |
 | 算法名写错 | `ALGORITHM_CONFIG_INVALID` | 只用枚举码，大小写不敏感 |
 | 自定义实现没挂上 | `ALGORITHM_NOT_REGISTERED` / `ALGORITHM_DUPLICATE` | 一个算法码一个 Bean |

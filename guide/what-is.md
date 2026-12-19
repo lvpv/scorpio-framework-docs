@@ -1,48 +1,49 @@
 ---
-title: 这是什么
-description: Scorpio Framework 的边界、读法与第一份依赖
+title: 简介
+description: Scorpio Framework 是什么，以及从哪里开始
 ---
 
-# 这是什么
+# 简介
 
-**Scorpio Framework** 是一组 Spring Boot 上的机制模块。统一响应、会话、缓存、租户、文件、可靠事件、出站、实时连接，各自是一个 Maven 坐标。你按需引入 jar、接上 SPI，就能在任意业务项目里用。它不绑定低代码平台，也不包含用户、组织、菜单、字典的业务表。
+**Scorpio Framework** 是一套给 Spring Boot 项目用的基础框架。它提供接口响应、登录会话、数据访问、缓存、文件、导入导出、定时任务、消息这些通用能力。你在自己的工程里按需引入对应依赖，就能用在后台系统、开放接口、任务服务或其他业务项目里。
 
-当前文档与构件版本是 **1.0.0**，对齐 Spring Boot **4.2.1**、Java **21**。Maven 组 ID `io.github.lvpv`，构件名 `scorpio-framework-*`。Java 包名仍是 `com.lvpb.scorpio.framework.*`。版本由 BOM `scorpio-framework-dependencies` 一次导入。
+它不包含用户、组织、菜单、字典这些业务表，也不提供管理页面。这些由你的项目自己实现。框架只约定怎么接入。
 
-## 你引入的是什么
+当前版本 **1.0.0**，要求 Spring Boot **4.2.1**、Java **21**。Maven 坐标是 `io.github.lvpv:scorpio-framework-*`，版本用 BOM `scorpio-framework-dependencies` 统一管理。Java 包名是 `com.lvpb.scorpio.framework.*`。
 
-每个模块大致是这三块：
+## 能做什么
 
-1. **自动配置**。classpath 里有这个 jar，并且总开关允许时，才注册过滤器、门面和校验。
-2. **配置面**。只放实例级参数，前缀 `scorpio.<模块>`。Sa-Token、CosId、Quartz、Redis、动态数据源仍用它们自己的官方前缀，框架不抄一份。
-3. **SPI**。业务数据从哪来由你实现。缺席时按三种策略处理：必须有则失败（S-Fail），自带缺省（S-Default），或降级后仍能跑（S-Degrade）。
+| 你要做的事 | 先看 |
+|---|---|
+| 接口统一返回、异常处理和请求追踪 | [web](/modules/web) |
+| 数据库审计字段、逻辑删除、分页 | [mybatis](/modules/mybatis) |
+| 登录会话和接口鉴权 | [auth](/modules/auth) |
+| 主键和业务单号 | [id](/modules/id) |
+| 缓存、操作记录 | [cache](/modules/cache)、[log](/modules/log) |
+| 多租户、字段加密、限流幂等 | [tenant](/modules/tenant)、[crypto](/modules/crypto)、[protection](/modules/protection) |
+| 文件上传、Excel 导入导出 | [file](/modules/file)、[excel](/modules/excel) |
+| 定时任务、应用内事件 | [job](/modules/job)、[mq](/modules/mq) |
+| 单点登录、第三方登录、OAuth | [sso](/modules/sso)、[social](/modules/social)、[oauth](/modules/oauth) |
 
-`core` 没有自动配置，也没有 Servlet 和 ORM。它提供异常模型、JSON、上下文和执行器，被别的模块传递进来。
+完整列表见 [模块一览](/guide/map)。
 
-## 是
+## 不包含什么
 
-- 机制 + SPI。生产 jar 里没有业务表、没有 Mapper、没有启动时自动建表。
-- 引 jar 即合理默认。oauth、sso、datapermission、open、outbound、websocket、plugin 这些防线或平台型能力，缺省关闭，要 `enabled=true` 才装配。
-- 模块可以单独使用。空项目只引 `web`，就有统一响应、异常翻译、Trace 和安全头。
-- 更高档位是「一个开关 + 一个已经存在的 SPI」。例如可靠事件是 `scorpio.mq.profile=reliable` 加上你的 `OutboxStore`，而不是再引一个别名坐标。
+- 不包含用户、角色、菜单、租户主数据。登录时由你实现 `AuthProvider`，从自己的库里查出用户和权限。
+- 不包含工作流引擎、表单设计和应用市场。
+- 不会把所有模块打成一个必须全量引入的 Starter。用到哪个，就加哪个依赖。
+- 不替代 Sa-Token、MyBatis-Plus、Quartz、Redis。框架在它们之上提供默认装配和约定，原有配置项继续可用。
 
-## 不是
+## 怎么开始
 
-- 不是用户、组织、菜单、字典、租户主数据。那些表在使用方或平台层。
-- 不是 Flowable、表单设计器、应用市场。插件模块只校验包并可选地在进程内加载，不负责上架。
-- 不是把二十个模块打成一个 Starter。依赖清单由配方写明，由你自己声明。
-- 不是重写 Sa-Token、Quartz、Redisson、MyBatis-Plus。多数是薄壳：会话键仍是 `sa-token.*`，发号引擎仍是 `cosid.*`。
+1. 按 [环境准备](/start/install) 建一个 Spring Boot 工程，导入 BOM。
+2. 按 [第一个接口](/start/fifteen-minutes) 引入 `web`，确认接口能返回 JSON，并带上追踪号。
+3. 需要数据库时，继续 [接入数据库](/start/mybatis-layer)。
+4. 需要登录时，继续 [接入登录](/start/first-auth)。
+5. 缓存、文件、任务、消息等能力，打开对应模块页，按「什么时候用、最小可运行、配置」往下加。
+6. 需要对照完整组合时，再看 [示例](/recipes/api-only)。
 
-## 怎么读本站
-
-1. **[这是什么](/guide/what-is)**、**[模块地图](/guide/map)**、**[设计铁律](/guide/principles)**：边界和分级。
-2. **上手**： [环境与 BOM](/start/install) → [15 分钟](/start/fifteen-minutes) → [mybatis](/start/mybatis-layer) → [第一条鉴权](/start/first-auth)。
-3. **能力域**：按场景看推荐坐标和反模式，例如 [身份与会话](/domains/identity)、[出站与实时](/domains/edge)。
-4. **模块深潜**：配置键、主路径、SPI、和其他模块的配合。
-5. **配方**：可以照着放到工程里的依赖、yml 和验收步骤。从 [仅 API 服务](/recipes/api-only) 或 [最小登录会话](/recipes/minimal-login) 开始。
-6. **参考**： [配置键总表](/reference/config)、[SPI 索引](/reference/spi)。完整身份联调在仓外 `scorpio-identity-example`，对照表见 [identity-example](/reference/identity-example)。
-
-## 第一份依赖长什么样
+## 第一份依赖
 
 ```xml
 <dependencyManagement>
@@ -65,4 +66,4 @@ description: Scorpio Framework 的边界、读法与第一份依赖
 </dependencies>
 ```
 
-构件从 Maven Central 拉取。版本矩阵见 [版本与兼容](/guide/version)。
+依赖从 Maven Central 下载。版本说明见 [版本与兼容](/guide/version)。

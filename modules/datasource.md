@@ -1,11 +1,11 @@
 ---
 title: datasource
-description: scorpio-framework-datasource 模块深潜
+description: scorpio-framework-datasource 使用说明
 ---
 
 在 dynamic-datasource 之上做驱动白名单、方言和多库 Flyway。连接池参数与源清单走官方 `spring.datasource.dynamic.*`，本模块只保留增强项。领域地图见 [持久化与租户](/domains/persistence)。
 
-## 何时引入 / 何时不要
+## 什么时候用
 
 **引入：** 运行期登记从库、租户独立库，或主库以外的库要走同一套迁移脚本。
 
@@ -113,7 +113,7 @@ scorpio:
 
 事务已经 `begin` 之后切换 `@DS` 或租户库，抛 `TRANSACTION_DATASOURCE_CONFLICT`。把换源放到事务边界之外。
 
-## SPI 与扩展
+## 扩展点
 
 本模块没有「缺了就启动失败」的业务 Store。扩展点是方言和白名单注册表。
 

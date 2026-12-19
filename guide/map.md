@@ -1,78 +1,70 @@
 ---
-title: 模块地图
-description: L0–L3 分级、依赖方向与该先读哪一页
+title: 模块一览
+description: 按上手顺序查看各模块做什么
 ---
 
-# 模块地图与分级
+# 模块一览
 
-分级是 **framework 内部** 的推荐依赖强度，用来决定阅读顺序和「缺省开不开」。它不是平台产品的 L1/L2 分层。平台层禁止再把域名做成 `core`。
+不要一次引入全部模块。按下面的顺序加：先把接口跑起来，再接数据库和登录，其他能力用到时再加。
 
-首页 [能力星图](/) 的每一块都可以点进深潜。
+## 先跑起来
 
-## 分级
-
-| 分级 | 含义 | 模块 |
-|---|---|---|
-| **L0** | 几乎总会被传递 | [core](/modules/core)：上下文、异常、JSON。零 Boot |
-| **L1** | 多数 HTTP 或数据项目会用到 | [web](/modules/web)、[mybatis](/modules/mybatis)、[id](/modules/id)、[log](/modules/log) |
-| **L2** | 按形态选型，引入后通常有可用缺省 | [datasource](/modules/datasource)、[tenant](/modules/tenant)、[cache](/modules/cache)、[crypto](/modules/crypto)、[protection](/modules/protection)、[policy](/modules/policy)、[auth](/modules/auth)、[datapermission](/modules/datapermission)、[trans](/modules/trans)、[mq](/modules/mq)、[expression](/modules/expression)、[file](/modules/file)、[excel](/modules/excel)、[job](/modules/job)、[dynamic](/modules/dynamic)、[sso](/modules/sso)、[social](/modules/social) |
-| **L3** | 开放面或平台型。多数缺省关闭 | [oauth](/modules/oauth)、[open](/modules/open)、[outbound](/modules/outbound)、[websocket](/modules/websocket)、[plugin](/modules/plugin)、[plugin-runtime](/modules/plugin-runtime) |
-
-L2 里仍有 opt-in：`datapermission.enabled`、`sso.enabled`、`social.enabled` 缺省 false。L3 的总开关全部缺省 false。plugin-runtime 还要第二道 `scorpio.plugin.runtime.host-enabled`。
-
-`dynamic` 没有 Boot 开关，引入后只是一组构建器。
-
-## 依赖怎么走
-
-书写和引入顺序跟传递依赖走，而不是字母序：
-
-```text
-core
-  → web → log / policy / auth → oauth、sso、social、open
-  → mybatis → tenant、datapermission、id 的 ASSIGN_ID 桥
-  → cache → protection → open
-  → crypto → file；mybatis 的 @EncryptedField 使用 crypto 的 TextEncryptor
-  → mq、expression、excel、job、dynamic、outbound、websocket 以 core 为底
-  → plugin → plugin-runtime
-```
-
-`excel` 不硬依赖 `file`，但 `profile=task` 需要一个能读写产物的通道。接 file 时档位必须是 `library` 或 `ops`。
-
-`outbound` 不强制 cache。签名密钥若是 FPC1 密文，则需要 crypto 能解开。
-
-`websocket` 不依赖 auth。Token 校验放在 `RealtimeAuthenticator`。有 Redisson 且 `router=auto` 时会使用 Redis 路由。
-
-## 能力域怎么选模块
-
-| 你在做 | 先读 |
+| 模块 | 什么时候用 |
 |---|---|
-| HTTP 信封与错误 | [HTTP 与异常](/domains/http) |
-| 表、租户、行级范围、动态 SQL | [持久化与租户](/domains/persistence) |
-| 登录、OAuth、SSO | [身份与会话](/domains/identity) |
-| 幂等、签名、加密列 | [防护与策略](/domains/guard) |
-| Redis 与主键 | [缓存与发号](/domains/cache-id) |
-| 事件、定时、日志投递 | [消息与任务](/domains/async) |
-| 上传与导入 | [文件与表格](/domains/file-excel) |
-| 公式与字典名 | [表达式与翻译](/domains/expression-trans) |
-| Webhook 与推送 | [出站与实时](/domains/edge) |
-| 插件包 | [插件协议](/domains/plugin) |
+| [core](/modules/core) | 一般不用单独加。引入 [web](/modules/web) 或其他模块时会自动带上。里面是返回体、异常、当前用户和 JSON 工具 |
+| [web](/modules/web) | 这个进程要对外提供 HTTP 接口。加上后，接口返回统一 JSON，并带追踪号 |
 
-## 配方对照
+## 业务系统
 
-| 场景 | 配方 |
+后台、App 这类系统通常会走到这里。
+
+| 模块 | 什么时候用 |
 |---|---|
-| 无登录的 JSON API | [仅 API 服务](/recipes/api-only) |
-| 账号密码会话 | [最小登录会话](/recipes/minimal-login) |
-| FIELD 或 DATABASE | [多租户 SaaS](/recipes/multi-tenant) |
-| 写接口防重 | [幂等写接口](/recipes/idempotent-api) |
-| 合作方验签 | [开放 API](/recipes/open-api) |
-| 字符串列 FPC1 | [字段加密落地](/recipes/field-crypto) |
-| Outbox | [可靠事件](/recipes/reliable-events) |
-| 文件台账 | [文件治理档](/recipes/file-governance) |
-| 导入导出任务 | [异步导入导出](/recipes/excel-task) |
-| 回调外部 HTTP | [出站回调治理](/recipes/outbound-webhook) |
-| 独立端口推送 | [实时推送](/recipes/websocket-push) |
-| 授权服务器 | [OAuth/OIDC](/recipes/oauth-oidc) |
-| 描述、签名、进程内宿主 | [插件协议与宿主](/recipes/plugin-host) |
+| [mybatis](/modules/mybatis) | 要读写自己的数据库。自动填写创建人、创建时间，并提供逻辑删除和分页 |
+| [auth](/modules/auth) | 用户要登录。它创建会话、检查接口是否已登录，并校验权限。账号是否正确由你的业务判断 |
+| [id](/modules/id) | 主键不用数据库自增，或者要生成订单号、按日编号。数据库自增可以先不加 |
 
-键的全集在 [配置键总表](/reference/config)。扩展点在 [SPI 索引](/reference/spi)。
+## 按功能添加
+
+| 模块 | 什么时候用 |
+|---|---|
+| [cache](/modules/cache) | 热点数据要放进本地缓存或 Redis |
+| [log](/modules/log) | 要留下操作记录、登录记录。平时的运行日志继续用原来的日志框架 |
+| [crypto](/modules/crypto) | 手机号等字段要加密保存，或者登录密码要做哈希 |
+| [protection](/modules/protection) | 接口要防止重复提交、限制调用次数，或者校验签名 |
+| [policy](/modules/policy) | 不同路径要分别决定是否登录、是否限流 |
+| [datasource](/modules/datasource) | 一个服务要连接多个数据库 |
+| [tenant](/modules/tenant) | 多个租户共用系统，数据要互相隔离 |
+| [trans](/modules/trans) | 列表里的编码要显示成名称 |
+| [mq](/modules/mq) | 一个动作完成后要通知其他模块。需要失败后还能重试时，再打开可靠投递 |
+| [expression](/modules/expression) | 要按配置的公式计算 |
+| [file](/modules/file) | 要上传、下载文件 |
+| [excel](/modules/excel) | 要导入或导出 Excel |
+| [job](/modules/job) | 要按时间自动执行任务 |
+| [dynamic](/modules/dynamic) | 查询条件要在运行时组合 |
+
+## 用到再打开
+
+这些模块加上依赖后默认不工作。确认要用时，再打开对应开关。
+
+| 模块 | 什么时候用 |
+|---|---|
+| [datapermission](/modules/datapermission) | 不同的人只能看到自己权限内的数据行 |
+| [sso](/modules/sso) | 多个系统登录一次就能互相进入 |
+| [social](/modules/social) | 用户用钉钉或码云登录 |
+| [oauth](/modules/oauth) | 本服务要给其他应用发授权令牌 |
+| [open](/modules/open) | 外部系统用签名方式调用你的接口 |
+| [outbound](/modules/outbound) | 本服务访问外部地址前，要限制能访问哪些地址 |
+| [websocket](/modules/websocket) | 页面向服务器保持连接，并接收实时消息 |
+| [plugin](/modules/plugin) | 要检查插件包是否完整、签名是否正确 |
+| [plugin-runtime](/modules/plugin-runtime) | 要在当前进程里加载并运行插件 |
+
+## 建议顺序
+
+1. 只有 HTTP 接口：引入 [web](/modules/web)。步骤见 [第一个接口](/start/fifteen-minutes)。
+2. 要读写数据库：加上 [mybatis](/modules/mybatis)。步骤见 [接入数据库](/start/mybatis-layer)。主键不用自增时，再加 [id](/modules/id)。
+3. 要登录：加上 [auth](/modules/auth)，并实现用户和权限查询。步骤见 [接入登录](/start/first-auth)。
+4. 要缓存、审计、文件、任务：再分别引入对应模块。
+5. 单点登录、第三方登录、对外开放接口：用到时再引入，并打开开关。
+
+配置项汇总见 [配置键总表](/reference/config)。需要你实现的扩展点见 [扩展点](/reference/spi)。

@@ -1,21 +1,21 @@
 <template>
   <figure class="legend">
-    <figcaption>SPI 缺席策略</figcaption>
+    <figcaption>扩展点怎么处理</figcaption>
     <ul>
       <li>
         <span class="dot fail"></span>
-        <strong>S-Fail</strong>
-        <span>缺席则启动或调用失败，必须实现并注册</span>
-      </li>
-      <li>
-        <span class="dot degrade"></span>
-        <strong>S-Degrade</strong>
-        <span>缺席可运行，能力降级（常打 WARN）</span>
+        <strong>必须实现</strong>
+        <span>没有实现时，启动或这次调用会失败</span>
       </li>
       <li>
         <span class="dot default"></span>
-        <strong>S-Default</strong>
-        <span>框架提供可用默认实现</span>
+        <strong>有默认实现</strong>
+        <span>框架自带一份，需要时再换成你的实现</span>
+      </li>
+      <li>
+        <span class="dot degrade"></span>
+        <strong>可不实现</strong>
+        <span>没有实现也能运行，对应能力会关掉或降级</span>
       </li>
     </ul>
   </figure>

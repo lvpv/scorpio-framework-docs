@@ -1,11 +1,11 @@
 ---
 title: mq
-description: scorpio-framework-mq 模块深潜
+description: scorpio-framework-mq 使用说明
 ---
 
-领域事件有两档。`local`（默认）只在本进程发布，可靠三方法直接拒绝。`reliable` 把事件写入 Outbox，由调度器认领后再投递。配方见 [可靠事件](/recipes/reliable-events)，领域地图见 [消息与任务](/domains/async)。
+领域事件有两档。`local`（默认）只在本进程发布，可靠三方法直接拒绝。`reliable` 把事件写入 Outbox，由调度器认领后再投递。示例见 [可靠事件](/recipes/reliable-events)，领域地图见 [消息与任务](/domains/async)。
 
-## 何时引入 / 何时不要
+## 什么时候用
 
 **引入：** 事务提交后要通知本进程监听器，或要在崩溃后仍能投出登录审计、权限变更这类事件。
 
@@ -145,7 +145,7 @@ eventBus.publishBroadcast(new CacheInvalidateEvent(cacheName));
 
 需要 Redisson 的 `EventBroadcaster`。通道异常为 `EVENT_BROADCAST_FAILED`。
 
-## SPI 与扩展
+## 扩展点
 
 <StrategyLegend />
 

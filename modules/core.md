@@ -1,11 +1,11 @@
 ---
 title: core
-description: scorpio-framework-core 模块深潜
+description: scorpio-framework-core 使用说明
 ---
 
-## 何时引入 / 何时不要
+## 什么时候用
 
-`scorpio-framework-core` 是 L0 纯库：上下文、异常契约、统一响应体、分页协议、JSON、领域事件类型。它没有 Spring Boot 自动装配，也没有 `scorpio.core` 配置前缀。
+一般不用单独引入 `core`。写接口时加 [web](/modules/web)，读数据库时加 [mybatis](/modules/mybatis)，这些模块会自动带上它。业务代码里的统一返回体、异常、当前用户和 JSON 工具都在这里。它不启动 Web 服务，也没有 `scorpio.core` 配置。
 
 **要引入（或接受传递依赖）的场景：**
 
@@ -197,7 +197,7 @@ boolean pass = passwordEncoder.matches(rawPassword, hash);
 
 IP 归属地用 `IpRegionParser`（ip2region，仅 IPv4）。不调用就不加载库。库文件探测顺序：显式 `init`、classpath `ip2region/ip2region.xdb`、工作目录同名文件。都没有且被调用时抛 `FrameworkException(CoreReason.IP_REGION_LIBRARY_MISSING)`。
 
-## SPI 与扩展
+## 扩展点
 
 <StrategyLegend />
 
@@ -222,7 +222,7 @@ core 自己不在启动时强制任何一个实现。契约给别的模块用；
 
 ## 进阶与边界
 
-**异常不要跨层冒充。** 可预期的「名称重复」是 `BusinessException`。连接池耗尽是 `ServerException`。缺 SPI、缺数据源、密文格式非法是 `FrameworkException`。web 对三者的 HTTP 与文案完全不同，见 [web 的映射表](/modules/web)。
+**异常不要跨层冒充。** 可预期的「名称重复」是 `BusinessException`。连接池耗尽是 `ServerException`。缺扩展点、缺数据源、密文格式非法是 `FrameworkException`。web 对三者的 HTTP 与文案完全不同，见 [web 的映射表](/modules/web)。
 
 **写入方法是内部 API。** `TraceContext.setTraceId`、`UserContext.set`、`TenantContext.setTenantId` 都标了 `@FrameworkInternal`。业务只读。测试要构造身份时，优先让 auth 的过滤器跑起来，或在测试线程使用 `ContextSnapshot`（它走包内写入，测完 `close` 会还原）。
 
@@ -253,6 +253,6 @@ core 自己不在启动时强制任何一个实现。契约给别的模块用；
 
 ## 对照示例
 
-- 教学切片（只有 web，传递 core）：本仓 `examples/hello-web`。成功体是控制器原样 JSON，异常体才是 `ActionResult`。见 [15 分钟](/start/fifteen-minutes)。
+- 示例工程（只有 web，传递 core）：本仓 `examples/hello-web`。成功体是控制器原样 JSON，异常体才是 `ActionResult`。见 [第一个接口](/start/fifteen-minutes)。
 - 会话、`AuthProvider`、执行身份从哪写入：`scorpio-identity-example` 的 `scorpio-identity-auth-base`。索引见 [identity-example](/reference/identity-example)。
-- 分页协议的消费方：`ScorpioBaseMapper.selectPage`，见 [mybatis](/modules/mybatis) 与 [再加 mybatis](/start/mybatis-layer)。
+- 分页协议的消费方：`ScorpioBaseMapper.selectPage`，见 [mybatis](/modules/mybatis) 与 [接入数据库](/start/mybatis-layer)。

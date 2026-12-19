@@ -3,7 +3,7 @@ title: outbound
 description: 受控出站。缺省关闭，打开后缺省 strict。
 ---
 
-## 何时引入 / 何时不要
+## 什么时候用
 
 **引入：** 进程要主动访问外部 HTTP，且必须白名单、防 SSRF、限制体积与并发。平台侧只保留 `SecureOutboundClient` 一个出口。
 
@@ -90,7 +90,7 @@ DNS 解析之后才判断地址类型，避免先匹配主机名再被解析到�
 
 审计事件 `OutboundAuditEvent`。成功请求缺省只记慢于 `slow-threshold` 的。
 
-## SPI 与扩展
+## 扩展点
 
 <StrategyLegend />
 
@@ -117,4 +117,4 @@ DNS 解析之后才判断地址类型，避免先匹配主机名再被解析到�
 - **`OUTBOUND_SCENE_PRIVATE_CAP`**：自定义场景试图声明私网上限。
 - **重定向跟随**：`redirects-enabled` 被打开。缺省必须是 false。
 
-配方见 [出站回调治理](/recipes/outbound-webhook)。
+示例见 [出站回调治理](/recipes/outbound-webhook)。

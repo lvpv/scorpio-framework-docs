@@ -3,7 +3,7 @@ title: plugin
 description: 插件描述、签名、ZIP 与功能门禁。不负责安装市场。
 ---
 
-## 何时引入 / 何时不要
+## 什么时候用
 
 **引入：** 要校验第三方包：描述文件、SemVer、Ed25519、ZIP 限额、功能码、迁移位置计划。
 
@@ -64,7 +64,7 @@ scorpio:
 
 依赖缺失或循环：`PLUGIN_DEPENDENCY_INVALID`。与已安装插件冲突：`PLUGIN_CONFLICT`。核心版本范围不相交：`PLUGIN_CORE_INCOMPATIBLE`。
 
-## SPI 与扩展
+## 扩展点
 
 <StrategyLegend />
 
@@ -77,7 +77,7 @@ scorpio:
 
 - runtime 依赖本模块的描述、限额和公钥，见 [plugin-runtime](/modules/plugin-runtime)。
 - 不依赖 web。门禁拦截器只在 web 类存在且模块打开时挂上，避免把协议 jar 变成强制 Servlet。
-- 迁移执行不要塞进 L1。平台拿到 `PluginMigrationPlan` 后自己跑。
+- 迁移执行不要放进框架。业务侧拿到 `PluginMigrationPlan` 后自己跑。
 
 ## 常见失败
 
@@ -88,4 +88,4 @@ scorpio:
 - **`PLUGIN_SIGNATURE_REJECTED`**：keyId 不在 `trusted-keys`，或签名与包字节不一致。
 - **改 `scorpio.plugin-runtime.enabled` 无效**：键不存在。看 `runtime.host-enabled`。
 
-配方见 [插件协议与宿主](/recipes/plugin-host)。
+示例见 [插件协议与宿主](/recipes/plugin-host)。

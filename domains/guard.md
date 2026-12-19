@@ -25,7 +25,7 @@ description: 幂等、签名、路径策略、开放面与字段密文
 | 字符串列加密 | `mybatis` + `crypto` | 显式 `global-key`。租户密钥再配 `master-key` 与 `CryptoKeyProvider` |
 | 按路径关鉴权 | `policy` + `auth` | 改 `defaults.auth` 或 `PolicyStore` 行，而不是拆掉 `global-check` |
 
-配方：[幂等写接口](/recipes/idempotent-api)、[开放 API](/recipes/open-api)、[字段加密落地](/recipes/field-crypto)。
+示例：[幂等写接口](/recipes/idempotent-api)、[开放 API](/recipes/open-api)、[字段加密落地](/recipes/field-crypto)。
 
 ## 反模式
 

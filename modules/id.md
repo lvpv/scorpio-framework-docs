@@ -1,15 +1,15 @@
 ---
 title: id
-description: scorpio-framework-id 模块深潜
+description: scorpio-framework-id 使用说明
 ---
 
-发号门面：雪花主键、批量主键、业务单号、周期单号。CosId 的引擎配置用官方 `cosid.*`，本模块只保留桥接和治理项。领域地图见 [缓存与发号](/domains/cache-id)。
+数据库用自增主键、也不需要业务单号时，可以先不加 `id`。主键要由框架生成，或者要生成订单号、按日编号时，再引入它。
 
-## 何时引入 / 何时不要
+## 什么时候用
 
-**引入：** 主键要走统一雪花，或业务单号要按租户加前缀、按日按月归零。MyBatis `@TableId(type = IdType.ASSIGN_ID)` 在桥打开时由 `ScorpioIdentifierGenerator` 接管。
+**引入：** 主键要走统一的雪花编号，或者业务单号要带前缀、按天按月重新计数。MyBatis 实体使用 `@TableId(type = IdType.ASSIGN_ID)` 时，插入会向本模块取号。
 
-**不要引入：** 数据库自增即可，且没有单号格式。不要在这里再包一层 `cosid.*` 的镜像配置。
+**不要引入：** 主键继续用数据库自增，并且没有单号格式要求。
 
 `enabled=false` 时门面调用抛 `ID_NOT_ENABLED`。桥开关单独用 `mybatis-bridge-enabled`。
 
@@ -86,9 +86,9 @@ private Long id;
 
 号段耗尽时原因码 `ID_SEQUENCE_EXHAUSTED`。`bizKey` 配置缺失时 `ID_SEQUENCE_CONFIG_MISSING`。桥被关掉却仍依赖本生成器时 `ID_MYBATIS_BRIDGE_NOT_ENABLED`。
 
-## SPI 与扩展
+## 扩展点
 
-发号没有业务 Store SPI。引擎是 CosId，门面是 `ScorpioIdService`。
+发号没有需要业务实现的存储扩展点。引擎是 CosId，门面是 `ScorpioIdService`。
 
 <StrategyLegend />
 

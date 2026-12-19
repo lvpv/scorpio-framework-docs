@@ -1,16 +1,20 @@
 import { defineConfig } from 'vitepress';
-import { levels, modulesByLevel } from './modules';
+import { groups, modulesByGroup } from './modules';
 
 const base = '/scorpio-framework-docs/';
 
 export default defineConfig({
   lang: 'zh-CN',
   title: 'Scorpio Framework',
-  description: 'Scorpio Framework 机制文档 · 按需接线的 L1 框架',
+  description: 'Scorpio Framework 文档 · 给任意 Spring Boot 项目用的基础框架',
   base,
   cleanUrls: true,
   lastUpdated: true,
   ignoreDeadLinks: false,
+  scrollOffset: {
+    selector: ['.doc-railbar', '.VPLocalNav', '.VPNavBar'],
+    padding: 16,
+  },
   srcExclude: ['README.md', 'examples/**', 'dist/**'],
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: `${base}favicon.svg` }],
@@ -19,11 +23,11 @@ export default defineConfig({
     logo: '/favicon.svg',
     siteTitle: 'Scorpio Framework',
     nav: [
-      { text: '导读', link: '/guide/what-is', activeMatch: '^/guide/' },
-      { text: '上手', link: '/start/install', activeMatch: '^/start/' },
-      { text: '能力域', link: '/domains/http', activeMatch: '^/domains/' },
+      { text: '简介', link: '/guide/what-is', activeMatch: '^/guide/' },
+      { text: '快速开始', link: '/start/install', activeMatch: '^/start/' },
+      { text: '场景', link: '/domains/http', activeMatch: '^/domains/' },
       { text: '模块', link: '/modules/core', activeMatch: '^/modules/' },
-      { text: '配方', link: '/recipes/api-only', activeMatch: '^/recipes/' },
+      { text: '示例', link: '/recipes/api-only', activeMatch: '^/recipes/' },
       { text: '参考', link: '/reference/config', activeMatch: '^/reference/' },
       {
         text: '1.0.0',
@@ -35,30 +39,25 @@ export default defineConfig({
     ],
     sidebar: {
       '/guide/': [
-        {
-          text: '导读',
-          items: [
-            { text: '这是什么', link: '/guide/what-is' },
-            { text: '模块地图', link: '/guide/map' },
-            { text: '设计铁律', link: '/guide/principles' },
-            { text: '版本与兼容', link: '/guide/version' },
-          ],
-        },
+        { text: '简介', link: '/guide/what-is' },
+        { text: '模块一览', link: '/guide/map' },
+        { text: '使用约定', link: '/guide/principles' },
+        { text: '版本与兼容', link: '/guide/version' },
       ],
       '/start/': [
         {
-          text: '上手',
+          text: '快速开始',
           items: [
-            { text: '环境与 BOM', link: '/start/install' },
-            { text: '15 分钟第一条链路', link: '/start/fifteen-minutes' },
-            { text: '再加 mybatis', link: '/start/mybatis-layer' },
-            { text: '第一条鉴权链路', link: '/start/first-auth' },
+            { text: '环境准备', link: '/start/install' },
+            { text: '第一个接口', link: '/start/fifteen-minutes' },
+            { text: '接入数据库', link: '/start/mybatis-layer' },
+            { text: '接入登录', link: '/start/first-auth' },
           ],
         },
       ],
       '/domains/': [
         {
-          text: '能力域',
+          text: '场景',
           items: [
             { text: 'HTTP 与异常', link: '/domains/http' },
             { text: '持久化与租户', link: '/domains/persistence' },
@@ -76,10 +75,10 @@ export default defineConfig({
       '/modules/': [
         {
           text: '模块',
-          items: levels.map((level) => ({
-            text: level,
+          items: groups.map((group) => ({
+            text: group.title,
             collapsed: false,
-            items: modulesByLevel(level).map((m) => ({
+            items: modulesByGroup(group.id).map((m) => ({
               text: m.title,
               link: `/modules/${m.id}`,
             })),
@@ -88,7 +87,7 @@ export default defineConfig({
       ],
       '/recipes/': [
         {
-          text: '配方',
+          text: '示例',
           items: [
             { text: '仅 API 服务', link: '/recipes/api-only' },
             { text: '多租户 SaaS', link: '/recipes/multi-tenant' },
@@ -111,7 +110,7 @@ export default defineConfig({
           text: '参考',
           items: [
             { text: '配置键总表', link: '/reference/config' },
-            { text: 'SPI 索引', link: '/reference/spi' },
+            { text: '扩展点', link: '/reference/spi' },
             { text: '异常与 Reason', link: '/reference/reasons' },
             { text: 'identity-example 对照', link: '/reference/identity-example' },
           ],
@@ -148,7 +147,7 @@ export default defineConfig({
       { icon: 'github', link: 'https://github.com/lvpv/scorpio-framework' },
     ],
     footer: {
-      message: '机制 + SPI · 零业务表 · Boot 4.2.1 / Java 21',
+      message: '通用基础框架 · 按需引入 · Boot 4.2.1 / Java 21',
       copyright: 'Scorpio Framework 1.0.0',
     },
     outlineTitle: '本页目录',

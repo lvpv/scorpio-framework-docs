@@ -1,9 +1,9 @@
 ---
 title: datapermission
-description: 行级数据权限。未配置表一律 DENY，四 SPI 缺一不可。
+description: 行级数据权限。未配置表一律 DENY，四个扩展点缺一不可。
 ---
 
-## 何时引入 / 何时不要
+## 什么时候用
 
 **引入：** SELECT / UPDATE / DELETE 要按用户的数据范围改写 WHERE。范围是角色并集：全部、本租户、本人、本部门、本部门及以下、自定义部门、行政区划，以及 100 起的业务自定义码。
 
@@ -70,7 +70,7 @@ RegionProvider regions() {
 
 内置范围码：
 
-| 码 | 枚举 | 用到的列 / SPI |
+| 码 | 枚举 | 用到的列 / 扩展点 |
 |---|---|---|
 | 1 | `ALL` | 不加条件 |
 | 2 | `TENANT_ALL` | `tenantIdColumn`。租户模块已加等值时再加一次，结果相同 |
@@ -85,7 +85,7 @@ RegionProvider regions() {
 
 内部任务、迁移、对账用 `@IgnoreDataScope`（类或方法）。切面只包住被注解的调用，普通请求结束由 `DataScopeRequestCleanerFilter` 清 ThreadLocal，避免线程池复用读到上一次的范围。纯 job 进程没有 Servlet 时不注册该 Filter。
 
-## SPI 与扩展
+## 扩展点
 
 <StrategyLegend />
 
@@ -104,11 +104,11 @@ RegionProvider regions() {
 
 ## 常见失败
 
-- **启动 `SPI_PROVIDER_REQUIRED`**：四个必需 SPI 少一个。自定义码 Provider 不算这四个。
+- **启动 `SPI_PROVIDER_REQUIRED`**：四个必需扩展点少一个。自定义码 Provider 不算这四个。
 - **业务表突然 0 行**：`findByTableName` 返回了 null。未配置就是拒绝，不是漏加条件。
 - **部门范围变成只看本人**：`orgIdColumn` 没配，缺列降级 SELF。
 - **后台任务扫不全**：线程上仍有用户范围。方法加 `@IgnoreDataScope`，不要在 SQL 里写死 `1=1`。
 - **范围串请求**：忽略注解的 ThreadLocal 在异常路径没清掉。确认 Filter 已注册（Servlet 应用），order 为最高优先级附近。
 - **热路径打满数据库**：Provider 没有缓存。框架不会替你缓存表配置和角色范围。
 
-配方场景见 [多租户 SaaS](/recipes/multi-tenant)。
+示例见 [多租户 SaaS](/recipes/multi-tenant)。

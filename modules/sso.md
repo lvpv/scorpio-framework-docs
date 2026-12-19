@@ -1,11 +1,11 @@
 ---
 title: sso
-description: scorpio-framework-sso 模块深潜
+description: scorpio-framework-sso 使用说明
 ---
 
 跨应用单点：认证中心（server）与被纳管应用（client）。协议字段用 Sa-Token 官方 `sa-token.sso-server.*` / `sa-token.sso-client.*`。本模块只决定装不装、扮演哪个角色、端点挂在哪里。默认关闭。领域地图见 [身份与会话](/domains/identity)。
 
-## 何时引入 / 何时不要
+## 什么时候用
 
 **引入：** 多个应用要共用一次登录，用 ticket 回跳，或认证中心要向客户端推送权限刷新。
 
@@ -15,14 +15,14 @@ description: scorpio-framework-sso 模块深潜
 
 ## 场景
 
-- 认证中心：`server.enabled=true`。接入方来自 `SsoClientProvider.loadClients()`，启动时灌进官方 clients 表。未实现 SPI 时使用 `sa-token.sso-server.clients.*`。两边都空则启动失败 `SSO_CLIENT_PROVIDER_REQUIRED`。`loadClients()` 返回空列表表示「中心已启用但当前零接入方」，这是合法的。
+- 认证中心：`server.enabled=true`。接入方来自 `SsoClientProvider.loadClients()`，启动时灌进官方 clients 表。未实现扩展点时使用 `sa-token.sso-server.clients.*`。两边都空则启动失败 `SSO_CLIENT_PROVIDER_REQUIRED`。`loadClients()` 返回空列表表示「中心已启用但当前零接入方」，这是合法的。
 - 客户端一体页面：`client.enabled=true`，`protocol-endpoint-enabled=true`。官方 `/sso/*` 负责 login、logout、ticket。
 - 前后端分离：保持 `h5-endpoint-enabled=true`（仅 client 生效）。使用 `isLogin`、`getSsoAuthUrl`、`doLoginByTicket`。一体站自己做重定向时把它关掉。
 - 业务自己写 Controller：`protocol-endpoint-enabled=false`，直接调官方 Processor。
 - 权限变更推送到各客户端：内置 `permRefresh` 样例在 `sample-handlers-enabled=true` 时注册。生产可关掉样例，自己实现 `SsoMessageHandler`。
 - 单点注销：中心登出后通知各客户端。客户端隔离登出由 `SaSsoClientLogoutIsolateConfigurer` 装配。不要在自定义消息里占用官方类型 `signout`、`logoutCall`、`checkTicket`。
 
-SPI 只在启动时全量加载。改了数据库里的接入方，要重新 `addClient` 或重启。热更新不在本模块的默认路径里。
+扩展点只在启动时全量加载。改了数据库里的接入方，要重新 `addClient` 或重启。热更新不在本模块的默认路径里。
 
 ## 最小可运行
 
@@ -88,7 +88,7 @@ sa-token:
 
 ## 主路径用法
 
-接入方 SPI：
+接入方扩展点：
 
 ```java
 @Component
@@ -109,7 +109,7 @@ public class DbSsoClientProvider implements SsoClientProvider {
 }
 ```
 
-yml 与 SPI 不要指望合并。实现了 SPI 就以 `loadClients()` 为准；没实现才读官方 clients。双空且 server 打开，启动失败。
+yml 与扩展点不要指望合并。实现了扩展点就以 `loadClients()` 为准；没实现才读官方 clients。双空且 server 打开，启动失败。
 
 自定义消息：
 
@@ -135,11 +135,11 @@ H5 客户端在前端拿到 ticket 后调用 `doLoginByTicket`。ticket 无效�
 
 回跳地址必须落在该接入方允许列表里，否则 `SSO_REDIRECT_NOT_ALLOWED`。没带 redirect、也没配 home 路由：`SSO_REDIRECT_TARGET_MISSING`。
 
-## SPI 与扩展
+## 扩展点
 
 <StrategyLegend />
 
-<SpiCard name="SsoClientProvider" strategy="S-Fail" when="server 打开且官方 sa-token.sso-server.clients 也未配置时启动失败。只配 yml、不写 SPI 可以运行。空列表合法。" />
+<SpiCard name="SsoClientProvider" strategy="S-Fail" when="server 打开且官方 sa-token.sso-server.clients 也未配置时启动失败。只配 yml、不写扩展点可以运行。空列表合法。" />
 <SpiCard name="SsoMessageHandler" strategy="S-Degrade" when="可选。样例处理器受 sample-handlers-enabled 控制。类型不要占用 signout、logoutCall、checkTicket。" />
 
 密钥校验失败 `SSO_SECRET_KEY_INVALID`，未配置密钥 `SSO_SECRET_KEY_MISSING`，未配置中心地址 `SSO_SERVER_URL_MISSING`，未知 client `SSO_CLIENT_INVALID`。
@@ -166,7 +166,7 @@ H5 客户端在前端拿到 ticket 后调用 `doLoginByTicket`。ticket 无效�
 | 推送无处理器 | `SSO_MESSAGE_HANDLER_NOT_FOUND` / `SSO_MESSAGE_TYPE_EMPTY` | `type()` 与消息 type 一致；样例开关是否关掉了 `permRefresh` |
 | 时间或签名 | `SSO_TIMESTAMP_INVALID` / `SSO_SIGN_INVALID` | 对时；不要混用两把密钥 |
 | H5 三接口 404 | client 未开，或 `h5-endpoint-enabled=false` | 前后端分离保持默认 true |
-| 改了 DB 接入方不生效 | SPI 只在启动加载 | 重启，或自行再次 `addClient` |
+| 改了 DB 接入方不生效 | 扩展点只在启动加载 | 重启，或自行再次 `addClient` |
 | 单点注销没到客户端 | 推送地址无效 `SSO_PUSH_URL_INVALID`，或 HTTP 处理器缺失 `SSO_SEND_REQUEST_MISSING` | 核对官方 is-http 与客户端可达地址 |
 
 ## 对照示例

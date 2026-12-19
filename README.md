@@ -30,8 +30,8 @@ npm run check-links
 ## 结构
 
 - `guide` / `start` / `domains` / `modules` / `recipes` / `reference` — 文档正文
-- `.vitepress` — 站点配置、主题色、SPI 卡片与能力星图
-- `examples/hello-web` — 可编译教学切片
+- `.vitepress` — 站点配置、主题色、扩展点卡片与能力星图
+- `examples/hello-web` — 可编译示例工程
 - `.github/workflows/deploy.yml` — Pages 部署
 
-内部裁决文档（`LowcodeSpace/docs/02-syntheses`）不上站。
+本站只放使用说明。

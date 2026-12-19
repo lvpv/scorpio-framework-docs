@@ -10,13 +10,17 @@ const props = defineProps<{
 const tone = computed(() =>
   props.strategy === 'S-Fail' ? 'fail' : props.strategy === 'S-Degrade' ? 'degrade' : 'default',
 );
+
+const label = computed(() =>
+  props.strategy === 'S-Fail' ? '必须实现' : props.strategy === 'S-Degrade' ? '可不实现' : '有默认实现',
+);
 </script>
 
 <template>
   <article class="spi-card" :class="`spi-${tone}`">
     <header>
       <code>{{ name }}</code>
-      <span class="strategy">{{ strategy }}</span>
+      <span class="strategy">{{ label }}</span>
     </header>
     <p>{{ when }}</p>
   </article>

@@ -1,11 +1,11 @@
 ---
 title: auth
-description: scorpio-framework-auth 模块深潜
+description: scorpio-framework-auth 使用说明
 ---
 
-## 何时引入 / 何时不要
+## 什么时候用
 
-`scorpio-framework-auth` 是 Sa-Token 的会话薄壳：建会话、登录检查、注解鉴权、ApiKey、IP 规则、可选的动态配置。它依赖 [web](/modules/web) 所在的 Servlet 栈（自身直接依赖 core，并引入 `sa-token-spring-boot4-starter`、`sa-token-apikey`、`sa-token-redisson`）。
+后台、App 这类系统要登录时，引入 `auth`。它负责创建登录会话、检查接口是否已登录，并按权限放行。账号和密码是否正确，由你的业务判断；判断通过后调用 `AuthSession.login`。请和 [web](/modules/web) 一起用，这样未登录时返回的是 JSON。第一次接入见 [接入登录](/start/first-auth)。
 
 **要引入：**
 
@@ -17,7 +17,7 @@ description: scorpio-framework-auth 模块深潜
 
 **不要引入：**
 
-- 完全无登录态的内部批处理。鉴权 SPI `AuthProvider` 缺席会在启动时失败，不是静默放行。
+- 完全不需要登录的内部任务。一旦引入，就必须提供 `AuthProvider`，否则启动失败。
 - 用本模块做密码校验、短信、OAuth 授权码编排。那些在业务或 [oauth](/modules/oauth)。auth 只认「这个用户已经验过」。
 - 用本模块做 API 签名、防重放。签名归 [protection](/modules/protection)。
 - 把 `@SaCheckPermission` 套在 ApiKey 接口上。ApiKey 不建立 Stp 会话，权限注解对不上。
@@ -47,7 +47,7 @@ scorpio:
 sa-token:
   timeout: 86400
   active-timeout: -1
-  # 下面四项由产品默认钉死或填空，写了也可能被盖掉，见「配置优先级」
+  # 下面四项由产品默认固定或填空，写了也可能被盖掉，见「配置优先级」
   token-name: Authorization
   token-prefix: Bearer
   is-read-header: true
@@ -129,9 +129,9 @@ Authorization: Bearer xxxx
 |---|---|---|
 | `scorpio.auth.global-check` | `true` | `true`：`SaInterceptor` 对非白名单、非 `@SaIgnore` 路径 `checkLogin`。`false`：不挂全局登录，只认 `@SaCheckLogin` / `@SaCheckPermission` 等注解。启动会打 WARN |
 | `scorpio.auth.exclude-urls` | 空列表 | 额外登录白名单，Ant 风格。与内置路径、文档路径、`ExcludePathContributor` 合并 |
-| `scorpio.auth.permission-source` | `session` | `session`：权限和角色先读 Account-Session（键 `scorpio:permissions` / `scorpio:roles`），未命中再查 `AuthProvider` 并回写。`provider`：每次鉴权都查 SPI，不读不写该缓存 |
+| `scorpio.auth.permission-source` | `session` | `session`：权限和角色先读 Account-Session（键 `scorpio:permissions` / `scorpio:roles`），未命中再查 `AuthProvider` 并回写。`provider`：每次鉴权都查扩展点，不读不写该缓存 |
 | `scorpio.auth.timeout.ADMIN_WEB.session`（键为端枚举名） | 不配置 | 该端 token 绝对寿命秒。键必须是 `ClientType.name()`：`ADMIN_WEB`、`APP`、`MINI_PROGRAM`、`H5`、`OPEN_API`。大于 0 才钉到本次登录；`-1` 或未配置表示跟全局 `sa-token.timeout` |
-| `scorpio.auth.timeout.ADMIN_WEB.active`（键为端枚举名） | 不配置 | 该端无操作冻结秒。大于 0 才钉死；`-1` 表示跟全局 `sa-token.active-timeout` |
+| `scorpio.auth.timeout.ADMIN_WEB.active`（键为端枚举名） | 不配置 | 该端无操作冻结秒。大于 0 才固定；`-1` 表示跟全局 `sa-token.active-timeout` |
 
 Map 的键要和枚举名逐字相同。YAML 里用方括号保住大小写：
 
@@ -156,26 +156,26 @@ scorpio:
 从低到高：
 
 1. 官方构造默认。
-2. auth 产品默认：钉死四项；另外三项只在 yml **没写**时填空。
-3. `sa-token.*` yml（填空项以此为准；钉死项盖不掉）。
-4. auth 再次钉死（与第 2 步同一组字段，保证 yml 不能改回头）。
+2. auth 产品默认：固定四项；另外三项只在 yml **没写**时填空。
+3. `sa-token.*` yml（填空项以此为准；固定项盖不掉）。
+4. auth 再次固定（与第 2 步同一组字段，保证 yml 不能改回头）。
 5. oauth 覆盖：引入并启用 oauth 时强制 `autoRenew=false`，顺序晚于产品默认。
-6. DB SPI（`AuthConfigProvider`）只碰下面 7 个字段。
+6. 动态配置（`AuthConfigProvider`）只碰下面 7 个字段。
 
 | 分层 | 字段 | 行为 |
 |---|---|---|
-| 钉死，yml 盖不掉 | `token-name` | 固定 `Authorization`。要改只能走 SPI 的 `tokenName`，且只在启动 bootstrap 写入，之后要重启 |
-| 钉死 | `token-prefix` | 固定 `Bearer`。同样只有 SPI bootstrap 能改 |
-| 钉死 | `is-read-header` | 固定 `true` |
-| 钉死 | `is-read-body` | 固定 `false`。token 不从 body 读 |
+| 固定，yml 盖不掉 | `token-name` | 固定 `Authorization`。要改只能走扩展点的 `tokenName`，且只在启动 bootstrap 写入，之后要重启 |
+| 固定 | `token-prefix` | 固定 `Bearer`。同样只有扩展点在启动时能改 |
+| 固定 | `is-read-header` | 固定 `true` |
+| 固定 | `is-read-body` | 固定 `false`。token 不从 body 读 |
 | 填空 | `is-read-cookie` | yml 未绑定则 `false`。浏览器要 Cookie 会话时必须在 yml 显式写 `true` |
 | 填空 | `is-concurrent` | yml 未绑定则 `false`（同端默认不并发）。yml 写了以 yml 为准 |
 | 填空 | `is-share` | yml 未绑定则 `true` |
-| 不碰 | `timeout`、`active-timeout`、`auto-renew`、`max-login-count` | 官方默认 + yml。SPI 可热刷 timeout / activeTimeout / maxLoginCount，不热刷 `auto-renew` |
+| 不碰 | `timeout`、`active-timeout`、`auto-renew`、`max-login-count` | 官方默认 + yml。扩展点可热刷 timeout / activeTimeout / maxLoginCount，不热刷 `auto-renew` |
 
-SPI 的 `AuthConfig` 里 null 表示这一项不覆盖。
+扩展点的 `AuthConfig` 里 null 表示这一项不覆盖。
 
-| SPI 字段 | 生效 | 含义 |
+| 扩展点字段 | 生效 | 含义 |
 |---|---|---|
 | `tokenName` | 仅启动 | 请求头名 |
 | `tokenPrefix` | 仅启动 | 前缀；空串表示无前缀 |
@@ -193,10 +193,10 @@ SPI 的 `AuthConfig` 里 null 表示这一项不覆盖。
 
 | 场景 | autoRenew | 你应该怎么理解 |
 |---|---|---|
-| 只有 auth，没有 DB SPI | 官方默认 `true`，yml 的 `sa-token.auto-renew` 可以改成 `false` | 滑动的是空闲窗口 |
-| auth + `AuthConfigProvider` | SPI 不写 `autoRenew`，仍是官方默认或 yml | 热刷只管 timeout / activeTimeout / concurrent / share / maxLoginCount |
+| 只有 auth，没有 动态配置 | 官方默认 `true`，yml 的 `sa-token.auto-renew` 可以改成 `false` | 滑动的是空闲窗口 |
+| auth + `AuthConfigProvider` | 扩展点不写 `autoRenew`，仍是官方默认或 yml | 热刷只管 timeout / activeTimeout / concurrent / share / maxLoginCount |
 | auth + oauth | oauth 强制 `false`，高于 yml | access 绝对寿命；续命靠 refresh token 或业务调用 `StpUtil.renewTimeout` |
-| auth + oauth + DB SPI | 热刷 timeout 等仍生效 | `refresh()` 不会把 `autoRenew` 改回 `true` |
+| auth + oauth + 动态配置 | 热刷 timeout 等仍生效 | `refresh()` 不会把 `autoRenew` 改回 `true` |
 
 「记住我」由业务在登录时调用 `StpUtil.renewTimeout`，不要打开 `autoRenew` 来冒充绝对寿命延长。oauth 的双票模型依赖 `autoRenew=false`；在 oauth 进程里把 yml 写成 `true` 不会赢。
 
@@ -329,7 +329,7 @@ public ActionResult<List<OrderView>> pull() {
 
 `AuthProvider.onLoginSuccess` 与成功事件同一时刻，且同样跳过 `refresh_token`。
 
-## SPI 与扩展
+## 扩展点
 
 <StrategyLegend />
 
@@ -380,16 +380,16 @@ public ActionResult<List<OrderView>> pull() {
 |---|---|---|
 | 启动 `AUTH_PROVIDER_REQUIRED` | 没有 `AuthProvider` | 注册一个 `@Component` |
 | 启动 `AUTH_PROVIDER_DUPLICATE` | 示例与业务各扫到一个 | 只留一个 Bean，收紧 `@ComponentScan` |
-| 所有接口 401，场景 `-1` | 没带头，或头名不是 `Authorization` | 使用 `SessionToken.tokenName` 与前缀。钉死头名就是 `Authorization` |
+| 所有接口 401，场景 `-1` | 没带头，或头名不是 `Authorization` | 使用 `SessionToken.tokenName` 与前缀。固定头名就是 `Authorization` |
 | 401 场景 `-7` | 只传了裸 token，没有 `Bearer ` | 按 `tokenPrefix` 拼接 |
 | 401 场景 `-3` | 绝对 timeout 到了。`autoRenew` 不延长它 | 重新登录，或业务 `renewTimeout`。oauth 下走 refresh token |
 | 登录接口自己 401 | `/auth/login` 不在内置白名单 | `exclude-urls` 或 `@SaIgnore` |
-| 改了 `sa-token.token-name` 仍是 Authorization | 钉死字段 | 用 `AuthConfigProvider` 并重启 |
+| 改了 `sa-token.token-name` 仍是 Authorization | 固定字段 | 用 `AuthConfigProvider` 并重启 |
 | yml `auto-renew: true` 在 oauth 工程不生效 | oauth 覆盖更高，热刷不恢复 | 接受绝对寿命 |
 | 重启全员掉线 | 日志里的 Dao 不是 Redisson | 提供 `RedissonClient`（[cache](/modules/cache)） |
 | 改角色仍是旧权限 | `permission-source=session` | 调 `refreshPermissions` |
 | ApiKey 接口 403 | 同时标了 `@SaCheckPermission` | 只留 `@SaCheckApiKey` |
-| ApiKey 完全不校验 | 没注册 `ApiKeyProvider`，或前缀被改空 | 注册 SPI；保持 `sa-token.api-key.prefix` |
+| ApiKey 完全不校验 | 没注册 `ApiKeyProvider`，或前缀被改空 | 注册扩展点；保持 `sa-token.api-key.prefix` |
 | 内存里的 key 重启丢失 | `AuthApiKey` 写的是 Sa-Token Dao | 业务库双写，并用 `ApiKeyProvider` 回源 |
 | IP 误杀 | `X-Forwarded-For` 第一段不可信，或规则前缀过宽 | 网关清洗转发头；收紧 `IpAccessRuleSource` |
 | `SaHolder` 上下文未初始化 | 自定义 Filter 排到了 `-104` 之前 | 保持 `AuthFilterOrders` |
@@ -399,7 +399,7 @@ public ActionResult<List<OrderView>> pull() {
 
 ## 对照示例
 
-- 配方：[最小登录会话](/recipes/minimal-login)。
+- 示例：[最小登录会话](/recipes/minimal-login)。
 - 对照工程：`scorpio-identity-example` 的 `scorpio-identity-auth-base`（`AuthProvider` 与登录编排）、`scorpio-identity-auth-oauth`（双票与 `autoRenew=false`）、`scorpio-identity-auth-sso-*`。索引见 [identity-example](/reference/identity-example)。
-- 从零把登录接上：[第一条鉴权链路](/start/first-auth)。
+- 从零把登录接上：[接入登录](/start/first-auth)。
 - 模块 README 与本文同一套优先级；源码入口是 `ScorpioAuthProperties`、`SaTokenProductDefaults`、`SaTokenSettingsManager`、`AuthSession`。

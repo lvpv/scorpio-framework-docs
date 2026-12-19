@@ -3,7 +3,7 @@ title: trans
 description: 字典标签与展示名批量翻译。无租户不得写成租户 1。
 ---
 
-## 何时引入 / 何时不要
+## 什么时候用
 
 **引入：** 接口返回前要把字典值、用户/部门 id 换成展示名，并避免逐条查询。
 
@@ -89,7 +89,7 @@ public OrderView detail(@PathVariable Long id) {
 
 字典变更发布 `DictChangedEvent`（`dictType` 可空表示全量）让缓存失效。有 [cache](/modules/cache) 的 `CacheClient` 时用 `CacheClientTransCache`，否则进程内 `InProcessTransCache`。
 
-## SPI 与扩展
+## 扩展点
 
 <StrategyLegend />
 
@@ -117,4 +117,4 @@ excel 侧可把字典适配为 `ExcelDictProvider`（`TransDictProviderAdapter`�
 - **深度到 4 层没翻**：`max-depth` 缺省 3（顶层再加 3 层）。
 - **脱敏后仍见明文**：`maskType` 为空。非空且脱敏失败时应看到 `TRANS_MASK_REQUIRED`，而不是明文。
 
-能力域见 [表达式与翻译](/domains/expression-trans)。
+相关场景见 [表达式与翻译](/domains/expression-trans)。

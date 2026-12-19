@@ -3,9 +3,9 @@ title: dynamic
 description: 参数化动态 SQL / DDL 构建器。只生成语句，不执行、无配置前缀。
 ---
 
-## 何时引入 / 何时不要
+## 什么时候用
 
-**引入：** 运行期才知道表名与列，又必须参数化、标识符可校验。例如低代码列表、受控 DDL 草案。
+**引入：** 运行期才知道表名与列，又必须参数化、标识符可校验。例如运行期才确定的查询条件，或受控的 DDL 草案。
 
 **不要引入：** 表结构在编译期就固定。用 MyBatis Mapper。本模块没有 Spring 自动配置，也没有 `scorpio.dynamic.*`。
 
@@ -61,11 +61,11 @@ DDL 用 `ColumnDef` + `ColumnType`。语句非法是 `DDL_INVALID`。动态表�
 
 空白判断用 `Objects`，不要引入 Spring `StringUtils`。本模块保持 core-only。
 
-## SPI 与扩展
+## 扩展点
 
 <StrategyLegend />
 
-无 SPI。方言扩展就是新的构建调用，不注册 Bean。
+没有扩展点。方言扩展就是新的构建调用，不注册 Bean。
 
 ## 与其它模块的配合
 
@@ -82,4 +82,4 @@ DDL 用 `ColumnDef` + `ColumnType`。语句非法是 `DDL_INVALID`。动态表�
 - **找 `scorpio.dynamic` 配置不生效**：键不存在。行为只看代码。
 - **生成了 Oracle DDL 却不像 Oracle**：`DialectDdlBuilder` 只覆盖 ANSI 与 MySQL 引号和常见类型。
 
-能力域见 [持久化与租户](/domains/persistence)。
+相关场景见 [持久化与租户](/domains/persistence)。

@@ -3,7 +3,7 @@ title: 异步导入导出
 description: excel profile=task，列快照、任务库与可写文件通道
 ---
 
-# 配方：异步导入导出
+# 示例：异步导入导出
 
 小表用缺省 `profile=sync`，在请求线程里读写。超过同步写出阈值，或需要进度、取消、断点恢复时，改 `profile=task`。
 
@@ -25,7 +25,7 @@ description: excel profile=task，列快照、任务库与可写文件通道
 
 没有 `ExcelTaskStore` 时，task 档会注册 `InMemoryExcelTaskStore` 并打 WARN。进程重启任务丢失。生产要自己的持久 Store。
 
-同步占位通道 `supportsTaskArtifacts()==false`。task 档因此 **S-Fail**（`EXCEL_FILE_CHANNEL_REQUIRED`）。接 file 模块时，`scorpio.file.profile` 必须是 `library` 或 `ops`。
+同步占位通道 `supportsTaskArtifacts()==false`。task 档因此 **必须实现**（`EXCEL_FILE_CHANNEL_REQUIRED`）。接 file 模块时，`scorpio.file.profile` 必须是 `library` 或 `ops`。
 
 ## 完整依赖清单
 
@@ -115,9 +115,9 @@ String taskId = excelTaskService.submitImport(
 | 重启后任务没了 | 正在用 `InMemoryExcelTaskStore` |
 | 未知列表头直接失败 | 策略被改成 `error` |
 
-## 模块深潜
+## 使用说明
 
 - [excel](/modules/excel)
 - [file](/modules/file)
 - [trans](/modules/trans)：字典标签可桥到导入校验
-- 配方 [文件治理档](/recipes/file-governance)
+- 示例 [文件治理档](/recipes/file-governance)

@@ -3,7 +3,7 @@ title: websocket
 description: 独立端口实时连接。缺省关闭；无认证器则不监听。
 ---
 
-## 何时引入 / 何时不要
+## 什么时候用
 
 **引入：** 服务端要向已登录用户、房间或租户推事件，连接生命周期与 HTTP 请求分开。
 
@@ -91,7 +91,7 @@ RealtimeAuthenticator authenticator(TokenChecker checker) {
 
 USER / TENANT / PLATFORM 按主体内建判定。ROOM 与 DEVICE 走 `ChannelAuthorizer`。没有 Bean 时这两类一律拒绝。解析不出的频道前缀直接拒绝。
 
-## SPI 与扩展
+## 扩展点
 
 <StrategyLegend />
 
@@ -116,4 +116,4 @@ USER / TENANT / PLATFORM 按主体内建判定。ROOM 与 DEVICE 走 `ChannelAut
 - **`WEBSOCKET_CONFIG_INVALID`**：router 拼写错误，或高水位小于低水位。
 - **集群只有本机收得到**：`router=local`，或 auto 但没有 Redisson。
 
-配方见 [实时推送](/recipes/websocket-push)。
+示例见 [实时推送](/recipes/websocket-push)。

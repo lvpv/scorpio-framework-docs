@@ -3,7 +3,7 @@ title: 仅 API 服务
 description: 无登录的 HTTP API：统一响应、Trace、可选限流
 ---
 
-# 配方：仅 API 服务
+# 示例：仅 API 服务
 
 只对外提供 HTTP JSON，不做登录会话。统一信封、异常翻译、Trace 与安全头由 `web` 开箱；写接口需要防重时再叠 `protection`。
 
@@ -17,7 +17,7 @@ description: 无登录的 HTTP API：统一响应、Trace、可选限流
   → 业务 Controller
 ```
 
-不引入 `auth`。全局登录检查不会出现。需要幂等写接口时走 [幂等写接口](/recipes/idempotent-api)，不要在本配方里顺手打开签名。
+不引入 `auth`。全局登录检查不会出现。需要幂等写接口时走 [幂等写接口](/recipes/idempotent-api)，不要在本示例里顺手打开签名。
 
 ## 完整依赖清单
 
@@ -64,7 +64,7 @@ scorpio:
       paths: []
 ```
 
-`scorpio.protection.sign.paths` 保持空列表。非空且没有应用凭据时，签名域按 **S-Fail** 拒绝启动。跨域只在浏览器直连时打开 `scorpio.web.cors.enabled`，并填写 `allowed-origin-patterns`。
+`scorpio.protection.sign.paths` 保持空列表。非空且没有应用凭据时，签名域按 **必须实现** 拒绝启动。跨域只在浏览器直连时打开 `scorpio.web.cors.enabled`，并填写 `allowed-origin-patterns`。
 
 ## 关键 Java
 
@@ -92,17 +92,17 @@ public List<Item> catalog() {
 
 | 现象 | 先看 |
 |---|---|
-| 所有接口 401 | 误引了 `auth` 且 `scorpio.auth.global-check=true`。本配方不要引 auth，或把该路径放进 `exclude-urls` |
+| 所有接口 401 | 误引了 `auth` 且 `scorpio.auth.global-check=true`。本示例不要引 auth，或把该路径放进 `exclude-urls` |
 | 启动失败，提示签名应用缺失 | `sign.paths` 非空但 `apps` 空、也没有 `SignAppProvider` |
 | 限流注解无效果 | 同类自调用不走 AOP；或 `scorpio.protection.enabled=false`；或 cache / Redis 未就绪 |
 | CORS 预检失败 | `cors.enabled` 仍是 false，或 Origin 不在 `allowed-origin-patterns` |
 | 日志把验证码等高频接口刷满 | 补 `scorpio.log.operation.exclude-paths` |
 
-## 模块深潜
+## 使用说明
 
 - [web](/modules/web)：信封、安全头、体积极限
 - [log](/modules/log)：操作日志投递与 `LogStore`
 - [protection](/modules/protection)：限流与签名 opt-in
 - [core](/modules/core)：`FrameworkException` 与 JSON
 
-切片起点见 [15 分钟链路](/start/fifteen-minutes)。写接口防重见 [幂等写接口](/recipes/idempotent-api)。
+切片起点见 [第一个接口](/start/fifteen-minutes)。写接口防重见 [幂等写接口](/recipes/idempotent-api)。

@@ -3,7 +3,7 @@ title: 可靠事件
 description: local 进程内事件，或 reliable Outbox 投递
 ---
 
-# 配方：可靠事件
+# 示例：可靠事件
 
 领域事件分两档，不要混用。
 
@@ -92,7 +92,7 @@ eventBus.publishReliable(new OrderCreated(orderId));  // 仅 reliable 档，同�
 eventBus.publishDelayed(event, Duration.ofMinutes(5));
 ```
 
-`OutboxStore` 在 `profile=reliable` 时 **S-Fail**。实现至少提供：
+`OutboxStore` 在 `profile=reliable` 时 **必须实现**。实现至少提供：
 
 - `insert` / `insertBatch`：同一租户 + `eventId` 再写视为幂等
 - `nextSequence`：`tenantId` 允许 null，不得改写成平台租户
@@ -122,7 +122,7 @@ eventBus.publishDelayed(event, Duration.ofMinutes(5));
 | 广播调用失败 | `broadcast.enabled=false` |
 | 监听器看不到跨实例消息 | `transport` 仍是 `local`，认领者与消费者在同一进程 |
 
-## 模块深潜
+## 使用说明
 
 - [mq](/modules/mq)
 - [log](/modules/log)：可靠日志投递

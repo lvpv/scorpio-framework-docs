@@ -1,11 +1,11 @@
 ---
 title: oauth
-description: scorpio-framework-oauth 模块深潜
+description: scorpio-framework-oauth 使用说明
 ---
 
-授权服务器：一套票，access token 就是 Sa-Token 会话值。密码、短信、二维码、社交、设备码、刷新、授权码（含 PKCE）和客户端凭证都走 `POST /oauth2/token`。本模块默认关闭。领域地图见 [身份与会话](/domains/identity)，登录配方见 [最小登录](/recipes/minimal-login)。
+授权服务器：一套票，access token 就是 Sa-Token 会话值。密码、短信、二维码、社交、设备码、刷新、授权码（含 PKCE）和客户端凭证都走 `POST /oauth2/token`。本模块默认关闭。领域地图见 [身份与会话](/domains/identity)，登录示例见 [最小登录](/recipes/minimal-login)。
 
-## 何时引入 / 何时不要
+## 什么时候用
 
 **引入：** 第三方或自有前端要按 OAuth2 换票，需要 refresh、OIDC、PKCE 或设备码。
 
@@ -27,14 +27,14 @@ description: scorpio-framework-oauth 模块深潜
 
 ## 与 auth 的 autoRenew
 
-优先级（低到高）：官方构造默认，auth 填空的产品默认，`sa-token.yml`，auth 钉死项，**oauth 覆盖 `autoRenew`**，再然后是 DB SPI 热刷的 7 个字段。
+优先级（低到高）：官方构造默认，auth 填空的产品默认，`sa-token.yml`，auth 固定项，**oauth 覆盖 `autoRenew`**，再然后是动态配置热刷的 7 个字段。
 
 | 进程 | `autoRenew` | 结果 |
 |---|---|---|
 | 只有 auth，没有本模块 | 官方默认 `true`，yml 可改 | 续的是 `activeTimeout`，不是绝对 `timeout` |
-| auth 加 DB SPI | SPI 不改 `autoRenew` | 热刷 timeout、activeTimeout、并发、共享、最大登录数 |
+| auth 加 动态配置 | 扩展点不改 `autoRenew` | 热刷 timeout、activeTimeout、并发、共享、最大登录数 |
 | `scorpio.oauth.enabled=true` | 强制 `false`，高于 yml | access 绝对寿命。续命靠 refresh，或业务调用 `renewTimeout` |
-| oauth 与 DB SPI 同时在 | SPI 仍可热刷 timeout 等 | `refresh()` 冲不掉 `autoRenew=false` |
+| oauth 与 动态配置同时在 | 扩展点仍可热刷 timeout 等 | `refresh()` 冲不掉 `autoRenew=false` |
 
 实现是 `OauthAuthSettingsOverlay`，顺序晚于 auth 的产品默认。禁用本模块后 overlay 不装配，`sa-token.auto-renew` 回到 yml。
 
@@ -160,7 +160,7 @@ grant_type=password&username=ada&password=secret&client_id=console
 
 内省：`POST /oauth2/introspect`。设备确认页基址用 `device.verification-uri`。
 
-## SPI 与扩展
+## 扩展点
 
 <StrategyLegend />
 
@@ -176,7 +176,7 @@ Grant 处理器已内置。要改密码验密规则，改 `OauthUserAuthenticato
 - [social](/modules/social）：`grant_type=social` 优先 `requireBound`。未启用 social 时走 `authenticateSocial`。
 - [sso](/modules/sso) 是跨应用票据，不是本模块的授权码。一个进程可以同时开，路径不要叠在 `/oauth2` 与 `/sso` 上。
 - [tenant](/modules/tenant）：`extraData.tenantId` 由发票时的上下文写入。资源服务器读到 token 后仍要按 auth 的方式还原租户。
-- 记住我若要改绝对 timeout，调用 auth 的续期 API。SPI 热刷可以改 `timeout`，但改不回 `autoRenew=true`。
+- 记住我若要改绝对 timeout，调用 auth 的续期 API。扩展点的热刷可以改 `timeout`，但改不回 `autoRenew=true`。
 
 ## 常见失败
 
@@ -184,7 +184,7 @@ Grant 处理器已内置。要改密码验密规则，改 `OauthUserAuthenticato
 |---|---|
 | 没有任何 `/oauth2` 路由 | `scorpio.oauth.enabled` 仍是 false |
 | yml 写了 `auto-renew: true` 仍不滑动 | oauth 已启用。access 用绝对 TTL；要续命走 refresh |
-| SPI `refresh()` 后 autoRenew 又变 true | 不会发生。overlay 不在热刷字段里 |
+| 扩展点 `refresh()` 后 autoRenew 又变 true | 不会发生。这项不在热刷字段里 |
 | 只有 auth 的进程也变成不续期 | 检查是否传递依赖并打开了 `scorpio.oauth.enabled` |
 | 密码换票 失败 | `OauthUserAuthenticator` 未注册，或 `authenticatePassword` 抛错 |
 | 没有 id_token | 客户端 scope 未含 `oidc`，或 `oidc.enabled=false` |

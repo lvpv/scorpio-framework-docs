@@ -1,11 +1,11 @@
 ---
 title: tenant
-description: scorpio-framework-tenant 模块深潜
+description: scorpio-framework-tenant 使用说明
 ---
 
-请求上的租户上下文、行级 `tenant_id` 改写，以及独立库路由。默认多租户严格、字段隔离。配方见 [多租户](/recipes/multi-tenant)，领域地图见 [持久化与租户](/domains/persistence)。
+请求上的租户上下文、行级 `tenant_id` 改写，以及独立库路由。默认多租户严格、字段隔离。示例见 [多租户](/recipes/multi-tenant)，领域地图见 [持久化与租户](/domains/persistence)。
 
-## 何时引入 / 何时不要
+## 什么时候用
 
 **引入：** 表带 `tenant_id`，或一部分租户要独立数据源。本模块负责上下文、SQL 行条件和库路由，租户主数据表在业务侧。
 
@@ -116,7 +116,7 @@ public List<Tenant> listAll() {
 
 [policy](/modules/policy) 把路径解析成不需要租户时，`PolicyTenantDecider` 让该请求跳过隔离。
 
-## SPI 与扩展
+## 扩展点
 
 <StrategyLegend />
 

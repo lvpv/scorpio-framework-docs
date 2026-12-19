@@ -3,7 +3,7 @@ title: 实时推送
 description: 独立端口 WebSocket：首帧鉴权、频道与服务端推送
 ---
 
-# 配方：实时推送
+# 示例：实时推送
 
 浏览器或原生客户端连到 Netty 独立端口，首帧 `CONNECT` 携带 Token。业务侧只调用 `RealtimePushService`，不要自己起一套 WebSocket 端点。
 
@@ -124,9 +124,9 @@ pushService.kick(tenantId, userId, "logout");
 | 推送堆积后断连 | 写缓冲越过高水位且持续不可写，等待 `idle-timeout` 后关闭 |
 | 入站被限 | 每连接每秒消息数或字节数，是固定 1 秒桶 |
 
-## 模块深潜
+## 使用说明
 
 - [websocket](/modules/websocket)
 - [auth](/modules/auth)：Sa-Token 适配与踢人
 - [cache](/modules/cache)：Redis 路由底座
-- 能力域 [出站与实时](/domains/edge)
+- 场景 [出站与实时](/domains/edge)

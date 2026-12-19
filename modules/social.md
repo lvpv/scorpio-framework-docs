@@ -1,13 +1,13 @@
 ---
 title: social
-description: scorpio-framework-social 模块深潜
+description: scorpio-framework-social 使用说明
 ---
 
 外部身份源登录：当前内置钉钉和码云。本模块发起到第三方的授权并换档案，绑定关系存在业务实现的 `SocialAccountStore`。它不是本系统的 OAuth2 授权服务器，那是 [oauth](/modules/oauth)。默认关闭。领域地图见 [身份与会话](/domains/identity)。
 
 HTTP 使用 JDK `HttpClient`，JSON 使用 core 的 `JsonUtils`。没有 JustAuth。
 
-## 何时引入 / 何时不要
+## 什么时候用
 
 **引入：** 用户用钉钉或码云登录，或要把 openId 绑到已有账号。
 
@@ -22,7 +22,7 @@ HTTP 使用 JDK `HttpClient`，JSON 使用 core 的 `JsonUtils`。没有 JustAut
 - 先绑定再发 OAuth 票：`/social/*` 上 `authorize` 与 `complete`，得到平台和 openId；再 `POST /oauth2/token`，`grant_type=social`，表单 `platform`、`social_user_id`。`SocialGrantHandler` 调 `requireBound`，然后 `loadActiveUser`。
 - 账号设置页：已登录用户 `bind(userId, profile)`，解绑 `unbind(userId, platform, openId)`。解绑校验归属，不能凭 openId 解掉别人的绑定。
 - 配置在 yml：`platforms.DINGTALK` / `platforms.GITEE`。键必须是枚举名，非法键绑定失败。
-- 配置在库：实现 `SocialPlatformConfigSource`。与 yml 同时存在时，业务 SPI 优先，不把两边的字段拼成一份。
+- 配置在库：实现 `SocialPlatformConfigSource`。与 yml 同时存在时，业务扩展点优先，不把两边的字段拼成一份。
 - 只开一个平台：yml 里只写 `DINGTALK`。`platforms()` 只列出能读到完整配置的平台。
 
 ## 最小可运行
@@ -137,7 +137,7 @@ Content-Type: application/x-www-form-urlencoded
 grant_type=social&platform=DINGTALK&social_user_id=OPEN_ID&client_id=console
 ```
 
-## SPI 与扩展
+## 扩展点
 
 <StrategyLegend />
 
@@ -160,10 +160,10 @@ grant_type=social&platform=DINGTALK&social_user_id=OPEN_ID&client_id=console
 | 现象 | 原因码 | 处理 |
 |---|---|---|
 | 启动失败 | `SOCIAL_ACCOUNT_STORE_REQUIRED` | 注册 `SocialAccountStore` |
-| 启动失败 | `SOCIAL_PLATFORM_CONFIG_REQUIRED` | yml `platforms` 写全 client-id、secret、redirect-uri，或 SPI 返回完整配置 |
+| 启动失败 | `SOCIAL_PLATFORM_CONFIG_REQUIRED` | yml `platforms` 写全 client-id、secret、redirect-uri，或扩展点返回完整配置 |
 | 启动失败 | `SOCIAL_CLIENT_DUPLICATE` | 同一平台只留一个 `SocialClient` |
 | 运行期找不到平台 | `SOCIAL_CLIENT_NOT_FOUND` | `platform` 用 `DINGTALK` 或 `GITEE`。自定义平台要有连接器 |
-| yml 写了仍用旧密钥 | 业务 SPI 已命中 | SPI 优先且不合并。改库，或去掉业务源让 yml 生效 |
+| yml 写了仍用旧密钥 | 业务扩展点已命中 | 扩展点优先且不合并。改库，或去掉业务源让 yml 生效 |
 | 只改了 yml 的 secret、client-id 仍是库里的 | 同上 | 完整配置以先命中的源为准 |
 | 回调 400 / state 失败 | state 与本次 `authorize` 不一致 | 回调原样带回 state，不要自己生成 |
 | `requireBound` 失败 | 从未 `bind` | 先绑定再 `loginByOpenId` 或 social grant |

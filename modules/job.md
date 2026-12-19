@@ -1,11 +1,11 @@
 ---
 title: job
-description: scorpio-framework-job 模块深潜
+description: scorpio-framework-job 使用说明
 ---
 
-Quartz 的薄壳。消费 Spring Boot 已有的 `Scheduler`，不另注册一套 `@Primary SchedulerFactoryBean`。分档 `memory`（默认）和 `jdbc`。领域地图见 [消息与任务](/domains/async)。
+基于 Quartz 的定时任务。它使用 Spring Boot 已经提供的调度器，不另外注册一套。默认把任务放在内存里，需要重启后还在时改成 `jdbc`。相关场景见 [消息与任务](/domains/async)。
 
-## 何时引入 / 何时不要
+## 什么时候用
 
 **引入：** 进程里要按 Cron 或一次性时间跑任务，处理器用 Java 写好，管理端只选 code。
 
@@ -112,7 +112,7 @@ Cron 非法 `JOB_CRON_INVALID`。时区只接受 IANA，例如 `Asia/Shanghai`�
 
 执行日志写 `JobLogStore`。配置写 `JobConfigStore`：`listEnabled` 给启动对账，`listAll` 含停用，对账时 pause，不把停用任务当成悬空删除。
 
-## SPI 与扩展
+## 扩展点
 
 <StrategyLegend />
 

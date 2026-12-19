@@ -7,7 +7,7 @@ description: 受控 HTTP 出站与独立端口 WebSocket
 
 涉及：[outbound](/modules/outbound)、[websocket](/modules/websocket)。
 
-二者都是 L3，**缺省关闭**。关闭时自动配置不进入，容器里没有客户端或推送 Bean。
+这两个模块引入后默认关闭。关闭时不会装配客户端或推送能力。确认要用时，再打开对应开关。
 
 出站打开后缺省 `strict`：必须有 yml `rules` 或 `OutboundWhitelistStore`。客户端不跟随重定向，也不自动重试。私网只可能出现在平台规则加 `JOB_RPC` / `FLOW_API`。`WEBHOOK_DELIVERY` 不允许私网和明文 HTTP。
 
@@ -22,7 +22,7 @@ description: 受控 HTTP 出站与独立端口 WebSocket
 | 单机推送 | `websocket` | `enabled=true`，`router=local`，浏览器填写 `allowed-origins`，提供认证器 |
 | 多节点推送 | `websocket` + `cache` | `router=redis`（或 `auto` 且存在 Redisson）。房间订阅提供 `ChannelAuthorizer` |
 
-配方：[出站回调治理](/recipes/outbound-webhook)、[实时推送](/recipes/websocket-push)。
+示例：[出站回调治理](/recipes/outbound-webhook)、[实时推送](/recipes/websocket-push)。
 
 ## 反模式
 

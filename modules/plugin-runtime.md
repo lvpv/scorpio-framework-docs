@@ -3,7 +3,7 @@ title: plugin-runtime
 description: 进程内宿主。配置在 scorpio.plugin.runtime，缺省不装配。
 ---
 
-## 何时引入 / 何时不要
+## 什么时候用
 
 **引入：** 校验通过的 `IN_PROCESS` 插件要在本 JVM 里跑，使用隔离 ClassLoader 和子 Spring 容器。
 
@@ -70,7 +70,7 @@ runtimeManager.activate(prepared);
 
 HTTP 由 `PluginHandlerMapping` 按插件前缀分到 `PluginRequestRouter`。嵌套的 Web 自动配置受宿主条件门控：宿主没开时，这些配置不会进主应用。
 
-## SPI 与扩展
+## 扩展点
 
 <StrategyLegend />
 
@@ -96,4 +96,4 @@ HTTP 由 `PluginHandlerMapping` 按插件前缀分到 `PluginRequestRouter`。�
 - **插件里注入了宿主的 DataSource**：说明白名单过宽。收窄目录，而不是给插件共享主容器。
 - **主应用出现插件 Controller 映射但宿主未开**：不应发生。若看到，确认运行的是带条件装配的当前版本，而不是手写的 `@Import`。
 
-配方见 [插件协议与宿主](/recipes/plugin-host)。
+示例见 [插件协议与宿主](/recipes/plugin-host)。

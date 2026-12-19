@@ -1,11 +1,11 @@
 ---
 title: web
-description: scorpio-framework-web 模块深潜
+description: scorpio-framework-web 使用说明
 ---
 
-## 何时引入 / 何时不要
+## 什么时候用
 
-`scorpio-framework-web` 是 HTTP 边界：链路号、安全响应头、请求体上限、Jackson 出站规则、全局异常翻译。它依赖 [core](/modules/core)，并传递 `spring-boot-starter-web` 与 validation。
+这个进程要对外提供 HTTP 接口时，引入 `web`。加上之后，成功和失败都返回统一 JSON，响应头里带追踪号，校验失败也不会变成容器默认错误页。第一次接入见 [第一个接口](/start/fifteen-minutes)。
 
 **要引入：**
 
@@ -22,7 +22,7 @@ description: scorpio-framework-web 模块深潜
 
 ## 最小可运行
 
-父 POM 使用 Spring Boot `4.2.1`，Java 21。版本对齐见 [环境与 BOM](/start/install)。
+父 POM 使用 Spring Boot `4.2.1`，Java 21。版本对齐见 [环境准备](/start/install)。
 
 ```xml
 <dependency>
@@ -65,7 +65,7 @@ public class PingController {
 }
 ```
 
-`GET /api/ping` 得到 HTTP 200，正文是只含 pong 字段的 JSON 对象，响应头带 `X-Trace-Id`。教学切片的测试断言的就是 `$.pong`。
+`GET /api/ping` 得到 HTTP 200，正文是只含 pong 字段的 JSON 对象，响应头带 `X-Trace-Id`。示例工程的测试检查的就是这个 `pong` 字段。
 
 ## 配置面
 
@@ -214,11 +214,11 @@ String ip = RequestContext.getClientIp();
 
 业务不要调用 `TraceContext.setTraceId`。
 
-## SPI 与扩展
+## 扩展点
 
 <StrategyLegend />
 
-没有必须实现的业务 SPI。扩展方式是替换已有 Bean，或把安全头单项置空。
+没有必须实现的业务扩展点。扩展方式是替换已有 Bean，或把安全头单项置空。
 
 <SpiCard name="GlobalExceptionHandler" strategy="S-Default" when="框架注册同名能力。自己声明一个 GlobalExceptionHandler Bean 会因其 @ConditionalOnMissingBean 让位。替换后请继续调用 WebExceptionRendering，避免 Filter 与 Advice 两套文案。" />
 <SpiCard name="TraceContextFilter" strategy="S-Default" when="同样可按类型替换。替换实现必须在请求结束清理 TraceContext 与 RequestContext，否则线程池会串链路号。" />
@@ -254,7 +254,7 @@ String ip = RequestContext.getClientIp();
 
 ## 进阶与边界
 
-**禁止用机制异常冒充 500。** `FrameworkException` 在请求期对客输出 reason 文案。缺配置、缺 SPI、参数不合法都应让调用方看见原因。真正的缺陷才抛 `ServerException` 或未捕获异常。
+**禁止用机制异常冒充 500。** `FrameworkException` 在请求期对客输出 reason 文案。缺配置、缺扩展点、参数不合法都应让调用方看见原因。真正的缺陷才抛 `ServerException` 或未捕获异常。
 
 **禁止在 5xx 正文塞 SQL。** 处理器会脱敏，但你若在 `BusinessException` 消息里拼接 SQL，它会按业务异常原样返回。业务文案只写人话。
 
@@ -289,6 +289,6 @@ String ip = RequestContext.getClientIp();
 
 ## 对照示例
 
-- 本仓 `examples/hello-web`：`PingController` 返回 `Map`，测试断言 `$.pong`。端口 `18080`。走读 [15 分钟](/start/fifteen-minutes)。
+- 本仓 `examples/hello-web`：`PingController` 返回 `Map`，测试断言 `$.pong`。端口 `18080`。走读 [第一个接口](/start/fifteen-minutes)。
 - 异常码对照：[原因码](/reference/reasons)。
-- 登录之后的 401 场景值、`@SaIgnore`、白名单：[auth](/modules/auth) 与 [第一条鉴权链路](/start/first-auth)。
+- 登录之后的 401 场景值、`@SaIgnore`、白名单：[auth](/modules/auth) 与 [接入登录](/start/first-auth)。

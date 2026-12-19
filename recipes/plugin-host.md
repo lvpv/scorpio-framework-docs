@@ -3,14 +3,14 @@ title: 插件协议与宿主
 description: 描述、Ed25519、ZIP 限额，以及 IN_PROCESS 宿主
 ---
 
-# 配方：插件协议与宿主
+# 示例：插件协议与宿主
 
 两层坐标，不要合成一个开关。
 
 - `scorpio-framework-plugin`：描述、签名、ZIP、FeatureGate、迁移**计划**。不装插件、不上架。
 - `scorpio-framework-plugin-runtime`：进程内宿主。只在 `scorpio.plugin.enabled=true` 且 `scorpio.plugin.runtime.host-enabled=true` 时装配。
 
-安装、市场、真正执行 Flyway 都在平台层。L1 只给出 `PluginMigrationPlan`（位置锚定 `db/plugin/{id}/`）。
+安装、上架和真正执行数据库迁移由使用方自己完成。框架只给出 `PluginMigrationPlan`（位置锚定 `db/plugin/{id}/`）。
 
 ## 目标架构
 
@@ -123,10 +123,10 @@ new PluginMigrationPlan(pluginId, "db/plugin/" + pluginId, historyTable);
 | `PLUGIN_DEPENDENCY_INVALID` | `requires-plugins` 缺失或成环 |
 | `PLUGIN_CONFLICT` | `conflicts` 与已激活插件相交 |
 | 子容器里能注入任意宿主 Bean | 不应发生。父 Bean 只按目录白名单抄入 |
-| `PROCESS` 插件被装进进程 | `prepare` 会拒绝。进程外运行不在 L1 |
+| `PROCESS` 插件被装进进程 | `prepare` 会拒绝。进程外运行不由框架负责 |
 
-## 模块深潜
+## 使用说明
 
 - [plugin](/modules/plugin)
 - [plugin-runtime](/modules/plugin-runtime)
-- 能力域 [插件协议](/domains/plugin)
+- 场景 [插件协议](/domains/plugin)

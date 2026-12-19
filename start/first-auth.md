@@ -1,15 +1,15 @@
 ---
-title: 第一条鉴权链路
-description: auth 最小会话
+title: 接入登录
+description: 引入 auth，完成登录、带令牌访问和未登录拦截
 ---
 
-# 第一条鉴权链路
+# 接入登录
 
-在 [15 分钟](/start/fifteen-minutes) 的 web 工程上加上会话。验密由你完成；框架只在验过之后打开 Sa-Token 会话。配置优先级、`autoRenew`、ApiKey、事件和白名单的完整表在 [auth](/modules/auth)。
+目标：在已有接口的工程上加上登录。账号是否正确由你判断；判断通过后，框架负责创建会话。之后访问受保护接口时，请求头要带上令牌。
 
-## 依赖
+开始前请先完成 [第一个接口](/start/fifteen-minutes)。更细的配置见 [auth](/modules/auth)。
 
-`scorpio-framework-auth` 已传递 core 与 Sa-Token。应用仍保留 web，这样 401 会写成 `ActionResult`，而不是容器 HTML。
+## 1. 加依赖
 
 ```xml
 <dependency>
@@ -18,34 +18,39 @@ description: auth 最小会话
 </dependency>
 ```
 
-启动时必须有**恰好一个** `AuthProvider`。没有它会失败，原因 `AUTH_PROVIDER_REQUIRED`。这是 S-Fail，不能空转放行。
+工程里继续保留 `web`。这样未登录时返回的是 JSON，不是容器默认的错误页。
 
-## 配置
+引入 `auth` 后，启动时必须有且只有一个 `AuthProvider`。它负责按用户编号查出角色和权限。没有这个实现，启动会失败，原因是 `AUTH_PROVIDER_REQUIRED`。
 
-内置白名单不含登录路径。下面把 `POST` 用的登录地址写进 `exclude-urls`，同时在方法上标 `@SaIgnore`（两处写同一条，避免只改了一边）。
+## 2. 放开登录地址
+
+默认情况下，除了健康检查等内置地址，其他接口都要登录。登录接口本身要放进白名单：
 
 ```yaml
 scorpio:
   auth:
-    global-check: true
-    permission-source: session
     exclude-urls:
       - /auth/login
 
 sa-token:
   timeout: 86400
-  active-timeout: -1
 ```
 
-`timeout` 是绝对寿命 1 天。不写 `auto-renew` 时保持官方默认 true：滑动的是空闲窗口 `active-timeout`，不是这 86400 秒。产品会把请求头钉成 `Authorization`，前缀钉成 `Bearer`，yml 里再写 `token-name` 也盖不掉。
+`timeout` 是登录后的有效秒数，这里是 1 天。请求头名称固定为 `Authorization`，前缀固定为 `Bearer`。
 
-没有 Redis 也能启动。日志若提示 Dao 不是 Redisson，重启后登录态会丢。要保住会话，引入带 `RedissonClient` 的 [cache](/modules/cache)。
+没有 Redis 也能启动。这时会话只保存在当前进程里，重启后需要重新登录。要在重启后保留登录状态，引入带 Redis 客户端的 [cache](/modules/cache)。
 
-## 权限来源
+## 3. 提供权限来源
 
-`findPermissions` 与 `findRoles` 没有默认实现，必须给出。下面的固定集合只为把链路跑通；真实工程从你的用户表加载，密码哈希不要放进 `AuthUser`。
+下面用固定数据把流程跑通。真实项目应从你自己的用户表读取角色和权限。密码不要放进这个实现的返回对象里。
 
 ```java
+package com.example.helloweb.auth;
+
+import com.lvpb.scorpio.framework.auth.spi.user.AuthProvider;
+import java.util.Set;
+import org.springframework.stereotype.Component;
+
 @Component
 public class DemoAuthProvider implements AuthProvider {
 
@@ -61,13 +66,23 @@ public class DemoAuthProvider implements AuthProvider {
 }
 ```
 
-`permission-source=session` 时，第一次鉴权把结果写入 Account-Session。之后改角色要调用 `authSession.refreshPermissions(userId)`，否则仍是旧集合。
+角色和权限都要返回，不能省略。
 
-## 登录
-
-`SessionLoginRequest` 用静态 `of`，没有 builder。未传设备时按 `ADMIN_WEB`。未传租户时用当前租户上下文，仍没有则写入平台租户 `1`。
+## 4. 写登录接口
 
 ```java
+package com.example.helloweb.auth;
+
+import cn.dev33.satoken.annotation.SaIgnore;
+import com.lvpb.scorpio.framework.auth.session.AuthSession;
+import com.lvpb.scorpio.framework.auth.session.SessionLoginRequest;
+import com.lvpb.scorpio.framework.auth.session.SessionToken;
+import com.lvpb.scorpio.framework.core.exception.BusinessException;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
 @RestController
 @RequestMapping("/auth")
 public class LoginController {
@@ -83,66 +98,48 @@ public class LoginController {
     public SessionToken login(@RequestBody LoginCommand cmd) {
         boolean pass = "admin".equals(cmd.username()) && "secret".equals(cmd.password());
         if (!pass) {
-            authSession.publishLoginFailure(
-                    null, null, cmd.username(), "password",
-                    "BAD_CREDENTIALS", "用户名或密码错误");
             throw new BusinessException("用户名或密码错误");
         }
-        return authSession.login(
-                SessionLoginRequest.of(1L, 1L, ClientType.ADMIN_WEB, cmd.username()));
+        return authSession.login(SessionLoginRequest.of(1L, 1L, cmd.username()));
+    }
+
+    public record LoginCommand(String username, String password) {
     }
 }
 ```
 
-`LoginCommand` 是你自己的请求体，至少含 `username` 与 `password`。不要调用 `StpUtil.login`：设备矩阵、封禁检查、权限预载和登录事件都在 `AuthSession` 里。
-
-成功时控制器直接返回 `SessionToken`（与 ping 一样，不会再包一层，除非你自己包 `ActionResult`）：
-
-- `tokenName` 为 `Authorization`
-- `tokenPrefix` 为 `Bearer`
-- `expiresInSeconds` 为 `86400`
-- `userId` 为 `1`
-- `tenantId` 为 `1`
-
-密码错误是 `BusinessException`，HTTP 200，正文码 `10000001005`，并多一条登录失败事件。auth 不会自己发现密码错。
+上面的用户名和密码只用于演示。登录请走 `AuthSession.login`，这样会话、权限和登录记录会按框架约定写好。
 
 ```bash
-curl -s -D - -H 'Content-Type: application/json' \
+curl -s -H 'Content-Type: application/json' \
   -d '{"username":"admin","password":"secret"}' \
   http://127.0.0.1:18080/auth/login
 ```
 
-这条响应在 `/auth` 下，还会带 `Cache-Control: no-store`。
+成功时会返回 `tokenValue`。后面的请求把它放进请求头：
 
-## 访问受保护接口
+```http
+Authorization: Bearer 这里换成 tokenValue
+```
+
+## 5. 保护一个接口
 
 ```java
-@RestController
-@RequestMapping("/api/orders")
-public class OrderController {
-
-    @SaCheckPermission("order:read")
-    @GetMapping
-    public ActionResult<String> list() {
-        return ActionResult.success("user=" + UserContext.getUserId());
-    }
+@SaCheckPermission("order:read")
+@GetMapping("/api/orders")
+public ActionResult<String> list() {
+    return ActionResult.success("user=" + UserContext.getUserId());
 }
 ```
 
-```bash
-curl -s -D - -H "Authorization: Bearer 上一步的tokenValue" \
-  http://127.0.0.1:18080/api/orders
-```
+`UserContext` 的包名是 `com.lvpb.scorpio.framework.core.context.UserContext`。`ActionResult` 的包名是 `com.lvpb.scorpio.framework.core.action.ActionResult`。
 
-成功：HTTP 200，`code` 为 200，`data` 为 `user=1`。`ExecuteIdentityFilter` 已经把会话写进 `UserContext`。
+不带请求头访问，期望 HTTP 401。带上正确的 `Authorization` 后，期望返回当前用户编号。
 
-不带头：HTTP 401，场景值 `-1`，码 `10000002001`，文案「未能读取到有效 token」。只传裸 token、没有 `Bearer ` 前缀：场景 `-7`，码 `10000002002`。
+## 6. 这一步先记住
 
-## 这一步的边界
+- 登录路径要同时写进 `exclude-urls`，并在方法上加 `@SaIgnore`。
+- 框架不校验密码。密码错误由你的登录接口判断。
+- 全局登录检查默认开启。只有白名单和 `@SaIgnore` 的接口可以匿名访问。
 
-- 全局检查默认开着。除白名单和 `@SaIgnore` 外，每个接口都要登录。把 `global-check` 设成 `false` 会让没写注解的接口匿名到达业务，启动日志有 WARN。
-- `/oauth2/**`、`/sso/**`、`/actuator/health` 等是内置放行。你的 `/auth/login` 不在其中。
-- ApiKey 用 `@SaCheckApiKey`，不要和 `@SaCheckPermission` 标在同一个方法上。机器调用的做法见 [auth](/modules/auth)。
-- 引入 [oauth](/modules/oauth) 后 `autoRenew` 会被强制写成 false，本页的滑动空闲窗口不再适用。
-
-对照实现看 `scorpio-identity-example` 的 `scorpio-identity-auth-base`，索引在 [identity-example](/reference/identity-example)。更短的配方在 [最小登录会话](/recipes/minimal-login)。
+可以照着做的完整例子见 [最小登录会话](/recipes/minimal-login)。

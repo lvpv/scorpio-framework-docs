@@ -3,7 +3,7 @@ title: 最小登录会话
 description: web + auth：验密在业务，会话只经 AuthSession
 ---
 
-# 配方：最小登录会话
+# 示例：最小登录会话
 
 自有账号密码登录。框架不验密、不建用户表。业务核对口令成功后，只通过 `AuthSession.login` 建立 Sa-Token 会话。
 
@@ -55,11 +55,11 @@ sa-token:
   is-share: false
 ```
 
-`permission-source=session`：登录时把 `AuthProvider` 的角色/权限预载进 Account-Session。改成 `provider` 则每次鉴权回查 SPI。设备差异用 `scorpio.auth.timeout.<ClientType>` 的 `session` / `active`（秒，`-1` 跟全局）。
+`permission-source=session`：登录时把 `AuthProvider` 的角色/权限预载进 Account-Session。改成 `provider` 则每次鉴权回查扩展点。设备差异用 `scorpio.auth.timeout.<ClientType>` 的 `session` / `active`（秒，`-1` 跟全局）。
 
 ## 关键 Java
 
-`AuthProvider` 是 **S-Fail**：没有这个 Bean，auth 不能完成权限回源。
+`AuthProvider` 是 **必须实现**：没有这个 Bean，auth 不能完成权限回源。
 
 ```java
 @Bean
@@ -106,9 +106,9 @@ SessionToken token = authSession.login(user.getId(), user.getTenantId(), user.ge
 | ApiKey 接口报无权限 | `@SaCheckApiKey` 与 `@SaCheckPermission` 混用 |
 | 与 oauth 同进程时会话被滑动续期 | oauth 打开后会强制 `autoRenew=false`，这是双票语义，不要在 yml 里改回去 |
 
-可选 SPI：`ApiKeyProvider`、`IpAccessRuleSource`、`ExcludePathContributor`、`AuthConfigProvider` 都是 **S-Degrade**，不用可以不注册。
+可选扩展点：`ApiKeyProvider`、`IpAccessRuleSource`、`ExcludePathContributor`、`AuthConfigProvider` 都是 **可不实现**，不用可以不注册。
 
-## 模块深潜
+## 使用说明
 
 - [auth](/modules/auth)
 - [web](/modules/web)

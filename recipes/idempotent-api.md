@@ -3,7 +3,7 @@ title: 幂等写接口
 description: protection 三策略防重；开放面幂等走 open
 ---
 
-# 配方：幂等写接口
+# 示例：幂等写接口
 
 登录用户或内部服务的写接口，用 `protection` 的 `@Idempotent`。这是「这个用户这次操作不要执行两次」。
 
@@ -114,7 +114,7 @@ Token 前置：业务接口调用 `IdempotentTokenService.generate()` 把 32 位
 | Token 双击一个 400 一个成功 | 消费态保留期内第二发应拒绝；若得到「过期」，检查 `consumed-retention` |
 | 与 cache 单飞搅在一起 | 幂等锁是正确性（冲突即拒）；cache SingleFlight 是回填去重。不要共用一把实现 |
 
-## 模块深潜
+## 使用说明
 
 - [protection](/modules/protection)
 - [cache](/modules/cache)

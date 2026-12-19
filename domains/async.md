@@ -7,7 +7,7 @@ description: 本地事件、Outbox、Quartz 与操作日志投递
 
 涉及：[mq](/modules/mq)、[job](/modules/job)、[log](/modules/log)。
 
-`mq.profile` 缺省 `local`：本进程 `publish` 可用，`publishReliable` 拒绝且不写账。`reliable` 必须有 `OutboxStore` 和调度器，禁止降级成普通发布。
+消息默认只在当前进程内投递。需要“业务成功后一定发出去”时，再打开可靠投递，并由你提供事件存储。可靠投递失败时不会悄悄改成普通发送。
 
 传输是另一轴：`transport=local|redis|queue`。可靠档也可以只在本进程消费。
 
@@ -31,5 +31,5 @@ description: 本地事件、Outbox、Quartz 与操作日志投递
 - 可靠档不提供 Store，指望框架带一个内存 Outbox。框架不注册生产 Store。
 - `broadcast.enabled=false`（缺省）仍调用 `publishBroadcast`。
 - job 的 `profile=jdbc` 但 Quartz 仍是 memory，或反过来。两边必须对齐。
-- 在 L1 里建任务业务表。`JobConfigStore` / `JobLogStore` 由使用方实现。
+- 在框架里建任务业务表。`JobConfigStore` / `JobLogStore` 由使用方实现。
 - 用 mq 的重试去补偿文件上传或 Excel 任务。那两条链有自己的保留期与恢复线程。

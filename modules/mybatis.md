@@ -1,11 +1,11 @@
 ---
 title: mybatis
-description: scorpio-framework-mybatis 模块深潜
+description: scorpio-framework-mybatis 使用说明
 ---
 
-## 何时引入 / 何时不要
+## 什么时候用
 
-`scorpio-framework-mybatis` 是 MyBatis-Plus 上的 L1 增强：审计填充、逻辑删除墓碑、分页 `COUNT(1)`、乐观锁拦截器、字段加密挂钩、`ScorpioBaseMapper` 分页桥。它依赖 [core](/modules/core)，并带上 MyBatis-Plus Boot 4 starter、jsqlparser 与 mybatis-plus-join。
+要读写自己的数据库时，引入 `mybatis`。它在 MyBatis-Plus 之上自动填写创建人、创建时间，并提供逻辑删除、分页和乐观锁。字段要加密保存时，再配合 [crypto](/modules/crypto)。第一次接入见 [接入数据库](/start/mybatis-layer)。
 
 **要引入：**
 
@@ -191,7 +191,7 @@ public class UserSecretEntity extends BaseEntity {
 
 没有加密字段时，即使不引入 crypto，模块也能启动。
 
-## SPI 与扩展
+## 扩展点
 
 <StrategyLegend />
 
@@ -259,8 +259,8 @@ public class UserSecretEntity extends BaseEntity {
 
 ## 对照示例
 
-- 接在 web 后面的持久化步骤：[再加 mybatis](/start/mybatis-layer)。
+- 接在 web 后面的持久化步骤：[接入数据库](/start/mybatis-layer)。
 - 身份从哪来、为何审计人是空：[auth](/modules/auth) 的 `ExecuteIdentityFilter`，对照 `scorpio-identity-example` 的 `scorpio-identity-auth-base`，见 [identity-example](/reference/identity-example)。
-- 多租户行与库路由：[tenant](/modules/tenant)，配方 [多租户](/recipes/multi-tenant)。
+- 多租户行与库路由：[tenant](/modules/tenant)，示例 [多租户](/recipes/multi-tenant)。
 - 字段密钥与 FPC1 迁移：[crypto](/modules/crypto)。
 - 源码入口：`ScorpioMybatisAutoConfiguration`、`AuditMetaObjectHandler`、`LogicDeleteEntity`、`PageConvert`、`FieldCryptoInterceptor`。

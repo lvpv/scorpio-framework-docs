@@ -1,11 +1,11 @@
 ---
 title: cache
-description: scorpio-framework-cache 模块深潜
+description: scorpio-framework-cache 使用说明
 ---
 
 方法缓存、编程门面和跨实例失效。策略写在注解上，配置面只留总开关和应用编码。Redis 拓扑走 `spring.data.redis`，本模块用 Redisson 自适应单机、哨兵和集群。领域地图见 [缓存与发号](/domains/cache-id)。
 
-## 何时引入 / 何时不要
+## 什么时候用
 
 **引入：** 字典、配置、权限快照这类读多写少的数据要跨请求复用；多应用共用一套 Redis，需要按应用名隔离物理键；下游模块（限流计数、nonce、路由）需要 String KV。
 
@@ -62,8 +62,8 @@ scorpio:
 | `name` | 必填 | `[a-zA-Z0-9]` 开头，2～128 位，允许 `:._-` |
 | `scope` | `TENANT` | `GLOBAL` / `TENANT` / `TENANT_USER` / `TENANT_USER_ORG` |
 | `mode` | `REDIS` | `LOCAL` / `REDIS` / `MULTI` |
-| `redisTtl` | `30m` | L2 条目 TTL，格式 `24h` / `30m` / `30s` |
-| `localTtl` | `60s` | L1 TTL。`MULTI` 启动校验 `localTtl ≤ redisTtl` |
+| `redisTtl` | `30m` | Redis 条目 TTL，格式 `24h` / `30m` / `30s` |
+| `localTtl` | `60s` | 本地缓存 TTL。`MULTI` 启动校验 `localTtl ≤ redisTtl` |
 | `localMaxSize` | `1000` | Caffeine `maximumSize` |
 | `cacheNull` | `false` | 是否写空值信封 |
 | `nullTtl` | `30s` | 空值信封 TTL |
@@ -112,13 +112,13 @@ long count = cacheClient.increment("scorpio:window:" + userId, Duration.ofMinute
 
 同类里 `this.listByType()` 不走切面。要命中注解，从 Spring 代理调用。
 
-Redisson 不在场时：`LOCAL` 照常；`REDIS` 读恒 miss、写空操作；`MULTI` 退成纯 L1，没有广播。装配日志会写明「RedissonClient 缺席」。反序列化损坏的条目会被删掉并当 miss，连接失败则穿透并计入 `CacheStats.failures`，不会误删。
+Redisson 不在场时：`LOCAL` 照常；`REDIS` 读恒 miss、写空操作；`MULTI` 退成纯本地缓存，没有广播。装配日志会写明「RedissonClient 缺席」。反序列化损坏的条目会被删掉并当 miss，连接失败则穿透并计入 `CacheStats.failures`，不会误删。
 
-## SPI 与扩展
+## 扩展点
 
 <StrategyLegend />
 
-<SpiCard name="CacheStore" strategy="S-Default" when="框架按 mode 装配 Local / Redis / MultiLevel。业务一般不替换；Redisson 缺席时 REDIS 穿透、MULTI 退成 L1。" />
+<SpiCard name="CacheStore" strategy="S-Default" when="框架按 mode 装配 Local / Redis / MultiLevel。业务一般不替换；Redisson 缺席时 REDIS 穿透、MULTI 退成纯本地缓存。" />
 <SpiCard name="CacheIdentityProvider" strategy="S-Default" when="默认读 TenantContext / UserContext。消息消费可换实现从消息头取身份；返回 null 字段会穿透，异常应上抛，吞掉会变成永远穿透。" />
 
 替换身份源时注册一个 `CacheIdentityProvider` Bean。`resolve()` 在 `GLOBAL` 档可以返回 `CacheIdentity.GLOBAL_IDENTITY`。

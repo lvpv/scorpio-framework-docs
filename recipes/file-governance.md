@@ -3,7 +3,7 @@ title: 文件治理档
 description: library / ops 台账、配额与授权；path 档只做磁盘 URL
 ---
 
-# 配方：文件治理档
+# 示例：文件治理档
 
 `file` 的档位由 `profile` 决定，不要用「本地盘 / S3」代替档位。
 
@@ -128,7 +128,7 @@ scorpio:
 | 重启后短票全失效 | `presign-hmac-secret` 为空，用了进程随机密钥 |
 | excel task 启动失败 | file 档不是 `library`/`ops`，通道 `supportsTaskArtifacts()` 为 false |
 
-## 模块深潜
+## 使用说明
 
 - [file](/modules/file)
 - [crypto](/modules/crypto)

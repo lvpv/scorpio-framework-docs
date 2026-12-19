@@ -3,7 +3,7 @@ title: 出站回调治理
 description: WEBHOOK_DELIVERY 白名单、签名与失败不自动重试
 ---
 
-# 配方：出站回调治理
+# 示例：出站回调治理
 
 业务要主动访问外部 HTTP（Webhook、连接器、任务回调）时，只走 `SecureOutboundClient`。不要自建 `RestTemplate`、`WebClient` 或 OkHttp。
 
@@ -129,16 +129,16 @@ if (response.statusCode() >= 500) {
 |---|---|
 | `OUTBOUND_STORE_REQUIRED` | strict/platform 没有任何策略源 |
 | `OUTBOUND_RULE_INVALID` | 端口二选一冲突、TENANT 行缺 `tenant-id`、或私网开关与场景不匹配 |
-| `OUTBOUND_SCENE_UNKNOWN` | `request.scene` 不在内置枚举，也没有注册 SPI |
+| `OUTBOUND_SCENE_UNKNOWN` | `request.scene` 不在内置枚举，也没有注册扩展点 |
 | `OUTBOUND_SECRET_INVALID` | 密钥是 FPC1 但没有 crypto 能解开 |
 | `OUTBOUND_BULKHEAD_FULL` | 该场景并发超过 `bulkhead.max-concurrent`（缺省 32） |
 | `OUTBOUND_CIRCUIT_OPEN` | 目标连续失败，熔断未冷却 |
 | 重定向被跟着走了 | `redirects-enabled` 被打开；缺省应关闭 |
 | 快照改了不生效 | `snapshot.refresh-interval` 缺省 60s；非正数关闭校准 |
 
-## 模块深潜
+## 使用说明
 
 - [outbound](/modules/outbound)
 - [mq](/modules/mq)
 - [crypto](/modules/crypto)
-- 能力域 [出站与实时](/domains/edge)
+- 场景 [出站与实时](/domains/edge)

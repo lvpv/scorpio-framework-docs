@@ -3,11 +3,11 @@ title: expression
 description: Aviator 沙箱与公式集。单表达式预算，trace 默认全关。
 ---
 
-## 何时引入 / 何时不要
+## 什么时候用
 
 **引入：** 需要在服务端执行受控公式（临时表达式或带依赖的公式集），函数与变量必须白名单。
 
-**不要引入：** 规则编排、流程引擎、或把任意 Java 代码交给用户。本模块只求值。数据查询走 SPI，公式本身不产生 SQL。
+**不要引入：** 规则编排、流程引擎、或把任意 Java 代码交给用户。本模块只求值。数据查询走扩展点，公式本身不产生 SQL。
 
 缺省 `enabled=true`，只依赖 core。
 
@@ -62,7 +62,7 @@ trace 没有运行时热开关。要看输入输出，改配置并重启，且�
 
 Lookup 请求只有 `objectCode`、`fieldCode`、`condition`。Aggregate 只有 `relationCode`、`fieldCode`、`aggregateFn`（SUM/COUNT/AVG/MAX/MIN）。实现方必须自己做租户与行级权限，并做返回值脱敏。框架不接受公式里的 SQL。
 
-## SPI 与扩展
+## 扩展点
 
 <StrategyLegend />
 
@@ -83,8 +83,8 @@ Lookup 请求只有 `objectCode`、`fieldCode`、`condition`。Aggregate 只有 
 - **`EXPR_FUNCTION_CONFLICT`**：自定义函数与内置或其他 Provider 重名。调整 namespace，或在注册前移除冲突项。
 - **`EXPR_TIMEOUT` / 深度超限**：单条预算不够。先拆公式，不要把 `timeout` 调成分钟级去兜批处理。
 - **`EXPR_CYCLE`**：依赖深度超过 `max-dependency-depth`（缺省 3）或成环。
-- **`EXPR_PROVIDER_MISSING`**：公式引用了查找/聚合，容器里没有对应 SPI。
+- **`EXPR_PROVIDER_MISSING`**：公式引用了查找/聚合，容器里没有对应扩展点。
 - **trace 里看到了证件号**：`trace.include-input=true`。生产保持三级全关。
 - **缓存不刷新**：编译缓存键含函数集版本、变量白名单指纹和超时/循环/栈配置。改了函数集才会换代；只改 env 的值不会重新编译。
 
-能力域见 [表达式与翻译](/domains/expression-trans)。
+相关场景见 [表达式与翻译](/domains/expression-trans)。

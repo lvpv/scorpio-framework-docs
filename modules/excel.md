@@ -1,11 +1,11 @@
 ---
 title: excel
-description: scorpio-framework-excel 模块深潜
+description: scorpio-framework-excel 使用说明
 ---
 
 同步读写和异步任务是两档。`profile=sync`（默认）在请求线程里写出、读入。`profile=task` 把导入导出放进任务表，由工作线程认领，产物经 `ExcelFileChannel` 落地。领域地图见 [文件与表格](/domains/file-excel)。
 
-## 何时引入 / 何时不要
+## 什么时候用
 
 **引入：** 接口要下载 xlsx、上传表格并按行校验，或大表不能占住 HTTP 线程。
 
@@ -167,7 +167,7 @@ String url = excelTaskService.presignResult(tenantId, userId, taskId);
 
 轮询线程会捞心跳超时的 `RUNNING` 和创建过久仍 `PENDING` 的任务。保留期外标过期并 `deleteArtifact`。
 
-## SPI 与扩展
+## 扩展点
 
 <StrategyLegend />
 
@@ -184,7 +184,7 @@ String url = excelTaskService.presignResult(tenantId, userId, taskId);
 
 - [file](/modules/file）：sync 不依赖它。task 在 file 在场时要求 `scorpio.file.profile=library|ops`，否则 `EXCEL_FILE_PROFILE_REQUIRED`。通道读源、发布产物、预签名、删除，excel 不直接依赖存储 SDK。
 - [crypto](/modules/crypto) 提供列脱敏。没有 mask 列可以不引入 crypto。
-- [tenant](/modules/tenant）：`submit*` 和 `getTask` 的 `tenantId` 由调用方传入。数据源 SPI 里继续用租户上下文过滤行，任务表的租户边界不能代替查询条件。
+- [tenant](/modules/tenant）：`submit*` 和 `getTask` 的 `tenantId` 由调用方传入。数据源扩展点里继续用租户上下文过滤行，任务表的租户边界不能代替查询条件。
 - [id](/modules/id) 不负责任务号。行主键仍可用 `ASSIGN_ID`。
 - 字段权限不在 `@ExcelColumn` 上裁剪。谁能导出由业务接口决定。
 

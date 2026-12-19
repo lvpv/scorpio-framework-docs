@@ -1,11 +1,11 @@
 ---
 title: file
-description: scorpio-framework-file 模块深潜
+description: scorpio-framework-file 使用说明
 ---
 
-对象怎么放、台账记不记，由 `profile` 决定。`path` / `object` / `transfer` 没有台账。`library` / `ops` 才有受众、配额和七个 Store。台账记在进程里还是数据库里，由 `persistence` 的 `ephemeral` / `durable` 决定。配方见 [文件治理档](/recipes/file-governance)，领域地图见 [文件与表格](/domains/file-excel)。
+对象怎么放、台账记不记，由 `profile` 决定。`path` / `object` / `transfer` 没有台账。`library` / `ops` 才有受众、配额和七个 Store。台账记在进程里还是数据库里，由 `persistence` 的 `ephemeral` / `durable` 决定。示例见 [文件治理档](/recipes/file-governance)，领域地图见 [文件与表格](/domains/file-excel)。
 
-## 何时引入 / 何时不要
+## 什么时候用
 
 **引入：** 上传图片或附件，要校验类型和大小，或要按租户记账、发短票、做分片。
 
@@ -174,7 +174,7 @@ path 档把 `governance=true` 视为配置冲突。空 profile 被解析成 path
 
 `require-tenant=true` 时，library 上传和读取没有 `TenantContext` 就失败，不会回落平台租户 `1`。
 
-## SPI 与扩展
+## 扩展点
 
 <StrategyLegend />
 
